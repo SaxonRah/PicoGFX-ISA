@@ -13,6 +13,9 @@ _Static_assert((GFX_PORT & 7u)==0 && GFX_PORT<=0x3f8u, "GFX_PORT must fit 10-bit
 #endif
 /* Rev 2.0 only. GP28 is INPUT, never use stock MIDI/UART alongside this. */
 enum { PIN_MOSI=16, PIN_SCK=17, PIN_CS=18, PIN_MISO=24, PIN_READY=28 };
+#ifndef GFX_LINK_ONLY
+enum { PIN_LED=23 };
+#endif
 static void link_init(void) {
     const uint outputs[]={PIN_MOSI,PIN_SCK,PIN_CS};
     for(unsigned i=0;i<3;i++){ gpio_init(outputs[i]); gpio_put(outputs[i],outputs[i]==PIN_CS); gpio_set_dir(outputs[i],GPIO_OUT); }
@@ -159,6 +162,9 @@ int main(void){
     if(d<1.0f)d=1.0f;
     iow_program_init(pio0,0,w,d);ior_program_init(pio0,1,r);
     multicore_launch_core1(link_worker);
+    /* PicoGUS 2.0 LED: on = this ISA image runs; it flips at every read of our
+     * ports. The link bench leaves it off. */
+    gpio_init(PIN_LED);gpio_set_dir(PIN_LED,GPIO_OUT);gpio_put(PIN_LED,1);
     for(;;){
         if(!pio_sm_is_rx_fifo_empty(pio0,0)){
             uint32_t v=pio_sm_get(pio0,0),p=v>>8;
@@ -172,6 +178,7 @@ int main(void){
             uint32_t p=pio_sm_get(pio0,1);
             if(p>=GFX_PORT && p<GFX_PORT+8){
                 pio_sm_put(pio0,1,0xffffffffu);pio_sm_put(pio0,1,0x0000ff00u|port_read(p-GFX_PORT));
+                gpio_xor_mask(1u<<PIN_LED);
             } else pio_sm_put(pio0,1,0u);
         }
     }

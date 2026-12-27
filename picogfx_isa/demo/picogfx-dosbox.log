@@ -1,0 +1,56 @@
+Logging: opened logfile 'C:\Users\Neptune\Documents\GitHub\PicoGFX-ISA\picogfx_isa\demo\picogfx-dosbox.log' successfully. All further logging will go to this file.
+DOSBox-X version 2026.12.01 Commit 5ca87b1 (Visual Studio SDL2 64-bit)
+Prevent capture: 0
+SDL: version 2.32.10, Video windows, Audio directsound
+Windows keyboard layout ID is 0x0409
+Host keyboard layout is now us (US English)
+Mapper keyboard layout is now us (US English)
+SDL2 reports desktop display mode 1024 x 768
+The default output for the video system: direct3d
+Configured windowposition: -
+SDL: Current window pixel format: SDL_PIXELFORMAT_RGB888
+SDL: You are running in 24 bpp mode, this will slow down things!
+Releasing keyboard
+Screen report: Method 'Win98base' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (270.933 x 203.200 mm) (10.667 x 8.000 in) (96.000 x 96.000 DPI)
+ISA BCLK: 8333333.333Hz (25000000/3)
+monopal: green, 
+Active save slot: 1 [Empty]
+USING AVI+ZMBV
+Pentium CMPXCHG8B emulation is enabled
+Max 1073741824 sz 16384
+Final 16384
+Final arrangement: Below 4GB = 16384KB, Above 4GB = 0KB
+MIDI:Opened device:win32
+VOODOO LFB now at d0000000
+Serial1: BASE 3f8h
+Serial2: BASE 2f8h
+Parallel1: BASE 378h
+MPU-401 Registering I/O ports as if IBM PC MPU-401 at base 330h
+Memory I/O complexity optimization enabled aka option 'memory io optimization 1'. If the game or demo is unable to draw to the screen properly, set the option to false.
+The 'scanline render on demand' option is available and may provide a modest boost in video render performance if set to true.
+Allocated APM BIOS pm entry point at f000:ce40
+Writing code to fce40
+Writing code to fce60
+ISA8888: it8888vdma 0.7.3.0, IOCTL contract 7 (serves 1-7), features 003FFFFB, card 1 in slot 28.1
+ISA8888: alias block 8000-8FFF (from the driver)
+ISA8888: guest ports 2A0-2A7 -> real 86A0-86A7
+ISA8888: generic card at 000h, IRQ -1, DMA -1
+Windows: IID_ITaskbarList3 is available
+ISA Plug & Play BIOS enabled
+VGA ROM BIOS init callback
+pixratio 1.000, dw false, dh false
+Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+WARNING: No translation support (to host) for code page 0
+DOS keyboard layout loaded with main language code US for layout us
+XMS: 50 handles allocated for use by the DOS environment
+EMS page frame at 0xe000-0xefff
+COMMAND.COM env size:             720 bytes
+COMMAND.COM main body (PSP):      0x0701 sz=0x009a
+COMMAND.COM environment block:    0x079c sz=0x002d
+COMMAND.COM stack:                0x071b
+pixratio 1.350, dw false, dh false
+Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
+ISA8888: 3875 port reads, 175 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
+ISA8888: driver checks: rule 6 count: checked 185, no read 0, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 398447 accesses, slowest 19 us (memory read, segment B585), slow 0, slow gate 0
+ISA8888: port access time: 22976 us total, 5 us average, 23 us slowest
+--END OF LOG--
