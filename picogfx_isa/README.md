@@ -1,0 +1,183 @@
+# PicoGFX-ISA v0.3 — MicroRender frontend
+
+Two-processor experimental ISA graphics coprocessor based on:
+- PicoGUS 2.0 RP2040, rev 2023, as an ISA I/O frontend.
+- Pimoroni Pico Plus 2 RP2350B as the GPU.
+- Pimoroni Pico VGA SD/audio Demo Base PIM553 (or Raspberry Pi reference-compatible pinout).
+
+This overlay was made against the current public MicroRender main source
+accessed via the GitHub repository connector. The renderer and its existing
+platform projects are not replaced. The new RP2350 application directly
+links the repository's `microrender::gfx` CMake target, including the
+real renderer, line, triangle and 5x7 font routines. Do not use the
+old standalone v0.1 PowerShell build script inside this project.
+
+## v0.3: native Raspberry Pi Pico VS Code projects
+
+The repository root now has the official Pico extension's CMake detection
+header, SDK import marker, versions, board selection, VS Code settings,
+IntelliSense compile database configuration, and Compile/Run Project tasks.
+Open the root as a single folder for the RP2350 VGA daughterboard. No
+project creation, importing or copying of source files is necessary.
+
+For the RP2040 PicoGUS frontend, open `picogfx_isa/host` separately.
+The extension supports single-folder workspaces; the two chips cannot
+share one SDK configure cache. The root and host builds output:
+
+- `build/picogfx_vga.uf2` (root folder, RP2350B)
+- `picogfx_isa/host/build/picogfx_link_bench.uf2` (RP2040)
+- `picogfx_isa/host/build/picogfx_isa.uf2` (RP2040)
+
+The host project name matches the link bench executable so the normal
+Pico Run Project (USB) command selects the safer bench by default.
+Compile Project builds both host images; manually choose the ISA UF2
+only after isolated link testing succeeds. Do not connect a daughter
+when running stock PicoGUS firmware.
+
+If the extension reports missing native tools, allow SDK installation
+to finish and configure again. Its project settings use the extension's
+managed CMake 3.31.5 and Ninja 1.12.1, together with SDK 2.3.0 and GCC
+14_2_Rel1 (the version in the prior working MicroRender environment).
+USB Run Project is configured; no SWD probe launch settings are supplied.
+
+The original batch entry point remains functional in principle, including
+the v0.2.1 MSVC fallback. Its build caches and UF2 output paths are unchanged.
+The root and CLI daughter CMake entry points share exactly one target
+definition in daughter/targets.cmake. Firmware C and PIO sources are
+unchanged in v0.3.
+
+## v0.2.1 Windows build fix
+
+The v0.2 log showed ARM GCC 14.2.1 and SDK 2.3.0 configured successfully,
+but the separate native pioasm build selected LLVM Clang 18.1.8 and read
+`C:\WATCOM\H`. The new wrapper passes the SDK tool package directories
+explicitly and chooses MSVC for any needed native source builds, while
+keeping target compilation on ARM GCC. All environment changes are local
+to the batch script. No firmware source changed in this revision.
+
+For SDK 2.3.0, the conventional prebuilt directories are:
+
+- `%USERPROFILE%\.pico-sdk\tools\2.3.0\pioasm`
+- `%USERPROFILE%\.pico-sdk\picotool\2.3.0\picotool`
+
+You can set `PG_PIOASM_DIR` and `PG_PICOTOOL_DIR` to the directories
+containing the matching executable and CMake package config if elsewhere.
+If either package is missing, the script uses an existing clean x64
+Visual Studio developer shell or locates installed MSVC with vswhere.
+If Visual Studio C++ is missing, install the Desktop development with
+C++ workload and Windows SDK, or install the matching prebuilt tools via
+the Pico VS Code extension.
+
+Important: after extracting over v0.2, delete only the failed PicoGFX
+build cache, not the MicroRender source or other build directories:
+
+    if (Test-Path .\picogfx_isa\build) { Remove-Item .\picogfx_isa\build -Recurse -Force }
+    .\build_picogfx.bat daughter
+
+## What changed from v0.1
+
+- Automatic Windows SDK and toolchain discovery via MicroRender's
+  `microrender/pico_env_auto.bat`, `scripts/mr_tools.bat` and imported
+  `microrender/pico_sdk_import.cmake`. Dedicated output caches.
+- 320x240 RGB565 framebuffer (150 KiB internal SRAM). Colors expand
+  into physical RGB555 (32,768 display colors) for VGA. The green low
+  bit is discarded. 640x480 nominal 60 Hz sync timing, 2x pixel/line
+  replication. Core 1 handles PIO and chained DMA, core 0 handles rendering.
+- Retained RGB332 command opcodes 00–05 (wire framing unchanged).
+- Extended native RGB565 commands: clear, rect, horizontal pixel run,
+  full-screen-bounded line and triangle, printable ASCII 5x7 text.
+- Daughter boot self-test displays bars, a multilevel grayscale gradient,
+  triangle, line and PicoGFX/MicroRender text.
+- The link bench issues INFO, blue CLEAR, red RECT and green TRI commands
+  then restores the self-test pattern. No ISA bus activity in this target.
+
+**Status:** Portable C tests compiled and passed against actual MicroRender
+sources, including ASan/UBSan (LeakSanitizer disabled because the environment
+does not support its process inspection). ARM SDK/toolchain and hardware
+tests are not yet run. No actual monitor FPS or electrical timing claim.
+The VGA backend is newly implemented, not the pre-existing MicroRender LCD
+backend. Independent scanout and rendering permit live tearing until a
+future present/swap scheme. PSRAM is not initialized yet.
+
+## Build (optional Windows batch alternative)
+
+From the MicroRender clone root with the extracted overlay:
+
+    .\build_picogfx.bat daughter
+    .\build_picogfx.bat host
+
+Or:
+
+    .\build_picogfx.bat all
+
+To choose a different eight-aligned ISA port (verify the range is unused):
+
+    .\build_picogfx.bat host 0x2A0
+
+Expected outputs:
+- picogfx_isa/build/daughter/picogfx_vga.uf2 — Pico Plus 2, RP2350B.
+- picogfx_isa/build/host/picogfx_link_bench.uf2 — PicoGUS, RP2040.
+- picogfx_isa/build/host/picogfx_isa.uf2 — PicoGUS, RP2040.
+
+The script uses explicit separate board and platform options in independent
+CMake caches. If a build directory moved or a previous SDK/toolchain cache is
+stale, delete only `picogfx_isa\build` and rerun. Existing MicroRender LCD
+builds and `mr.bat` are unaffected.
+
+If discovery truly fails, set the path that actually exists, for example:
+    
+    $env:PICO_SDK_PATH = "$env:USERPROFILE\.pico-sdk\sdk\2.3.0"
+    .\build_picogfx.bat all
+
+You can list installed SDKs with
+`Get-ChildItem "$env:USERPROFILE\.pico-sdk\sdk" -Directory`.
+
+## Bring-up
+
+1. **Daughter only**. Seat the Pico Plus 2 on the VGA base; remove all SD cards;
+   no PicoGUS connections. Flash only `picogfx_vga.uf2` using BOOTSEL.
+   Expected: color bars, gray gradient, triangle, diagonal line, text.
+   If blank, capture GP16 (HSYNC ~31.47 kHz) and GP17 (VSYNC ~59.94 Hz).
+   GP16 = physical Pico pin 21, GP17 = pin 22. Physical Pico pin 16 is GP12
+   and is a blue-channel bit, not HSYNC. Verify the specific Demo Base pinout.
+2. **Isolated link**. Read docs/WIRING.md before modifying anything. Program
+   only the spare PicoGUS with `picogfx_link_bench.uf2` OUT of the ISA slot.
+   Back up stock firmware and settings first; keep original recovery UF2.
+   Ensure stock MIDI and volume outputs are not driving return lines. Link
+   the boards with the specified harness and common digital ground.
+   USB CDC should report INFO version 2, 320x240 RGB16, successful commands.
+   Expected image changes: blue clear, red rect, green triangle, then pattern.
+3. **ISA integration**. If step 2 succeeds, disconnect and power down both
+   boards before flashing the spare PicoGUS with `picogfx_isa.uf2`, then
+   reconnect safely. First read custom logical ISA base+0 == D2 and base+5
+   == 02. On Windows 10 map logical ISA 0x2A0–0x2A7 via ISA8888 driver; actual
+   host port window differs per system. Avoid any conflicts/10-bit aliases.
+4. Use the included Open Watcom source `tools/dos_demo.c` for a DOS proof
+   or the published mailbox API for your authorized ISA8888 tool.
+   This is not an ordinary VGA memory/BIOS card.
+5. Validate the signals/throughput before increasing SPI speed. Do not
+   attach a daughter while restoring stock PicoGUS firmware.
+
+## Tests
+
+On a host with a C compiler and POSIX shell:
+
+    sh picogfx_isa/tests/run.sh
+
+The script directly builds MicroRender's shared `gfx.c`, `gfx_triangle.c`,
+and `gfx_font5x7.c` against the PicoGFX commands. An optional first argument
+selects a different `shared/src` directory. Optional SANITIZE flags may be
+passed. Test results in `tests/RESULTS.txt`.
+
+## License / upstream
+
+This separate application is licensed GPL-2.0-or-later because it carries
+the PicoGUS ISA PIO code (Ian Scott, 2022–2024). The rest of MicroRender
+remains MIT licensed; this overlay does not overwrite its LICENSE.
+Credit source: https://github.com/polpo/picogus/blob/main/sw/isa/isa_io.pio
+blob 1dd7c1368626186bde94e52d848608b58ea9293c, retained verbatim.
+`COPYING` contains the GPL text. The existing MIT core is used through its
+existing source paths rather than redistributed in this overlay.
+
+Read [wiring](docs/WIRING.md), [protocol](docs/PROTOCOL.md),
+and [roadmap](docs/ROADMAP.md) before modifying the physical boards.

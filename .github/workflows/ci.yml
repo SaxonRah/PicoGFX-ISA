@@ -1,0 +1,231 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push makes an older run irrelevant. Cancelling it also prevents a
+# wedged platform job from consuming the full hosted-runner limit.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host-sanitized:
+    name: ${{ matrix.os }} / RGB565 / ASan+UBSan
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every shipping frontend now uses the same RGB565 logical renderer.
+        # Pin runner generations so a "-latest" migration cannot silently
+        # replace the compiler underneath the test matrix.
+        os: [ubuntu-24.04, macos-15]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      # GCC/Clang own the sanitizer coverage: ASan + UBSan, no recovery, and
+      # strict warnings on the shared renderer core.
+      - name: Configure
+        run: >
+          cmake -S tests -B build-tests
+          -DCMAKE_BUILD_TYPE=Debug
+          -DMR_TESTS_INDEX8=OFF
+          -DMR_TESTS_WERROR=ON
+          -DMR_TESTS_SANITIZE=ON
+
+      - name: Build
+        run: cmake --build build-tests --parallel
+
+      - name: Unit and shared-game behavior tests
+        run: >
+          ctest --test-dir build-tests
+          --output-on-failure
+          --timeout 60
+          --no-tests=error
+          -R '^(unit|game)$'
+
+      - name: Deterministic fuzz seeds
+        run: >
+          ctest --test-dir build-tests
+          --output-on-failure
+          --timeout 120
+          --no-tests=error
+          -R '^fuzz_'
+
+  host-windows:
+    name: windows-2022 / VS2022 / RGB565
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      # Pin the production compiler generation used by the project. The
+      # windows-latest image moved to VS2026, whose MSVC AddressSanitizer jobs hung
+      # in both test binaries. Windows still provides mandatory
+      # MSVC correctness coverage here; sanitizer coverage is mandatory above.
+      - name: Configure
+        run: >
+          cmake -S tests -B build-tests
+          -G "Visual Studio 17 2022"
+          -A x64
+          -DMR_TESTS_INDEX8=OFF
+          -DMR_TESTS_WERROR=ON
+          -DMR_TESTS_SANITIZE=OFF
+
+      - name: Build
+        run: cmake --build build-tests --config Debug --parallel
+
+      - name: Unit and shared-game behavior tests
+        run: >
+          ctest --test-dir build-tests
+          --build-config Debug
+          --output-on-failure
+          --timeout 60
+          --no-tests=error
+          -R '^(unit|game)$'
+
+      - name: Deterministic fuzz seeds
+        run: >
+          ctest --test-dir build-tests
+          --build-config Debug
+          --output-on-failure
+          --timeout 120
+          --no-tests=error
+          -R '^fuzz_'
+
+  renderer-standalone:
+    name: standalone renderer / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure renderer only
+        run: >
+          cmake -S shared -B build-renderer
+          -DCMAKE_BUILD_TYPE=Release
+          -DMR_BUILD_ENGINE_HELPERS=OFF
+      - name: Build renderer only
+        run: cmake --build build-renderer --target microrender_gfx --parallel
+
+  raylib-headless:
+    name: Raylib frontend / headless API check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configure against CI shim
+        run: >
+          cmake -S microrender_raylib -B build-raylib-ci
+          -DCMAKE_BUILD_TYPE=Release
+          -DMR_RAYLIB_PATH=${{ github.workspace }}/tests/raylib_stub
+
+      - name: Build
+        run: cmake --build build-raylib-ci --parallel
+
+      - name: Execute every presentation path
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=./build-raylib-ci/microrender_raylib
+          for mode in raw tiled lace dirtyrect; do
+            "$exe" --demo game --mode "$mode" --autoplay --frames 24 --fps 0
+          done
+          "$exe" --demo stress --mode tiled --sprites 128 --frames 24 --fps 0
+
+  benchmark:
+    name: benchmark (informational)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configure
+        run: >
+          cmake -S tests -B build-bench
+          -DCMAKE_BUILD_TYPE=Release
+          -DMR_TESTS_SANITIZE=OFF
+
+      - name: Build
+        run: cmake --build build-bench --target mr_test_bench --parallel
+
+      # Runner performance varies. Record the complete result, but do not gate
+      # the build on a machine-specific FPS threshold.
+      - name: Run benchmark
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo '```text'
+            ./build-bench/mr_test_bench 200
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  asset-pipeline:
+    name: asset pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      # shared/generated is deliberately ignored, so CI validates that the
+      # source assets rebuild successfully and deterministically instead of
+      # comparing against a file that is not present in a clean checkout.
+      - name: Build asset pack twice
+        working-directory: shared
+        run: |
+          set -euo pipefail
+          python tools/mr_pack.py \
+            --manifest assets/project.json \
+            -o /tmp/GAME_A.MRP \
+            --header /tmp/game_mrp_a.h \
+            --symbol game_mrp
+          python tools/mr_pack.py \
+            --manifest assets/project.json \
+            -o /tmp/GAME_B.MRP \
+            --header /tmp/game_mrp_b.h \
+            --symbol game_mrp
+
+      - name: Validate deterministic pack output
+        run: |
+          set -euo pipefail
+          test -s /tmp/GAME_A.MRP
+          test -s /tmp/game_mrp_a.h
+          cmp /tmp/GAME_A.MRP /tmp/GAME_B.MRP
+          cmp /tmp/game_mrp_a.h /tmp/game_mrp_b.h
+          python - <<'PY'
+          import pathlib
+          import struct
+
+          path = pathlib.Path('/tmp/GAME_A.MRP')
+          data = path.read_bytes()
+          if len(data) < 12:
+              raise SystemExit('asset pack is shorter than its 12-byte header')
+          if data[:4] != b'MRP1':
+              raise SystemExit(f'bad asset-pack magic: {data[:4]!r}')
+          count = struct.unpack_from('<H', data, 4)[0]
+          data_offset = struct.unpack_from('<I', data, 8)[0]
+          if count == 0:
+              raise SystemExit('asset pack contains no entries')
+          if not 12 <= data_offset <= len(data):
+              raise SystemExit(
+                  f'invalid data offset {data_offset} for {len(data)}-byte pack')
+          print(f'validated deterministic MRP1 pack: {count} entries, '
+                f'{len(data)} bytes')
+          PY

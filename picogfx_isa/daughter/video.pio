@@ -1,0 +1,8 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
+; PIM553 reference VGA: bits 0..4 red, 5 unused, 6..10 green,
+; 11..15 blue, 16 HSYNC, 17 VSYNC. One 32-bit word per doubled pixel.
+.program gfx_video
+.wrap_target
+    out pins, 18
+    out null, 14
+.wrap

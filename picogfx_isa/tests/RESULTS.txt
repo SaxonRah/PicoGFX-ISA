@@ -1,0 +1,12 @@
+Native GCC build against current fetched MicroRender shared sources: PASS.
+Native AddressSanitizer + UndefinedBehaviorSanitizer: PASS (ASAN_OPTIONS=detect_leaks=0, because LeakSanitizer cannot inspect processes in this environment).
+Covered: CRC, malformed packets, v1 RGB332 command compatibility, v2 RGB565 commands, real MicroRender fill/line/triangle/font/pixels, clipping, buffer guards, all 65536 input color mappings, 525 scanlines, sync and doubling.
+Pico/ARM cross-compile: NOT RUN (Pico SDK/CMake/ARM cross compiler absent).
+Physical board/monitor/ISA timing: NOT RUN.
+Native ASan/UBSan also passed with GFX_PLATFORM_RP2350=1 fast-path configuration.
+v0.3: Static VS Code integration checks PASS (both extension detection headers,
+board and SDK version selectors, valid JSON, extension task names, compile
+database paths, shared daughter target, and separate build directories).
+Native renderer test re-run: PASS. Firmware C/PIO files unchanged.
+Actual Pico extension launch/configure, ARM build, and hardware flash not run
+in this Linux workspace (VS Code extension, Pico SDK, CMake and ARM GCC absent).

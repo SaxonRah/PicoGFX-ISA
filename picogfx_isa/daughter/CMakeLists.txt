@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+set(PICO_BOARD pimoroni_pico_plus2_rp2350 CACHE STRING "RP2350 prototype board")
+include("${CMAKE_CURRENT_LIST_DIR}/../../microrender/pico_sdk_import.cmake")
+project(picogfx_daughter C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+pico_sdk_init()
+include("${CMAKE_CURRENT_LIST_DIR}/targets.cmake")
