@@ -1,0 +1,33 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
+; The wires between the PicoGUS (master) and the Pico Plus 2 (slave).
+; SPI mode 0, most significant bit first, 32-byte frames, one CS per frame.
+
+.define SLAVE_SCK 18
+
+; Slave, two state machines so that each has eight FIFO words: a whole frame
+; fits, and neither needs the CPU while the clock runs.
+.program link_slave_rx
+.wrap_target
+    wait 1 gpio SLAVE_SCK
+    in pins, 1
+    wait 0 gpio SLAVE_SCK
+.wrap
+
+.program link_slave_tx
+    out pins, 1                 ; the first bit is there before the first clock
+.wrap_target
+    wait 1 gpio SLAVE_SCK
+    wait 0 gpio SLAVE_SCK
+    out pins, 1
+.wrap
+
+; Master: four cycles a bit. It samples at the end of the high half, because
+; the slave's answer comes late (its input synchronizer and the wire). With no
+; data left it stops at `out` with the clock low.
+.program link_master
+.side_set 1
+.wrap_target
+    out pins, 1     side 0 [1]
+    nop             side 1
+    in pins, 1      side 1
+.wrap

@@ -34,7 +34,7 @@ void gfx_draw_pattern(gfx_surface *s) {
  * the renderer. Line/triangle vertices are restricted to the screen so
  * malformed packets cannot cause huge raster loops or coordinate overflow. */
 void gfx_execute(gfx_surface *s,const gfx_packet *req,gfx_packet *rsp) {
-    uint8_t status=GFX_OK,seq=req->b[2],len=req->b[3],reply[8]={0},replylen=0;
+    uint8_t status=GFX_OK,seq=req->b[2],len=req->b[3],reply[GFX_PAYLOAD]={0},replylen=0;
     const uint8_t *p=req->b+4;
     gfx_renderer_t r; init_renderer(&r,s);
     if(!gfx_packet_valid(req,GFX_REQ)) status=GFX_BAD_PACKET;
@@ -44,6 +44,7 @@ void gfx_execute(gfx_surface *s,const gfx_packet *req,gfx_packet *rsp) {
             if(len){status=GFX_BAD_LENGTH;break;}
             reply[0]=GFX_VERSION; gfx_put16(reply+1,PGFX_W);gfx_put16(reply+3,PGFX_H);
             reply[5]=16;reply[6]=GFX_PAYLOAD; replylen=7;break;
+        case GFX_ECHO: memcpy(reply,p,len);replylen=len;break; /* link test */
         case GFX_CLEAR:
         case GFX_CLEAR565:{
             int native=req->b[1]==GFX_CLEAR565;
@@ -100,4 +101,52 @@ void gfx_execute(gfx_surface *s,const gfx_packet *req,gfx_packet *rsp) {
         default:status=GFX_BAD_OPCODE;
     }
     gfx_packet_make(rsp,GFX_RSP,status,seq,reply,replylen);
+}
+static unsigned lower(unsigned a,unsigned b){return a<b?a:b;}
+static unsigned higher(unsigned a,unsigned b){return a>b?a:b;}
+void gfx_dirty_rows(const gfx_packet *req,unsigned *y0,unsigned *y1) {
+    const uint8_t *p=req->b+4;
+    unsigned a=0,b=PGFX_H;
+    switch(req->b[1]) {
+        case GFX_NOP: case GFX_INFO: case GFX_ECHO: b=0;break;
+        case GFX_RECT: case GFX_RECT565: a=gfx_u16(p+2);b=a+gfx_u16(p+6);break;
+        case GFX_PIXELS: case GFX_PIXELS565: a=gfx_u16(p+2);b=a+1;break;
+        case GFX_LINE565: a=lower(gfx_u16(p+2),gfx_u16(p+6));b=higher(gfx_u16(p+2),gfx_u16(p+6))+1;break;
+        case GFX_TRI565:
+            a=lower(lower(gfx_u16(p+2),gfx_u16(p+6)),gfx_u16(p+10));
+            b=higher(higher(gfx_u16(p+2),gfx_u16(p+6)),gfx_u16(p+10))+1;break;
+        case GFX_TEXT565: a=gfx_u16(p+2);b=a+8u*p[6];break;
+        default:break; /* clear, pattern: everything */
+    }
+    *y0=a;*y1=lower(b,PGFX_H);
+}
+void gfx_execute_chunk(gfx_surface *s,const uint32_t *w,unsigned words,gfx_packet *rsp,unsigned *y0,unsigned *y1) {
+    gfx_packet h;
+    const uint8_t *p=h.b+4;
+    const uint32_t *data=w+GFX_BYTES/4;
+    uint8_t status=GFX_OK;
+    *y0=*y1=0;
+    for(unsigned i=0;i<GFX_BYTES/4;i++)gfx_put_word(&h,i,w[i]);
+    unsigned x=gfx_u16(p),y=gfx_u16(p+2),bw=gfx_u16(p+4),bh=gfx_u16(p+6),bpp=p[8]==GFX_RGB565?2:1;
+    uint32_t at=gfx_u32(p+10),n=gfx_u16(p+14);
+    if(!gfx_packet_valid(&h,GFX_REQ))status=GFX_BAD_PACKET;
+    else if(h.b[1]!=GFX_CHUNK)status=GFX_BAD_OPCODE;
+    else if(h.b[3]!=16||!n||n>GFX_CHUNK_BYTES||words!=GFX_BYTES/4+(n+3)/4+1||p[8]>GFX_RGB332||(at|n)%bpp)status=GFX_BAD_LENGTH;
+    else if(gfx_crc_word(data,n)!=w[words-1])status=GFX_BAD_PACKET;
+    else if(!bw||!bh||bw>PGFX_W||bh>PGFX_H||x>PGFX_W-bw||y>PGFX_H-bh)status=GFX_BAD_COORD;
+    else {
+        uint32_t total=gfx_block_bytes(p);
+        if(at>=total||n>total-at)status=GFX_BAD_LENGTH;
+        else {
+            unsigned col=at/bpp%bw,row=at/bpp/bw;
+            *y0=y+row;
+            for(unsigned i=0;i<n;i+=bpp){
+                s->pix[(y+row)*PGFX_W+x+col]=bpp==2?(uint16_t)(gfx_word_byte(data,i)|(gfx_word_byte(data,i+1)<<8)):
+                                                    rgb332_to_565(gfx_word_byte(data,i));
+                if(++col==bw){col=0;row++;}
+            }
+            *y1=y+row+(col!=0);
+        }
+    }
+    gfx_packet_make(rsp,GFX_RSP,status,h.b[2],NULL,0);
 }

@@ -33,7 +33,8 @@ Writing code to fce40
 Writing code to fce60
 ISA8888: it8888vdma 0.7.3.0, IOCTL contract 7 (serves 1-7), features 003FFFFB, card 1 in slot 28.1
 ISA8888: alias block 8000-8FFF (from the driver)
-ISA8888: guest ports 2A0-2A7 -> real 86A0-86A7
+ISA8888: guest ports 2A0-2AF -> real 86A0-86AF
+ISA8888: guest ports 2A8-2AF take 16-bit and 32-bit writes in one access
 ISA8888: generic card at 000h, IRQ -1, DMA -1
 Windows: IID_ITaskbarList3 is available
 ISA Plug & Play BIOS enabled
@@ -50,7 +51,7 @@ COMMAND.COM environment block:    0x079c sz=0x002d
 COMMAND.COM stack:                0x071b
 pixratio 1.350, dw false, dh false
 Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
-ISA8888: 3875 port reads, 175 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
-ISA8888: driver checks: rule 6 count: checked 185, no read 0, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 398447 accesses, slowest 19 us (memory read, segment B585), slow 0, slow gate 0
-ISA8888: port access time: 22976 us total, 5 us average, 23 us slowest
+ISA8888: 1000281 port reads, 621223 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
+ISA8888: driver checks: rule 6 count: checked 197, no read 0, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 8316865 accesses, slowest 24 us (port write 86A8), slow 0, slow gate 0
+ISA8888: port access time: 9619130 us total, 5 us average, 534 us slowest
 --END OF LOG--

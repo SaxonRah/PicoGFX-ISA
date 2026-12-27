@@ -3,7 +3,11 @@ set -eu
 cd "$(dirname "$0")"
 out="$(mktemp)"
 trap 'rm -f "$out"' EXIT
-${CC:-cc} -std=c11 -Wall -Wextra -Werror -O2 -I mock_sdk -I ../common link_test.c -o "$out"
+s="${1:-../../shared/src}"
+flags="-std=gnu11 -Wall -Wextra -Werror -O2 -I mock_sdk -I ../common ${SANITIZE:-}"
+${CC:-cc} $flags fw_test.c -o "$out"
 "$out"
-${CC:-cc} -std=c11 -Wall -Wextra -Werror -DGFX_LINK_ONLY=1 -I mock_sdk -I ../common -fsyntax-only ../host/main.c
-echo "PASS: host link bench native syntax check (mock Pico SDK)"
+${CC:-cc} $flags -Wno-unused-function -I mock_dos -I "$s" mailbox_test.c ../host/mailbox.c ../common/pgfx_commands.c \
+    "$s/gfx.c" "$s/gfx_triangle.c" "$s/gfx_font5x7.c" -lm -lpthread -o "$out"
+"$out"
+"${PYTHON:-python3}" link_sim.py

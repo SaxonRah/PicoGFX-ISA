@@ -1,0 +1,16 @@
+PGSPEED: PicoGUS firmware build 6
+ 0    100 kHz    500 sent   0 to card   0 back   0 wrong   0 other  5932 us each  ok
+ 1    500 kHz    500 sent   0 to card   0 back   0 wrong   0 other  1868 us each  ok
+ 2   1000 kHz    500 sent   0 to card   0 back   0 wrong   0 other  1208 us each  ok
+ 3   2000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   988 us each  ok
+ 4   5000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   770 us each  ok
+ 5   6250 kHz    500 sent   0 to card   0 back   0 wrong   0 other   658 us each  ok
+ 6   8333 kHz    500 sent   0 to card   0 back   0 wrong   0 other   660 us each  ok
+ 7  10000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   658 us each  ok
+ 8  12500 kHz    500 sent   0 to card   0 back   0 wrong   0 other   550 us each  ok
+ 9  16667 kHz      8 sent   0 to card   8 back   0 wrong   0 other     0 us each  ERRORS
+longer test:
+ 7  10000 kHz   5000 sent   0 to card   0 back   0 wrong   0 other   626 us each  ok
+full picture, 65536 colors: 0.52 s each, 0.12 s of it to make the picture, 0 frames sent twice
+full picture, 256 colors: 0.36 s each, 0.18 s of it to make the picture, 0 frames sent twice
+RESULT: PASS, fastest clean 12500 kHz, now set to 10000 kHz (speed 7)

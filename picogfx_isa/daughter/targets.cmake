@@ -12,6 +12,7 @@ target_include_directories(picogfx_vga PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../com
 target_compile_options(picogfx_vga PRIVATE -O2)
 target_link_libraries(picogfx_vga microrender::gfx pico_stdlib pico_multicore hardware_sync hardware_pio hardware_dma hardware_irq hardware_clocks)
 pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/video.pio")
+pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/../common/link.pio")
 pico_enable_stdio_uart(picogfx_vga 0)
 pico_enable_stdio_usb(picogfx_vga 1)
 pico_add_extra_outputs(picogfx_vga)

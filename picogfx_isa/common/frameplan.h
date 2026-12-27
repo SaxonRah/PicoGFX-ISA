@@ -6,8 +6,8 @@
 #define PGFX_SCANOUT_PIXELS (PGFX_W*PGFX_H)
 #define PGFX_DMA_BLOCKS (480u*2u+45u)
 
-static inline void gfx_vga_expand(uint32_t *dst,const gfx_surface *s){
-    for(unsigned i=0;i<PGFX_SCANOUT_PIXELS;i++)
+static inline void gfx_vga_expand(uint32_t *dst,const gfx_surface *s,unsigned y0,unsigned y1){
+    for(unsigned i=y0*PGFX_W;i<y1*PGFX_W;i++)
         dst[i]=gfx_vga_color565(s->pix[i])|VGA_H|VGA_V;
 }
 

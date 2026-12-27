@@ -1,0 +1,3 @@
+Card has build 5. Sending 14840 bytes.
+Writing. Do not switch the PC off.
+RESULT: PASS, the card now has build 6

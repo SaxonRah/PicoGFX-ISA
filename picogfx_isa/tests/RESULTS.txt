@@ -33,3 +33,22 @@ input-only pull states, and only the five intended GPIOs initialized.
 Existing receiver test and Pico VS Code static checks PASS. Normal host
 and VGA application sources and protocol unchanged. Actual target build
 and physical electrical tests not run here.
+v0.6: Renderer, scanout, ECHO and changed-row tests PASS (also ASan/UBSan).
+fw_update.c with simulated flash PASS. PIO link simulation, 200 and 150 MHz
+clocks: correct up to 8.3 MHz with 25 ns, 12.5 MHz with 10 ns of delay each way.
+link_test.c removed with the bit-banged receiver it tested. Both ARM builds
+link.
+Hardware, 2026-12-27, M93p, build 3: 500 echoes without error at each speed
+up to 12.5 MHz, errors at 16.7 MHz; 5000 without error at 10 MHz; full
+320x240 picture by PIXELS565 in 3.57 s. Update over
+ISA from build 3 to 4 PASS.
+v0.7: DOS client, mailbox.c and renderer together on two threads, with damaged
+frames, bad blocks and a stopped program: PASS.
+Hardware, build 5: the link stopped for good after 1900 frames, at 500 kHz. The
+host could end a frame with SCK still high, and the daughter then waits for
+ever. Build 6 waits for SCK to fall. Update over ISA from build 4 to 5 PASS.
+Hardware, build 6: 500 echoes without error at each speed up to 12.5 MHz, 5000
+at 10 MHz. Full 320x240 pictures as blocks, checksums right, no frame sent
+twice: 1.12 s in RGB565, 0.71 s in RGB332, with the test program's own drawing.
+Hardware, build 6, DOSBox-X with wide ports (32-bit writes): 0.52 s in RGB565,
+0.12 s of it to make the picture; 0.36 s and 0.18 s in RGB332. Checksums right.

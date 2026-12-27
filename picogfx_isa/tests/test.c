@@ -29,7 +29,7 @@ static void cmd(uint8_t op,const uint8_t *d,uint8_t n,uint8_t expect){
 int main(void){
     guarded.pre=0xaabbccdd;guarded.post=0x11223344;
     assert(gfx_crc((const uint8_t*)"123456789",9)==0x29b1);
-    cmd(GFX_INFO,NULL,0,GFX_OK); assert(rsp.b[3]==7&&rsp.b[4]==2&&gfx_u16(rsp.b+5)==320&&gfx_u16(rsp.b+7)==240&&rsp.b[9]==16);
+    cmd(GFX_INFO,NULL,0,GFX_OK); assert(rsp.b[3]==7&&rsp.b[4]==GFX_VERSION&&gfx_u16(rsp.b+5)==320&&gfx_u16(rsp.b+7)==240&&rsp.b[9]==16);
     uint8_t c=0x1c;cmd(GFX_CLEAR,&c,1,GFX_OK);
     for(unsigned i=0;i<PGFX_W*PGFX_H;i++)assert(s.pix[i]==0x07e0);
     uint8_t r[26];
@@ -60,6 +60,26 @@ int main(void){
     assert(s.pix[239*320]==0x051f&&s.pix[239*320+1]==0xbbaa);
     cmd(GFX_PIXELS565,r,7,GFX_BAD_LENGTH);
 
+    for(unsigned i=0;i<26;i++)r[i]=(uint8_t)(i*37+1);
+    cmd(GFX_ECHO,r,26,GFX_OK);assert(rsp.b[3]==26&&!memcmp(rsp.b+4,r,26));
+    for(unsigned i=0;i<8;i++)gfx_put_word(&req,i,gfx_word(&rsp,i));
+    assert(!memcmp(&req,&rsp,sizeof req)&&gfx_word(&rsp,0)>>24==GFX_RSP);
+    /* Nothing outside the rows that gfx_dirty_rows names may change. */
+    static gfx_surface before;uint32_t rnd=1;unsigned drawn=0;
+    for(unsigned n=0;n<4000;n++){
+        for(unsigned i=0;i<26;i++){rnd=rnd*1664525u+1013904223u;r[i]=(uint8_t)(rnd>>24);}
+        for(unsigned i=0;i<12;i+=2)gfx_put16(r+i,(uint16_t)(gfx_u16(r+i)%((i&2)?240:320)));
+        static const uint8_t lens[]={0,0,1,9,26,0,2,10,10,14,12,26,26};
+        uint8_t op=(uint8_t)(rnd%13);
+        if(op==GFX_TEXT565){r[6]=(uint8_t)(1+r[6]%4);for(unsigned i=7;i<12;i++)r[i]=(uint8_t)(33+r[i]%90);}
+        before=s;
+        gfx_packet_make(&req,GFX_REQ,op,1,r,lens[op]);gfx_execute(&s,&req,&rsp);
+        if(rsp.b[1]!=GFX_OK){assert(!memcmp(&before,&s,sizeof s));continue;}
+        unsigned y0,y1;gfx_dirty_rows(&req,&y0,&y1);assert(y1<=PGFX_H);drawn+=y1>y0;
+        for(unsigned y=0;y<PGFX_H;y++)if(y<y0||y>=y1)assert(!memcmp(before.pix+y*PGFX_W,s.pix+y*PGFX_W,PGFX_W*2));
+    }
+    assert(drawn>1500);
+
     cmd(GFX_PATTERN,NULL,0,GFX_OK);assert(s.pix[0]==0xffff&&s.pix[319]==0);
     assert(gfx_vga_color565(0xf800)==31&&gfx_vga_color565(0x07e0)==(31u<<6)&&gfx_vga_color565(0x001f)==(31u<<11));
     assert(gfx_vga_color565(0xffff)==(31|(31u<<6)|(31u<<11)));
@@ -79,7 +99,7 @@ int main(void){
     }
     assert(hlow==48*525&&vlow==2*400&&visible==320*480);
     assert(guarded.pre==0xaabbccdd&&guarded.post==0x11223344);
-    gfx_vga_expand(expanded,&s);
+    gfx_vga_expand(expanded,&s,0,PGFX_H);
     gfx_scanline(blank_hi,&s,480);gfx_scanline(blank_lo,&s,490);
     for(unsigned frame=0;frame<2;frame++){
         span_words=span_count=0;
@@ -87,6 +107,7 @@ int main(void){
         assert(span_words==VGA_WORDS*VGA_LINES&&span_count==PGFX_DMA_BLOCKS);
     }
     puts("PASS: both frames of autonomous DMA schedule exactly match all 210000 expected words");
+    puts("PASS: echo, link words, and the changed rows of 4000 random commands");
     puts("PASS: v1 RGB332 packet compatibility; v2 RGB565 commands; actual MicroRender fill, line, triangle, font and pixels; clipping, CRC, 65536-color mapping, all 525 VGA scanlines.");
     return 0;
 }

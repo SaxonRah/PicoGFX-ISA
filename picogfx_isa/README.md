@@ -1,4 +1,4 @@
-# PicoGFX-ISA v0.5.1 — MicroRender frontend
+# PicoGFX-ISA v0.7: MicroRender frontend
 
 Two-processor experimental ISA graphics coprocessor based on:
 - PicoGUS 2.0 RP2040, rev 2023, as an ISA I/O frontend.
@@ -11,6 +11,35 @@ platform projects are not replaced. The new RP2350 application directly
 links the repository's `microrender::gfx` CMake target, including the
 real renderer, line, triangle and 5x7 font routines. Do not use the
 old standalone v0.1 PowerShell build script inside this project.
+
+## v0.7 blocks of pixels
+
+BLOCK uploads a rectangle as plain bytes with a checksum, 640 bytes at a time
+instead of 22 ([protocol](docs/PROTOCOL.md)). It needs PicoGUS build 6 and the
+v0.7 daughter firmware; everything else also works with one of them older. It uses
+ports up to base+15, so DOSBox-X needs `ports = 2a0-2af:86a0`.
+With `wide ports = 2a8-2af` (ISA8888 from 2026-12-27) it sends four bytes per access.
+
+## v0.6 fast link and updates over ISA
+
+The two boards need this version **together**: v0.6 does not talk to v0.5.
+
+- The link runs on PIO at both ends, from 100 kHz to 16.7 MHz, 8.3 MHz
+  after power-on. `PGSPEED.EXE` finds the fastest value without errors.
+- After a command only the changed rows are prepared again for the monitor.
+- The PicoGUS firmware runs from RAM at 200 MHz with PicoGUS's own power-up
+  settings, and updates itself over the ISA bus (`PGFLASH.EXE`).
+
+`demo/pgfx.ps1` runs it all on an ISA8888 PC:
+
+    .\pgfx.ps1 speed            # results also in PGSPEED.TXT
+    .\pgfx.ps1 flash-picogus    # demo\PICOGUS.BIN over ISA
+    .\pgfx.ps1 flash-pico       # demo\PICO.UF2 over the Pico Plus 2's USB cable
+    .\pgfx.ps1 demo
+
+After a build, copy `host/build/picogfx_isa.bin` to `demo/PICOGUS.BIN` and
+`build/picogfx_vga.uf2` to `demo/PICO.UF2`. The DOS programs build with
+Open Watcom: `wcl -bt=dos -ms -ox pgspeed.c`.
 
 ## v0.5.1 multimeter diagnostics
 
@@ -151,7 +180,7 @@ Or:
 
     .\build_picogfx.bat all
 
-To choose a different eight-aligned ISA port (verify the range is unused):
+To choose a different sixteen-aligned ISA port (verify the range is unused):
 
     .\build_picogfx.bat host 0x2A0
 
@@ -186,12 +215,12 @@ You can list installed SDKs with
    Back up stock firmware and settings first; keep original recovery UF2.
    Ensure stock MIDI and volume outputs are not driving return lines. Link
    the boards with the specified harness and common digital ground.
-   USB CDC should report INFO version 2, 320x240 RGB16, successful commands.
+   USB CDC should report INFO version 4, 320x240 RGB16, successful commands.
    Expected image changes: blue clear, red rect, green triangle, then pattern.
 3. **ISA integration**. If step 2 succeeds, disconnect and power down both
    boards before flashing the spare PicoGUS with `picogfx_isa.uf2`, then
    reconnect safely. First read custom logical ISA base+0 == D2 and base+5
-   == 02. On Windows 10 map logical ISA 0x2A0–0x2A7 via ISA8888 driver; actual
+   == 04. On Windows 10 map logical ISA 0x2A0–0x2AF via ISA8888 driver; actual
    host port window differs per system. Avoid any conflicts/10-bit aliases.
 4. Use the included Open Watcom source `tools/dos_demo.c` for a DOS proof
    or the published mailbox API for your authorized ISA8888 tool.

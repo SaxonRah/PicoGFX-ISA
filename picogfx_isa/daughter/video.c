@@ -10,13 +10,13 @@
 static uint32_t visible[PGFX_SCANOUT_PIXELS] __attribute__((aligned(16)));
 static uint32_t blank[2][VGA_WORDS] __attribute__((aligned(16)));
 
-void gfx_video_refresh(const gfx_surface *s){
-    gfx_vga_expand(visible,s);
+void gfx_video_refresh(const gfx_surface *s,unsigned y0,unsigned y1){
+    gfx_vga_expand(visible,s,y0,y1);
     /* Tearing is possible while scanout is live. Sync bits never change. */
 }
 
 bool gfx_video_start(const gfx_surface *s){
-    gfx_video_refresh(s);
+    gfx_video_refresh(s,0,PGFX_H);
     gfx_scanline(blank[0],s,480);
     gfx_scanline(blank[1],s,490);
     pgfx_video_dma_init();
