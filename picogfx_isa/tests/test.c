@@ -1,11 +1,25 @@
 #include <assert.h>
 #include <stdio.h>
 #include "pgfx_protocol.h"
-#include "scanline.h"
+#include "frameplan.h"
 static struct {uint32_t pre;gfx_surface s;uint32_t post;} guarded;
 #define s (guarded.s)
 static gfx_packet req,rsp;
 static uint32_t row[VGA_WORDS],prev[VGA_WORDS];
+static uint32_t expanded[PGFX_SCANOUT_PIXELS],blank_hi[VGA_WORDS],blank_lo[VGA_WORDS];
+static unsigned span_words,span_count;
+static void verify_span(const uint32_t *p,unsigned n){
+    assert(n>0);
+    ++span_count;
+    for(unsigned i=0;i<n;i++){
+        unsigned y=span_words/VGA_WORDS,x=span_words%VGA_WORDS;
+        assert(y<VGA_LINES);
+        if(x==0)gfx_scanline(row,&s,y);
+        assert(p[i]==row[x]);
+        ++span_words;
+    }
+}
+
 static void cmd(uint8_t op,const uint8_t *d,uint8_t n,uint8_t expect){
     gfx_packet_make(&req,GFX_REQ,op,0x71,d,n);
     gfx_execute(&s,&req,&rsp);
@@ -65,6 +79,14 @@ int main(void){
     }
     assert(hlow==48*525&&vlow==2*400&&visible==320*480);
     assert(guarded.pre==0xaabbccdd&&guarded.post==0x11223344);
+    gfx_vga_expand(expanded,&s);
+    gfx_scanline(blank_hi,&s,480);gfx_scanline(blank_lo,&s,490);
+    for(unsigned frame=0;frame<2;frame++){
+        span_words=span_count=0;
+        gfx_vga_frame_plan(expanded,blank_hi,blank_lo,verify_span);
+        assert(span_words==VGA_WORDS*VGA_LINES&&span_count==PGFX_DMA_BLOCKS);
+    }
+    puts("PASS: both frames of autonomous DMA schedule exactly match all 210000 expected words");
     puts("PASS: v1 RGB332 packet compatibility; v2 RGB565 commands; actual MicroRender fill, line, triangle, font and pixels; clipping, CRC, 65536-color mapping, all 525 VGA scanlines.");
     return 0;
 }

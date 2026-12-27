@@ -48,3 +48,10 @@ target_compile_definitions(picogfx_link_bench PRIVATE GFX_LINK_ONLY=1)
 pico_enable_stdio_usb(picogfx_link_bench 1)
 # Do not use USB interrupts during time-critical ISA polling.
 pico_enable_stdio_usb(picogfx_isa 0)
+
+# Independent GPIO/DMM diagnostic for a disconnected PicoGUS.
+add_executable(picogfx_host_gpio_probe ../common/gpio_probe.c)
+target_link_libraries(picogfx_host_gpio_probe pico_stdlib)
+pico_enable_stdio_uart(picogfx_host_gpio_probe 0)
+pico_enable_stdio_usb(picogfx_host_gpio_probe 1)
+pico_add_extra_outputs(picogfx_host_gpio_probe)

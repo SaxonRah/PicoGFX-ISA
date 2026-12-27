@@ -1,4 +1,4 @@
-# PicoGFX-ISA v0.3 — MicroRender frontend
+# PicoGFX-ISA v0.5.1 — MicroRender frontend
 
 Two-processor experimental ISA graphics coprocessor based on:
 - PicoGUS 2.0 RP2040, rev 2023, as an ISA I/O frontend.
@@ -11,6 +11,47 @@ platform projects are not replaced. The new RP2350 application directly
 links the repository's `microrender::gfx` CMake target, including the
 real renderer, line, triangle and 5x7 font routines. Do not use the
 old standalone v0.1 PowerShell build script inside this project.
+
+## v0.5.1 multimeter diagnostics
+
+Two new standalone GPIO probes are available through the existing VS Code
+projects. See the root README for exact phase tables, build instructions
+and DMM measurements. Keep the PicoGUS and daughter disconnected while
+running these probes. The usual firmware sources are untouched. Native
+tests verify that only intended output GPIOs are driven; return inputs
+remain inputs, with weak pull-up/down selection.
+
+## v0.5 link bring-up
+
+The v0.4 startup pattern and sync test worked on the user's real monitor,
+including the connected harness. The host still reported F0. The new
+software slave runs on daughter core 1, the existing autonomous scanout
+is untouched, and core 0 renders and logs. The host bench logs specific
+READY and response validation errors. A 50 kHz maximum clock, complete
+32-byte CS assertion, bounded edge timeouts, and >=2 ms READY-low time
+make the link more observable. The same harness and protocol are used.
+Rebuild and flash **both** images (see the root README); the host and
+daughter USB logs are both required to diagnose remaining faults.
+Native mock GPIO tests check the real receiver code's byte/bit ordering
+and recovery; target compilation and hardware v0.5 tests remain pending.
+
+## v0.4 VGA bring-up (retained)
+
+See the root overlay README for the two independent VS Code build targets.
+The new sync-only diagnostic (`picogfx_vga_sync_test.uf2`) has a USB CDC
+heartbeat, a blinking user LED, and fixed PIO sync on GP16/GP17. This image
+does not implement the SPI link, so only use it with the daughter disconnected.
+
+The full GPU (`picogfx_vga.uf2`) now feeds PIO from a cyclic scatter/gather DMA
+schedule with 1005 blocks, totaling 210000 words per complete VGA frame.
+Three DMA channels provide data transfer, AL3 control descriptors and rewind.
+Visible RGB565 pixels are converted to their 32-bit physical output words
+in SRAM after graphics updates. Each expanded row is reused for two lines.
+Blank/porch words are shared. No CPU is required to meet per-line deadlines.
+The USB CDC peripheral is enabled, with a repeating diagnostic and a solid GP25
+LED when the initial DMA FIFO has been filled. Tear-free present is not yet
+implemented. Native tests validate the complete schedule versus the original
+scanline encoding, not actual hardware behavior. No PSRAM initialization.
 
 ## v0.3: native Raspberry Pi Pico VS Code projects
 
@@ -82,7 +123,7 @@ build cache, not the MicroRender source or other build directories:
 - 320x240 RGB565 framebuffer (150 KiB internal SRAM). Colors expand
   into physical RGB555 (32,768 display colors) for VGA. The green low
   bit is discarded. 640x480 nominal 60 Hz sync timing, 2x pixel/line
-  replication. Core 1 handles PIO and chained DMA, core 0 handles rendering.
+  replication. Autonomous PIO and chained DMA scan out; core 0 renders and core 1 handles the link in v0.5.
 - Retained RGB332 command opcodes 00–05 (wire framing unchanged).
 - Extended native RGB565 commands: clear, rect, horizontal pixel run,
   full-screen-bounded line and triangle, printable ASCII 5x7 text.
@@ -93,8 +134,8 @@ build cache, not the MicroRender source or other build directories:
 
 **Status:** Portable C tests compiled and passed against actual MicroRender
 sources, including ASan/UBSan (LeakSanitizer disabled because the environment
-does not support its process inspection). ARM SDK/toolchain and hardware
-tests are not yet run. No actual monitor FPS or electrical timing claim.
+does not support its process inspection). The user verified the v0.4 monitor output. ARM SDK/toolchain and hardware
+tests of v0.5 are not yet run here. No actual monitor FPS or electrical timing claim.
 The VGA backend is newly implemented, not the pre-existing MicroRender LCD
 backend. Independent scanout and rendering permit live tearing until a
 future present/swap scheme. PSRAM is not initialized yet.
@@ -163,6 +204,8 @@ You can list installed SDKs with
 On a host with a C compiler and POSIX shell:
 
     sh picogfx_isa/tests/run.sh
+    sh picogfx_isa/tests/run_link.sh
+    sh picogfx_isa/tests/run_gpio_probe.sh
 
 The script directly builds MicroRender's shared `gfx.c`, `gfx_triangle.c`,
 and `gfx_font5x7.c` against the PicoGFX commands. An optional first argument

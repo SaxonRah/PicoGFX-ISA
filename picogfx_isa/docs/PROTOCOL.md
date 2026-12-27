@@ -25,7 +25,7 @@ Sequence: clear local mailbox, write exactly 32 bytes to data, submit, poll stat
 | 4–29 | data padded with zeros |
 | 30–31 | CRC16-CCITT-FALSE (poly 1021, init FFFF, no xor-out), little endian, bytes 0..29 |
 
-SPI mode 0 MSB first. Host must check READY high, hold off 20 us (preload), perform one 32-byte transaction, wait READY low, then wait high to read response in next transaction (NOP). Daughter holds READY low >=120 us. A timeout is bounded (500 ms per ready wait). Status F0 is host-local link error, not a report of whether a timed-out command executed. No automatic retry of potentially executed commands.
+SPI mode 0 MSB first. Host must check READY high, hold off 30 us (preload), perform one 32-byte transaction, wait READY low, then wait high to read response in next transaction (NOP). Daughter holds READY low >=2 ms in v0.5. The receiver aborts and re-arms after premature CS release, an extra clock, or a 100 ms edge/release timeout. A timeout is bounded (500 ms per ready wait). Status F0 is host-local link error, not a report of whether a timed-out command executed. No automatic retry of potentially executed commands.
 
 ## Commands
 
@@ -60,4 +60,4 @@ Response status: 00 success; 01 bad packet; 02 bad opcode; 03 bad length; 04 out
 
 ## Bandwidth target
 
-v0.2 remains intentionally command-limited (bitbang <500 kHz, 32-byte command + 32-byte reply transaction). One CLEAR or RECT covers large pixel regions locally; bulk uploads are intentionally slow. Later switch the host to PIO SPI with DMA (target 8–20 MHz only after signal-integrity testing), and introduce streamed DMA/bulk transfer with CRC verification. At 20 MHz the raw line capacity is 2.5 MB/s; a full 320x240x16bpp frame at 60 Hz is 9.22 MB/s before framing, so command rendering and dirty-region uploads remain important. True VGA compatibility requires a new ISA memory-decode front end, not merely a faster serial link.
+The v0.5 bring-up remains intentionally command-limited (bitbang <=50 kHz, 32-byte command + 32-byte reply transaction). One CLEAR or RECT covers large pixel regions locally; bulk uploads are intentionally slow. Later switch the host to PIO SPI with DMA (target 8–20 MHz only after signal-integrity testing), and introduce streamed DMA/bulk transfer with CRC verification. At 20 MHz the raw line capacity is 2.5 MB/s; a full 320x240x16bpp frame at 60 Hz is 9.22 MB/s before framing, so command rendering and dirty-region uploads remain important. True VGA compatibility requires a new ISA memory-decode front end, not merely a faster serial link.

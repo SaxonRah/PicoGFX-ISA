@@ -24,35 +24,58 @@ static bool wait_ready(bool high) {
     while(gpio_get(PIN_READY)!=high) { if(time_reached(t))return false; tight_loop_contents(); }
     return true;
 }
-static bool exchange(const gfx_packet *tx,gfx_packet *rx) {
-    if(!wait_ready(true))return false;
-    /* Time for daughter hardware SPI slave to preload its TX FIFO. */
-    busy_wait_us_32(20);
-    if(!gpio_get(PIN_READY))return false;
+/* Deliberately slow and generous for the wired prototype. Mode 0,
+ * full 32-byte transaction under one CS assertion. */
+enum { HALF_US=10, CS_US=30 };
+#ifdef GFX_LINK_ONLY
+static void link_report(const char *phase,const char *reason,const gfx_packet *rx) {
+    printf("link %s: %s ready=%u cs=%u sck=%u mosi=%u miso=%u",
+           phase,reason,(unsigned)gpio_get(PIN_READY),(unsigned)gpio_get(PIN_CS),
+           (unsigned)gpio_get(PIN_SCK),(unsigned)gpio_get(PIN_MOSI),
+           (unsigned)gpio_get(PIN_MISO));
+    if(rx)printf(" rx=%02x %02x %02x %02x crc=%04x calc=%04x",
+                 rx->b[0],rx->b[1],rx->b[2],rx->b[3],
+                 gfx_u16(rx->b+30),gfx_crc(rx->b,30));
+    printf("\n");
+}
+#else
+#define link_report(phase,reason,rx) ((void)0)
+#endif
+static bool exchange(const gfx_packet *tx,gfx_packet *rx,const char *phase) {
+    (void)phase;
+    if(!wait_ready(true)){link_report(phase,"READY_HIGH_TIMEOUT",NULL);return false;}
+    busy_wait_us_32(CS_US);
+    if(!gpio_get(PIN_READY)){link_report(phase,"READY_DROPPED_BEFORE_CS",NULL);return false;}
     gpio_put(PIN_CS,0);
-    busy_wait_us_32(2);
+    busy_wait_us_32(CS_US);
     for(unsigned i=0;i<GFX_BYTES;i++){
         uint8_t out=tx->b[i],in=0;
         for(unsigned bit=0;bit<8;bit++){
             gpio_put(PIN_MOSI,(out&0x80)!=0); out<<=1;
-            busy_wait_us_32(1);
-            gpio_put(PIN_SCK,1); busy_wait_us_32(1);
+            busy_wait_us_32(HALF_US);
+            gpio_put(PIN_SCK,1); busy_wait_us_32(HALF_US);
             in=(uint8_t)((in<<1)|gpio_get(PIN_MISO));
             gpio_put(PIN_SCK,0);
         }
         rx->b[i]=in;
     }
-    busy_wait_us_32(2); gpio_put(PIN_CS,1);
+    busy_wait_us_32(CS_US); gpio_put(PIN_CS,1);
     /* Each transfer must be consumed before the next READY-high. */
-    return wait_ready(false);
+    if(!wait_ready(false)){link_report(phase,"READY_LOW_TIMEOUT",rx);return false;}
+    return true;
 }
 static void submit_link(const gfx_packet *req,gfx_packet *rsp) {
     gfx_packet ignored,nop;
-    if(gfx_packet_valid(req,GFX_REQ)){
-        gfx_packet_make(&nop,GFX_REQ,GFX_NOP,(uint8_t)(req->b[2]^0x80),NULL,0);
-        if(exchange(req,&ignored)&&exchange(&nop,rsp)&&gfx_packet_valid(rsp,GFX_RSP)&&rsp->b[2]==req->b[2])return;
-    } else {
+    if(!gfx_packet_valid(req,GFX_REQ)){
         gfx_packet_make(rsp,GFX_RSP,GFX_BAD_PACKET,req->b[2],NULL,0); return;
+    }
+    gfx_packet_make(&nop,GFX_REQ,GFX_NOP,(uint8_t)(req->b[2]^0x80),NULL,0);
+    if(exchange(req,&ignored,"request") && exchange(&nop,rsp,"reply")){
+        if(rsp->b[0]!=GFX_RSP)link_report("reply","BAD_MAGIC",rsp);
+        else if(rsp->b[3]>GFX_PAYLOAD)link_report("reply","BAD_LENGTH",rsp);
+        else if(gfx_u16(rsp->b+30)!=gfx_crc(rsp->b,30))link_report("reply","BAD_CRC",rsp);
+        else if(rsp->b[2]!=req->b[2])link_report("reply","BAD_SEQUENCE",rsp);
+        else return;
     }
     gfx_packet_make(rsp,GFX_RSP,GFX_LINK_ERROR,req->b[2],NULL,0);
 }
@@ -65,7 +88,7 @@ static void bench_command(uint8_t op,uint8_t seq,const uint8_t *d,uint8_t n) {
 }
 int main(void){
     stdio_init_all(); link_init();
-    printf("PicoGFX link bench; ISA interface disabled.\n");
+    printf("PicoGFX v0.5 link bench; ISA disabled; mode 0 <=50 kHz.\n");
     uint8_t seq=0;
     for(;;){
         bench_command(GFX_INFO,seq++,NULL,0);

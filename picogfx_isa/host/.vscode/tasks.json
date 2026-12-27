@@ -39,6 +39,25 @@
                 "panel": "dedicated"
             },
             "problemMatcher": []
+        },
+        {
+            "label": "PicoGFX: Build GPIO probe",
+            "type": "process",
+            "command": "${env:HOME}/.pico-sdk/ninja/v1.12.1/ninja",
+            "windows": {
+                "command": "${env:USERPROFILE}/.pico-sdk/ninja/v1.12.1/ninja.exe"
+            },
+            "args": [
+                "-C",
+                "${workspaceFolder}/build",
+                "picogfx_host_gpio_probe"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": "$gcc"
         }
     ]
 }

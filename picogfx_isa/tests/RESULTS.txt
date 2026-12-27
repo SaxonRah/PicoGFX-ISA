@@ -10,3 +10,26 @@ database paths, shared daughter target, and separate build directories).
 Native renderer test re-run: PASS. Firmware C/PIO files unchanged.
 Actual Pico extension launch/configure, ARM build, and hardware flash not run
 in this Linux workspace (VS Code extension, Pico SDK, CMake and ARM GCC absent).
+v0.4: Native frame-plan test simulated two complete frames, 1005 spans and
+210000 words/frame, and matched every output word to gfx_scanline. PASS.
+Static arithmetic for sync-only PIO: HSYNC 704 high + 96 low instruction
+cycles, VSYNC 523 high + 2 low lines. PASS. Main scanout arrays 480080 bytes.
+The RP2350 AL3 control register order and DMA SDK function signatures were
+checked against Pico SDK 2.3.0 source. Real DMA operation, assembly/link,
+USB enumeration and monitor sync NOT tested on hardware here. No host
+source changes.
+v0.5: User verified v0.4 VGA sync and full GPU output; connected pattern
+remained static with link F0. Video sources and wire assignments unchanged.
+Native actual daughter receiver with scripted GPIO/timer: full-duplex
+32-byte transfer bit-exact in both directions, early CS, missing/stuck
+clock, extra clock, stuck CS and subsequent good transfer PASS.
+Host GFX_LINK_ONLY mock SDK syntax check PASS.
+Native renderer/scanout tests and VS Code static checks re-run PASS.
+Mock GPIO tests cannot prove electrical or actual core1/GPIO timing;
+ARM cross-build and v0.5 physical board tests NOT RUN.
+v0.5.1: Both GPIO probe configurations native mock SDK tests PASS:
+all six phases, correct GPIO pin assignments, expected output latches,
+input-only pull states, and only the five intended GPIOs initialized.
+Existing receiver test and Pico VS Code static checks PASS. Normal host
+and VGA application sources and protocol unchanged. Actual target build
+and physical electrical tests not run here.

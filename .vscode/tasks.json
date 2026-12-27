@@ -39,6 +39,63 @@
                 "panel": "dedicated"
             },
             "problemMatcher": []
+        },
+        {
+            "label": "PicoGFX: Build VGA sync test",
+            "type": "process",
+            "command": "${env:HOME}/.pico-sdk/ninja/v1.12.1/ninja",
+            "windows": {
+                "command": "${env:USERPROFILE}/.pico-sdk/ninja/v1.12.1/ninja.exe"
+            },
+            "args": [
+                "-C",
+                "${workspaceFolder}/build",
+                "picogfx_vga_sync_test"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "PicoGFX: Build VGA GPU",
+            "type": "process",
+            "command": "${env:HOME}/.pico-sdk/ninja/v1.12.1/ninja",
+            "windows": {
+                "command": "${env:USERPROFILE}/.pico-sdk/ninja/v1.12.1/ninja.exe"
+            },
+            "args": [
+                "-C",
+                "${workspaceFolder}/build",
+                "picogfx_vga"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "PicoGFX: Build GPIO probe",
+            "type": "process",
+            "command": "${env:HOME}/.pico-sdk/ninja/v1.12.1/ninja",
+            "windows": {
+                "command": "${env:USERPROFILE}/.pico-sdk/ninja/v1.12.1/ninja.exe"
+            },
+            "args": [
+                "-C",
+                "${workspaceFolder}/build",
+                "picogfx_daughter_gpio_probe"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": "$gcc"
         }
     ]
 }

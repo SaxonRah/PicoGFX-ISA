@@ -1,0 +1,34 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
+; Standalone sync only, no DMA, no frame buffer, no SPI, no second core.
+; Sysclk divider makes one HSYNC instruction cycle one nominal VGA pixel.
+; 704 high + 96 low = 800 cycles, negative polarity.
+.program pgfx_hsync
+.wrap_target
+    set pins, 1 [30]        ; 31
+    set x, 20               ; 1
+high_loop:
+    jmp x-- high_loop [31]  ; 21*32 = 672, total high 704
+    set pins, 0 [31]        ; 32
+    set x, 1 [31]           ; 32
+low_loop:
+    jmp x-- low_loop [15]   ; 2*16 = 32, total low 96
+.wrap
+
+; VSYNC follows complete HSYNC pulses at full PIO clock.
+; Constant 522 placed in OSR before starting; 523 lines high and 2 low.
+; The low-going VSYNC edge is aligned to an HSYNC rising edge.
+.program pgfx_vsync
+.wrap_target
+    set pins, 1
+    mov x, osr
+vhigh:
+    wait 0 gpio 16
+    wait 1 gpio 16
+    jmp x-- vhigh
+    set pins, 0
+    set x, 1
+vlow:
+    wait 0 gpio 16
+    wait 1 gpio 16
+    jmp x-- vlow
+.wrap
