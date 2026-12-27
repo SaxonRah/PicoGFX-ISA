@@ -140,10 +140,74 @@ int main(void){
     }
 }
 #else
+/* What the bus did last, for bus_watch: port, bit 16 = read, and a count. */
+static volatile uint32_t last_port,port_beat,accesses; /* accesses: all but picture bytes */
+static void note(unsigned line,const char *text){
+    uint8_t d[GFX_PAYLOAD],n=0;
+    gfx_packet p,r;
+    uint32_t w[GFX_BYTES/4];
+    gfx_put16(d,8);gfx_put16(d+2,(uint16_t)(8+24*line));gfx_put16(d+4,0xffe0);d[6]=2;
+    while(text[n] && n<19){d[7+n]=(uint8_t)text[n];n++;}
+    gfx_packet_make(&p,GFX_REQ,GFX_TEXT565,(uint8_t)(line+1),d,(uint8_t)(7+n));
+    for(unsigned i=0;i<GFX_BYTES/4;i++)w[i]=gfx_word(&p,i);
+    link_send(w,GFX_BYTES/4,p.b[2],&r);
+}
+static void note_hex(unsigned line,const char *name,uint32_t v,unsigned digits){
+    char s[20];
+    unsigned n=0;
+    while(name[n]){s[n]=name[n];n++;}
+    while(digits--)s[n++]="0123456789ABCDEF"[(v>>(4*digits))&15];
+    s[n]=0;
+    note(line,s);
+}
+static void note_state(const char *what){
+    mailbox_view v;
+    uint32_t p=last_port,beat=port_beat,n=accesses,pins=gpio_get_all();
+    mailbox_state(&v);
+    note(0,what);
+    note_hex(1,(p>>16)&1?"LAST READ ":"LAST WRITE ",p&0x3ff,3);
+    note_hex(2,"STATE/TX/RX ",v.state<<16|v.tx<<8|v.rx,6);
+    note_hex(3,"LEFT ",v.left,5);
+    note_hex(4,"FRAME ",v.frame<<4|v.error,4);
+    note_hex(5,"IOW/IOR/RDY ",((pins>>IOW_PIN)&1)<<8|((pins>>IOR_PIN)&1)<<4|((pins>>IOCHRDY_PIN)&1),3);
+    note_hex(6,"ADDRESS ",(pins>>AD0_PIN)&0x3ff,3);
+    note_hex(7,"COUNT ",n,8);
+    busy_wait_us_32(1000);
+    note(8,port_beat!=beat?"CARD CPU RUNS":"CARD CPU STOPPED");
+}
+/* When the PC freezes it cannot tell where, but this board and the monitor still
+ * work: say it there. Two signs: an ISA read or write that does not end (they
+ * last about a microsecond), and, if the PC asked for it (GFX_CTL_WATCH), no
+ * access to our ports for three seconds. If it is this card that holds the bus,
+ * let go of it. */
+void bus_watch(void){
+    static uint32_t since,before,quiet,seen,seen_left;
+    static bool low,told,forced,told_quiet;
+    uint32_t now=time_us_32(),pins=gpio_get_all();
+    bool rd=!((pins>>IOR_PIN)&1),wr=!((pins>>IOW_PIN)&1);
+    if((!rd && !wr) || !low || now-before>20){ /* not watched all the time: from the start */
+        low=rd||wr;since=now;told=false;
+        if(forced){gpio_set_outover(IOCHRDY_PIN,GPIO_OVERRIDE_NORMAL);forced=false;}
+    } else if(!forced && now-since>1000 && ((pins>>IOCHRDY_PIN)&1)){
+        gpio_set_outover(IOCHRDY_PIN,GPIO_OVERRIDE_LOW);forced=true;
+    } else if(!told && now-since>500000){
+        note_state(forced?"HELD BY THIS CARD":rd?"BUS STUCK IN READ":"BUS STUCK IN WRITE");
+        told=told_quiet=true;
+        now=time_us_32();
+    }
+    if(seen!=accesses || seen_left!=bulk_left || !mailbox_watched()){
+        seen=accesses;seen_left=bulk_left;quiet=now;told_quiet=false;
+    } else if(!told_quiet && now-quiet>3000000){
+        note_state("PC STOPPED");
+        told_quiet=true;
+        now=time_us_32();
+    }
+    before=now;
+}
 static void link_worker(void){
     for(;;){
         if(mailbox_work()){mailbox_wait_ack();fw_restart();}
-        tight_loop_contents();
+        bus_watch();
     }
 }
 int main(void){
@@ -169,15 +233,25 @@ int main(void){
     for(;;){
         if(!pio_sm_is_rx_fifo_empty(pio0,0)){
             uint32_t v=pio_sm_get(pio0,0),p=v>>8;
-            if(p>=GFX_PORT && p<GFX_PORT+GFX_PORTS){
-                pio_sm_put(pio0,0,0xffffffffu);
-                port_write(p-GFX_PORT,(uint8_t)v);
+            if(p>=GFX_PORT+GFX_REG_BULK && p<GFX_PORT+GFX_PORTS){
+                /* A picture byte: the bus goes on at once. The next one is some
+                 * 800 ns away and waits in the PIO's FIFO if we are late. */
+                pio_sm_put(pio0,0,0u);
+                bulk_write((uint8_t)v);
+                last_port=p;
+            } else {
+                if(p>=GFX_PORT && p<GFX_PORT+GFX_PORTS){
+                    pio_sm_put(pio0,0,0xffffffffu);
+                    port_write(p-GFX_PORT,(uint8_t)v);
+                    last_port=p;accesses=accesses+1;
+                }
+                pio_sm_put(pio0,0,0u);
             }
-            pio_sm_put(pio0,0,0u);
-        }
+        } else port_beat=port_beat+1;
         if(!pio_sm_is_rx_fifo_empty(pio0,1)){
             uint32_t p=pio_sm_get(pio0,1);
             if(p>=GFX_PORT && p<GFX_PORT+GFX_PORTS){
+                last_port=p|1u<<16;accesses=accesses+1;
                 pio_sm_put(pio0,1,0xffffffffu);pio_sm_put(pio0,1,0x0000ff00u|port_read(p-GFX_PORT));
                 gpio_xor_mask(1u<<PIN_LED);
             } else pio_sm_put(pio0,1,0u);

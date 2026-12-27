@@ -110,10 +110,9 @@ static void pg_bulk(const u8 *p,unsigned n){
 /* A block of pixels. fill() writes bytes at..at+n-1 of it to buf. */
 #define PG_CHUNK 640u
 static unsigned pg_again; /* frames that the PicoGUS had to send twice */
-static int pg_block(u16 x,u16 y,u16 w,u16 h,u8 format,void (*fill)(u8 *buf,u32 at,unsigned n)){
+static int pg_stream(const u8 *d,u32 total,void (*fill)(u8 *buf,u32 at,unsigned n)){
     static u8 buf[PG_CHUNK];
-    u8 d[9];u16 crc=0xffff;u32 at,total=(u32)w*h*(format?1:2);unsigned n,i;int r;
-    put16(d,x);put16(d+2,y);put16(d+4,w);put16(d+6,h);d[8]=format;
+    u16 crc=0xffff;u32 at;unsigned n,i;int r;
     pg_submit(OP_BLOCK,d,9);
     for(at=0;at<total;at+=n){
         n=total-at<PG_CHUNK?(unsigned)(total-at):PG_CHUNK;
@@ -129,6 +128,17 @@ static int pg_block(u16 x,u16 y,u16 w,u16 h,u8 format,void (*fill)(u8 *buf,u32 a
     if(r!=PG_OK)return r;
     pg_again=get16(pg_reply+2);
     return get16(pg_reply)==crc?PG_OK:PG_BAD_DATA;
+}
+static int pg_block(u16 x,u16 y,u16 w,u16 h,u8 format,void (*fill)(u8 *buf,u32 at,unsigned n)){
+    u8 d[9];
+    put16(d,x);put16(d+2,y);put16(d+4,w);put16(d+6,h);d[8]=format;
+    return pg_stream(d,(u32)w*h*(format?1:2),fill);
+}
+/* A packed picture for the 256-color screen (common/pgfx_pack.h makes them). */
+static int pg_packed(u32 total,void (*fill)(u8 *buf,u32 at,unsigned n)){
+    u8 d[9];
+    memset(d,0,9);put32(d,total);d[8]=2;
+    return pg_stream(d,total,fill);
 }
 /* the PicoGUS firmware's build number; 0: older than build 3, which had none */
 static u16 pg_host_build(void){

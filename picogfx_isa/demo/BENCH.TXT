@@ -1,0 +1,7 @@
+Quake timedemo demo1, 2026-12-27 13:16, Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz, 4 cores, 8 logical, Microsoft Basic Display Adapter
+card, as in game.conf              969 frames  11.5 seconds  84.5 fps
+no card                            969 frames   5.7 seconds 169.7 fps
+card, own cores                    969 frames  12.1 seconds  80.0 fps
+card, output opengl                969 frames  24.0 seconds  40.4 fps
+card, output direct3d              969 frames  11.6 seconds  83.2 fps
+card, as in game.conf again        969 frames  11.9 seconds  81.1 fps

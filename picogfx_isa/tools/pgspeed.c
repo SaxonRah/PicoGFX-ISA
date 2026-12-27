@@ -64,6 +64,52 @@ static int picture(const char *name,u8 format,void (*fill)(u8 *,u32,unsigned)){
         name,ms/1000,ms%1000/10,draw/1000,draw%1000/10,again);
     return 1;
 }
+/* PGWALK.DAT: 60 pictures of a 3D game, each a length and a packed block.
+ * Reading the file is timed alone first and taken off. */
+static FILE *walk;
+static void from_file(u8 *buf,u32 at,unsigned n){(void)at;if(fread(buf,1,n,walk)!=n)memset(buf,0,n);}
+static int walking(void){
+    static u8 buf[PG_CHUNK];
+    u8 h[4];unsigned pass,n=0,again=0;int r=0;u32 left,bytes=0,ms[2];clock_t t;
+    walk=fopen("PGWALK.DAT","rb");
+    if(!walk){say("no PGWALK.DAT here: the packed pictures are not tested\n");return 1;}
+    setvbuf(walk,NULL,_IOFBF,8192);
+    for(pass=0;pass<2;pass++){
+        t=clock();
+        for(n=0;!r&&fread(h,1,4,walk)==4;n++){
+            left=get16(h)|(u32)get16(h+2)<<16;
+            if(pass){bytes+=left;r=pg_packed(left,from_file);again+=pg_again;}
+            else for(;left;left-=left<PG_CHUNK?left:PG_CHUNK)from_file(buf,0,left<PG_CHUNK?(unsigned)left:PG_CHUNK);
+        }
+        ms[pass]=(u32)(clock()-t)*(1000ul/CLOCKS_PER_SEC);
+        rewind(walk);
+    }
+    fclose(walk);
+    if(r||!n){say("packed pictures: ERROR %d at picture %u\n",r,n);return 0;}
+    ms[1]=ms[1]>ms[0]?ms[1]-ms[0]:1;
+    say("packed 320x200 pictures of a 3D walk: %u in %lu ms, %lu a second, %lu bytes each, %u frames sent twice\n",
+        n,ms[1],(u32)n*1000ul/ms[1],bytes/n,again);
+    return 1;
+}
+/* Pictures that DOSBox-X kept (screen file), one after the other. The number on
+ * the screen is the one that is being sent. */
+static int replay(const char *name){
+    u8 h[4];unsigned n=0,again=0;int r=0;u32 left,bytes=0,ms;clock_t t;
+    walk=fopen(name,"rb");
+    if(!walk){say("no %s here\n",name);return 0;}
+    setvbuf(walk,NULL,_IOFBF,8192);
+    t=clock();
+    while(!r&&fread(h,1,4,walk)==4){
+        left=get16(h)|(u32)get16(h+2)<<16;
+        printf("picture %u, %lu bytes   \r",++n,left);fflush(stdout);
+        r=pg_packed(left,from_file);bytes+=left;again+=pg_again;
+    }
+    ms=(u32)(clock()-t)*(1000ul/CLOCKS_PER_SEC);
+    fclose(walk);
+    say("\n%s: %u pictures, %lu bytes in %lu ms, %u frames sent twice\n",name,n,bytes,ms,again);
+    if(r)say("ERROR %d at picture %u\n",r,n);
+    return !r;
+}
 int main(int ac,char **av){
     int i,best=-1,use,blocks;
     u16 build;
@@ -83,12 +129,25 @@ int main(int ac,char **av){
         if(best<0){say("RESULT: FAIL, errors at the slowest speed\n");return 1;}
         use=best>0?best-1:0; /* one step below the edge */
     }
+    if(ac>2&&!stricmp(av[2],"watch")){
+        outp(GFX_PORT+GFX_REG_CONTROL,GFX_CTL_WATCH);
+        say("In 3 seconds the card's monitor should say PC STOPPED in yellow.\n");
+        return 0;
+    }
+    if(ac>2){
+        outp(GFX_PORT+GFX_REG_SPEED,use);
+        i=replay(av[2]);
+        say("RESULT: %s\n",i?"PASS":"FAIL");
+        return !i;
+    }
     say("longer test:\n");
     if(test(use,5000)){outp(GFX_PORT+GFX_REG_SPEED,2);say("RESULT: FAIL, errors in the longer test at %u kHz\n",khz[use]);return 1;}
     if(!blocks)say("No picture test: flash the new firmware on both boards first.\n");
     else if(!picture("full picture, 65536 colors",0,gradient)||!picture("full picture, 256 colors",1,rings)){
         say("RESULT: FAIL, a picture did not arrive\n");return 1;
     }
+    if(build<8||pg_command(1,0,0,1,3)!=PG_OK||pg_reply[0]<5)say("No packed pictures: they need PicoGUS build 8 and version 5 on the Pico Plus 2.\n");
+    else if(blocks&&!walking()){say("RESULT: FAIL, a packed picture did not arrive\n");return 1;}
     say("RESULT: PASS, fastest clean %u kHz, now set to %u kHz (speed %u)\n",best<0?khz[use]:khz[best],khz[use],use);
     return 0;
 }

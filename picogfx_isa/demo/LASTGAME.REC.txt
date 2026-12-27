@@ -1,0 +1,1130 @@
+   67.456 ms picture 1 starts, 3993 bytes, speed 8, 0 frames sent twice
+   84.830 ms picture 1 done, 3993 bytes, speed 8, 0 frames sent twice
+ 1056.015 ms picture 2 starts, 591 bytes, speed 8, 0 frames sent twice
+ 1067.586 ms picture 2 done, 591 bytes, speed 8, 0 frames sent twice
+ 1073.973 ms picture 3 starts, 496 bytes, speed 8, 0 frames sent twice
+ 1080.699 ms picture 3 done, 496 bytes, speed 8, 0 frames sent twice
+ 1087.693 ms picture 4 starts, 633 bytes, speed 8, 0 frames sent twice
+ 1094.590 ms picture 4 done, 633 bytes, speed 8, 0 frames sent twice
+ 1101.931 ms picture 5 starts, 514 bytes, speed 8, 0 frames sent twice
+ 1107.291 ms picture 5 done, 514 bytes, speed 8, 0 frames sent twice
+ 1113.534 ms picture 6 starts, 289 bytes, speed 8, 0 frames sent twice
+ 1118.327 ms picture 6 done, 289 bytes, speed 8, 0 frames sent twice
+ 1128.621 ms picture 7 starts, 711 bytes, speed 8, 0 frames sent twice
+ 1134.869 ms picture 7 done, 711 bytes, speed 8, 0 frames sent twice
+ 1143.235 ms picture 8 starts, 317 bytes, speed 8, 0 frames sent twice
+ 1148.243 ms picture 8 done, 317 bytes, speed 8, 0 frames sent twice
+ 1160.360 ms picture 9 starts, 467 bytes, speed 8, 0 frames sent twice
+ 1165.784 ms picture 9 done, 467 bytes, speed 8, 0 frames sent twice
+ 1172.651 ms picture 10 starts, 525 bytes, speed 8, 0 frames sent twice
+ 1178.129 ms picture 10 done, 525 bytes, speed 8, 0 frames sent twice
+ 1184.764 ms picture 11 starts, 402 bytes, speed 8, 0 frames sent twice
+ 1190.240 ms picture 11 done, 402 bytes, speed 8, 0 frames sent twice
+ 1200.548 ms picture 12 starts, 1495 bytes, speed 8, 0 frames sent twice
+ 1213.608 ms picture 12 done, 1495 bytes, speed 8, 0 frames sent twice
+ 1221.835 ms picture 13 starts, 3673 bytes, speed 8, 0 frames sent twice
+ 1232.216 ms picture 13 done, 3673 bytes, speed 8, 0 frames sent twice
+ 1314.750 ms picture 14 starts, 109 bytes, speed 8, 0 frames sent twice
+ 1319.159 ms picture 14 done, 109 bytes, speed 8, 0 frames sent twice
+ 1429.755 ms picture 15 starts, 17 bytes, speed 8, 0 frames sent twice
+ 1433.367 ms picture 15 done, 17 bytes, speed 8, 0 frames sent twice
+ 1543.344 ms picture 16 starts, 12 bytes, speed 8, 0 frames sent twice
+ 1547.841 ms picture 16 done, 12 bytes, speed 8, 0 frames sent twice
+ 1657.169 ms picture 17 starts, 17 bytes, speed 8, 0 frames sent twice
+ 1661.650 ms picture 17 done, 17 bytes, speed 8, 0 frames sent twice
+ 1730.978 ms picture 18 starts, 3086 bytes, speed 8, 0 frames sent twice
+ 1740.579 ms picture 18 done, 3086 bytes, speed 8, 0 frames sent twice
+ 1747.155 ms picture 19 starts, 876 bytes, speed 8, 0 frames sent twice
+ 1753.437 ms picture 19 done, 876 bytes, speed 8, 0 frames sent twice
+ 1760.243 ms picture 20 starts, 1394 bytes, speed 8, 0 frames sent twice
+ 1767.396 ms picture 20 done, 1394 bytes, speed 8, 0 frames sent twice
+ 1774.440 ms picture 21 starts, 2254 bytes, speed 8, 0 frames sent twice
+ 1782.181 ms picture 21 done, 2254 bytes, speed 8, 0 frames sent twice
+ 1886.591 ms picture 22 starts, 17 bytes, speed 8, 0 frames sent twice
+ 1890.217 ms picture 22 done, 17 bytes, speed 8, 0 frames sent twice
+ 2005.701 ms picture 23 starts, 12 bytes, speed 8, 0 frames sent twice
+ 2009.010 ms picture 23 done, 12 bytes, speed 8, 0 frames sent twice
+ 2113.712 ms picture 24 starts, 17 bytes, speed 8, 0 frames sent twice
+ 2117.113 ms picture 24 done, 17 bytes, speed 8, 0 frames sent twice
+ 2228.730 ms picture 25 starts, 12 bytes, speed 8, 0 frames sent twice
+ 2232.432 ms picture 25 done, 12 bytes, speed 8, 0 frames sent twice
+ 2315.263 ms picture 26 starts, 1618 bytes, speed 8, 0 frames sent twice
+ 2325.809 ms picture 26 done, 1618 bytes, speed 8, 0 frames sent twice
+ 2333.628 ms picture 27 starts, 1716 bytes, speed 8, 0 frames sent twice
+ 2340.652 ms picture 27 done, 1716 bytes, speed 8, 0 frames sent twice
+ 2347.810 ms picture 28 starts, 16 bytes, speed 8, 0 frames sent twice
+ 2352.269 ms picture 28 done, 16 bytes, speed 8, 0 frames sent twice
+ 2456.640 ms picture 29 starts, 12 bytes, speed 8, 0 frames sent twice
+ 2461.160 ms picture 29 done, 12 bytes, speed 8, 0 frames sent twice
+ 2571.235 ms picture 30 starts, 16 bytes, speed 8, 0 frames sent twice
+ 2575.707 ms picture 30 done, 16 bytes, speed 8, 0 frames sent twice
+ 2684.588 ms picture 31 starts, 12 bytes, speed 8, 0 frames sent twice
+ 2687.897 ms picture 31 done, 12 bytes, speed 8, 0 frames sent twice
+ 2744.605 ms picture 32 starts, 611 bytes, speed 8, 0 frames sent twice
+ 2750.816 ms picture 32 done, 611 bytes, speed 8, 0 frames sent twice
+ 2762.250 ms picture 33 starts, 3276 bytes, speed 8, 0 frames sent twice
+ 2771.645 ms picture 33 done, 3276 bytes, speed 8, 0 frames sent twice
+ 2803.040 ms picture 34 starts, 3477 bytes, speed 8, 0 frames sent twice
+ 2815.825 ms picture 34 done, 3477 bytes, speed 8, 0 frames sent twice
+ 2827.899 ms picture 35 starts, 11800 bytes, speed 8, 0 frames sent twice
+ 2849.335 ms picture 35 done, 11800 bytes, speed 8, 0 frames sent twice
+ 2858.989 ms picture 36 starts, 16710 bytes, speed 8, 0 frames sent twice
+ 2886.083 ms picture 36 done, 16710 bytes, speed 8, 0 frames sent twice
+ 3081.845 ms picture 37 starts, 49 bytes, speed 8, 0 frames sent twice
+ 3085.118 ms picture 37 done, 49 bytes, speed 8, 0 frames sent twice
+ 3339.404 ms picture 38 starts, 47 bytes, speed 8, 0 frames sent twice
+ 3342.926 ms picture 38 done, 47 bytes, speed 8, 0 frames sent twice
+ 3583.959 ms picture 39 starts, 49 bytes, speed 8, 0 frames sent twice
+ 3587.217 ms picture 39 done, 49 bytes, speed 8, 0 frames sent twice
+ 3838.616 ms picture 40 starts, 47 bytes, speed 8, 0 frames sent twice
+ 3841.924 ms picture 40 done, 47 bytes, speed 8, 0 frames sent twice
+ 4092.853 ms picture 41 starts, 49 bytes, speed 8, 0 frames sent twice
+ 4096.428 ms picture 41 done, 49 bytes, speed 8, 0 frames sent twice
+ 4337.331 ms picture 42 starts, 47 bytes, speed 8, 0 frames sent twice
+ 4340.797 ms picture 42 done, 47 bytes, speed 8, 0 frames sent twice
+ 4593.169 ms picture 43 starts, 49 bytes, speed 8, 0 frames sent twice
+ 4597.798 ms picture 43 done, 49 bytes, speed 8, 0 frames sent twice
+ 4836.023 ms picture 44 starts, 47 bytes, speed 8, 0 frames sent twice
+ 4840.673 ms picture 44 done, 47 bytes, speed 8, 0 frames sent twice
+ 5093.396 ms picture 45 starts, 49 bytes, speed 8, 0 frames sent twice
+ 5096.861 ms picture 45 done, 49 bytes, speed 8, 0 frames sent twice
+ 5349.120 ms picture 46 starts, 47 bytes, speed 8, 0 frames sent twice
+ 5352.766 ms picture 46 done, 47 bytes, speed 8, 0 frames sent twice
+ 5590.781 ms picture 47 starts, 49 bytes, speed 8, 0 frames sent twice
+ 5594.533 ms picture 47 done, 49 bytes, speed 8, 0 frames sent twice
+ 5848.860 ms picture 48 starts, 47 bytes, speed 8, 0 frames sent twice
+ 5857.615 ms picture 48 done, 47 bytes, speed 8, 0 frames sent twice
+ 6106.879 ms picture 49 starts, 49 bytes, speed 8, 0 frames sent twice
+ 6110.478 ms picture 49 done, 49 bytes, speed 8, 0 frames sent twice
+ 6348.638 ms picture 50 starts, 47 bytes, speed 8, 0 frames sent twice
+ 6352.026 ms picture 50 done, 47 bytes, speed 8, 0 frames sent twice
+ 6608.056 ms picture 51 starts, 49 bytes, speed 8, 0 frames sent twice
+ 6611.459 ms picture 51 done, 49 bytes, speed 8, 0 frames sent twice
+ 6850.825 ms picture 52 starts, 47 bytes, speed 8, 0 frames sent twice
+ 6855.268 ms picture 52 done, 47 bytes, speed 8, 0 frames sent twice
+ 7105.361 ms picture 53 starts, 49 bytes, speed 8, 0 frames sent twice
+ 7109.849 ms picture 53 done, 49 bytes, speed 8, 0 frames sent twice
+ 7362.729 ms picture 54 starts, 47 bytes, speed 8, 0 frames sent twice
+ 7366.115 ms picture 54 done, 47 bytes, speed 8, 0 frames sent twice
+ 7604.800 ms picture 55 starts, 49 bytes, speed 8, 0 frames sent twice
+ 7608.500 ms picture 55 done, 49 bytes, speed 8, 0 frames sent twice
+ 7861.080 ms picture 56 starts, 47 bytes, speed 8, 0 frames sent twice
+ 7864.639 ms picture 56 done, 47 bytes, speed 8, 0 frames sent twice
+ 8119.250 ms picture 57 starts, 49 bytes, speed 8, 0 frames sent twice
+ 8122.588 ms picture 57 done, 49 bytes, speed 8, 0 frames sent twice
+ 8361.711 ms picture 58 starts, 47 bytes, speed 8, 0 frames sent twice
+ 8365.486 ms picture 58 done, 47 bytes, speed 8, 0 frames sent twice
+ 8562.799 ms picture 59 starts, 681 bytes, speed 8, 0 frames sent twice
+ 8568.441 ms picture 59 done, 681 bytes, speed 8, 0 frames sent twice
+ 8576.483 ms picture 60 starts, 10200 bytes, speed 8, 0 frames sent twice
+ 8594.920 ms picture 60 done, 10200 bytes, speed 8, 0 frames sent twice
+ 8603.277 ms picture 61 starts, 10097 bytes, speed 8, 0 frames sent twice
+ 8621.203 ms picture 61 done, 10097 bytes, speed 8, 0 frames sent twice
+ 8629.427 ms picture 62 starts, 10113 bytes, speed 8, 0 frames sent twice
+ 8647.118 ms picture 62 done, 10113 bytes, speed 8, 0 frames sent twice
+ 8655.600 ms picture 63 starts, 10420 bytes, speed 8, 0 frames sent twice
+ 8674.143 ms picture 63 done, 10420 bytes, speed 8, 0 frames sent twice
+ 8776.915 ms picture 64 starts, 279 bytes, speed 8, 0 frames sent twice
+ 8781.278 ms picture 64 done, 279 bytes, speed 8, 0 frames sent twice
+ 8804.807 ms picture 65 starts, 464 bytes, speed 8, 0 frames sent twice
+ 8809.233 ms picture 65 done, 464 bytes, speed 8, 0 frames sent twice
+ 8832.048 ms picture 66 starts, 10 bytes, speed 8, 0 frames sent twice
+ 8836.645 ms picture 66 done, 10 bytes, speed 8, 0 frames sent twice
+ 8847.083 ms picture 67 starts, 24 bytes, speed 8, 0 frames sent twice
+ 8851.680 ms picture 67 done, 24 bytes, speed 8, 0 frames sent twice
+ 8962.834 ms picture 68 starts, 279 bytes, speed 8, 0 frames sent twice
+ 8966.859 ms picture 68 done, 279 bytes, speed 8, 0 frames sent twice
+ 8974.152 ms picture 69 starts, 464 bytes, speed 8, 0 frames sent twice
+ 8978.920 ms picture 69 done, 464 bytes, speed 8, 0 frames sent twice
+ 8989.475 ms picture 70 starts, 157 bytes, speed 8, 0 frames sent twice
+ 8993.790 ms picture 70 done, 157 bytes, speed 8, 0 frames sent twice
+ 9004.000 ms picture 71 starts, 30 bytes, speed 8, 0 frames sent twice
+ 9013.280 ms picture 71 done, 30 bytes, speed 8, 0 frames sent twice
+ 9028.520 ms picture 72 starts, 12 bytes, speed 8, 0 frames sent twice
+ 9032.172 ms picture 72 done, 12 bytes, speed 8, 0 frames sent twice
+ 9038.373 ms picture 73 starts, 60 bytes, speed 8, 0 frames sent twice
+ 9041.930 ms picture 73 done, 60 bytes, speed 8, 0 frames sent twice
+ 9050.748 ms picture 74 starts, 30 bytes, speed 8, 0 frames sent twice
+ 9054.029 ms picture 74 done, 30 bytes, speed 8, 0 frames sent twice
+ 9060.922 ms picture 75 starts, 53 bytes, speed 8, 0 frames sent twice
+ 9064.233 ms picture 75 done, 53 bytes, speed 8, 0 frames sent twice
+ 9080.317 ms picture 76 starts, 269 bytes, speed 8, 0 frames sent twice
+ 9084.963 ms picture 76 done, 269 bytes, speed 8, 0 frames sent twice
+ 9097.060 ms picture 77 starts, 111 bytes, speed 8, 0 frames sent twice
+ 9100.738 ms picture 77 done, 111 bytes, speed 8, 0 frames sent twice
+ 9106.541 ms picture 78 starts, 125 bytes, speed 8, 0 frames sent twice
+ 9110.106 ms picture 78 done, 125 bytes, speed 8, 0 frames sent twice
+ 9118.652 ms picture 79 starts, 139 bytes, speed 8, 0 frames sent twice
+ 9123.452 ms picture 79 done, 139 bytes, speed 8, 0 frames sent twice
+ 9131.617 ms picture 80 starts, 177 bytes, speed 8, 0 frames sent twice
+ 9136.582 ms picture 80 done, 177 bytes, speed 8, 0 frames sent twice
+ 9146.746 ms picture 81 starts, 207 bytes, speed 8, 0 frames sent twice
+ 9151.028 ms picture 81 done, 207 bytes, speed 8, 0 frames sent twice
+ 9160.623 ms picture 82 starts, 63 bytes, speed 8, 0 frames sent twice
+ 9164.332 ms picture 82 done, 63 bytes, speed 8, 0 frames sent twice
+ 9218.572 ms picture 83 starts, 66 bytes, speed 8, 0 frames sent twice
+ 9222.274 ms picture 83 done, 66 bytes, speed 8, 0 frames sent twice
+ 9232.044 ms picture 84 starts, 79 bytes, speed 8, 0 frames sent twice
+ 9235.646 ms picture 84 done, 79 bytes, speed 8, 0 frames sent twice
+ 9277.286 ms picture 85 starts, 9782 bytes, speed 8, 0 frames sent twice
+ 9295.258 ms picture 85 done, 9782 bytes, speed 8, 0 frames sent twice
+ 9311.415 ms picture 86 starts, 23071 bytes, speed 8, 0 frames sent twice
+ 9347.422 ms picture 86 done, 23071 bytes, speed 8, 0 frames sent twice
+ 9357.773 ms picture 87 starts, 23415 bytes, speed 8, 0 frames sent twice
+ 9393.942 ms picture 87 done, 23415 bytes, speed 8, 0 frames sent twice
+ 9404.653 ms picture 88 starts, 22272 bytes, speed 8, 0 frames sent twice
+ 9438.942 ms picture 88 done, 22272 bytes, speed 8, 0 frames sent twice
+ 9449.024 ms picture 89 starts, 21889 bytes, speed 8, 0 frames sent twice
+ 9482.952 ms picture 89 done, 21889 bytes, speed 8, 0 frames sent twice
+ 9499.111 ms picture 90 starts, 22355 bytes, speed 8, 0 frames sent twice
+ 9536.742 ms picture 90 done, 22355 bytes, speed 8, 0 frames sent twice
+ 9552.726 ms picture 91 starts, 20104 bytes, speed 8, 0 frames sent twice
+ 9586.426 ms picture 91 done, 20104 bytes, speed 8, 0 frames sent twice
+ 9595.744 ms picture 92 starts, 18618 bytes, speed 8, 0 frames sent twice
+ 9628.604 ms picture 92 done, 18618 bytes, speed 8, 0 frames sent twice
+ 9639.534 ms picture 93 starts, 22093 bytes, speed 8, 0 frames sent twice
+ 9677.724 ms picture 93 done, 22093 bytes, speed 8, 0 frames sent twice
+ 9689.210 ms picture 94 starts, 23849 bytes, speed 8, 0 frames sent twice
+ 9727.854 ms picture 94 done, 23849 bytes, speed 8, 0 frames sent twice
+ 9738.653 ms picture 95 starts, 23816 bytes, speed 8, 0 frames sent twice
+ 9778.195 ms picture 95 done, 23816 bytes, speed 8, 0 frames sent twice
+ 9786.093 ms picture 96 starts, 8303 bytes, speed 8, 0 frames sent twice
+ 9809.794 ms picture 96 done, 8303 bytes, speed 8, 0 frames sent twice
+ 9827.490 ms picture 97 starts, 23515 bytes, speed 8, 0 frames sent twice
+ 9866.367 ms picture 97 done, 23515 bytes, speed 8, 0 frames sent twice
+ 9877.017 ms picture 98 starts, 23382 bytes, speed 8, 0 frames sent twice
+ 9916.149 ms picture 98 done, 23382 bytes, speed 8, 0 frames sent twice
+ 9927.130 ms picture 99 starts, 25131 bytes, speed 8, 0 frames sent twice
+ 9968.193 ms picture 99 done, 25131 bytes, speed 8, 0 frames sent twice
+ 9979.419 ms picture 100 starts, 26218 bytes, speed 8, 0 frames sent twice
+10022.492 ms picture 100 done, 26218 bytes, speed 8, 0 frames sent twice
+10046.610 ms picture 101 starts, 18621 bytes, speed 8, 0 frames sent twice
+10079.338 ms picture 101 done, 18621 bytes, speed 8, 0 frames sent twice
+10090.032 ms picture 102 starts, 27096 bytes, speed 8, 0 frames sent twice
+10133.827 ms picture 102 done, 27096 bytes, speed 8, 0 frames sent twice
+10143.749 ms picture 103 starts, 24928 bytes, speed 8, 0 frames sent twice
+10185.522 ms picture 103 done, 24928 bytes, speed 8, 0 frames sent twice
+10196.937 ms picture 104 starts, 26128 bytes, speed 8, 0 frames sent twice
+10240.005 ms picture 104 done, 26128 bytes, speed 8, 0 frames sent twice
+10248.536 ms picture 105 starts, 18906 bytes, speed 8, 0 frames sent twice
+10281.544 ms picture 105 done, 18906 bytes, speed 8, 0 frames sent twice
+10291.805 ms picture 106 starts, 24671 bytes, speed 8, 0 frames sent twice
+10332.441 ms picture 106 done, 24671 bytes, speed 8, 0 frames sent twice
+10351.879 ms picture 107 starts, 15589 bytes, speed 8, 0 frames sent twice
+10380.434 ms picture 107 done, 15589 bytes, speed 8, 0 frames sent twice
+10391.114 ms picture 108 starts, 24771 bytes, speed 8, 0 frames sent twice
+10428.902 ms picture 108 done, 24771 bytes, speed 8, 0 frames sent twice
+10443.314 ms picture 109 starts, 13469 bytes, speed 8, 0 frames sent twice
+10466.125 ms picture 109 done, 13469 bytes, speed 8, 0 frames sent twice
+10475.208 ms picture 110 starts, 13722 bytes, speed 8, 0 frames sent twice
+10497.998 ms picture 110 done, 13722 bytes, speed 8, 0 frames sent twice
+10507.092 ms picture 111 starts, 15263 bytes, speed 8, 0 frames sent twice
+10531.752 ms picture 111 done, 15263 bytes, speed 8, 0 frames sent twice
+10560.268 ms picture 112 starts, 14405 bytes, speed 8, 0 frames sent twice
+10584.180 ms picture 112 done, 14405 bytes, speed 8, 0 frames sent twice
+10603.304 ms picture 113 starts, 13147 bytes, speed 8, 0 frames sent twice
+10625.652 ms picture 113 done, 13147 bytes, speed 8, 0 frames sent twice
+10632.649 ms picture 114 starts, 3209 bytes, speed 8, 0 frames sent twice
+10641.493 ms picture 114 done, 3209 bytes, speed 8, 0 frames sent twice
+10649.887 ms picture 115 starts, 17366 bytes, speed 8, 0 frames sent twice
+10677.584 ms picture 115 done, 17366 bytes, speed 8, 0 frames sent twice
+10686.068 ms picture 116 starts, 14347 bytes, speed 8, 0 frames sent twice
+10709.432 ms picture 116 done, 14347 bytes, speed 8, 0 frames sent twice
+10724.911 ms picture 117 starts, 16801 bytes, speed 8, 0 frames sent twice
+10752.842 ms picture 117 done, 16801 bytes, speed 8, 0 frames sent twice
+10762.940 ms picture 118 starts, 14128 bytes, speed 8, 0 frames sent twice
+10787.346 ms picture 118 done, 14128 bytes, speed 8, 0 frames sent twice
+10796.484 ms picture 119 starts, 14668 bytes, speed 8, 0 frames sent twice
+10820.788 ms picture 119 done, 14668 bytes, speed 8, 0 frames sent twice
+10829.986 ms picture 120 starts, 15466 bytes, speed 8, 0 frames sent twice
+10855.798 ms picture 120 done, 15466 bytes, speed 8, 0 frames sent twice
+10871.778 ms picture 121 starts, 13140 bytes, speed 8, 0 frames sent twice
+10893.693 ms picture 121 done, 13140 bytes, speed 8, 0 frames sent twice
+10902.017 ms picture 122 starts, 9555 bytes, speed 8, 0 frames sent twice
+10918.990 ms picture 122 done, 9555 bytes, speed 8, 0 frames sent twice
+10927.572 ms picture 123 starts, 13287 bytes, speed 8, 0 frames sent twice
+10949.950 ms picture 123 done, 13287 bytes, speed 8, 0 frames sent twice
+10958.890 ms picture 124 starts, 14159 bytes, speed 8, 0 frames sent twice
+10982.144 ms picture 124 done, 14159 bytes, speed 8, 0 frames sent twice
+10991.619 ms picture 125 starts, 18555 bytes, speed 8, 0 frames sent twice
+11023.749 ms picture 125 done, 18555 bytes, speed 8, 0 frames sent twice
+11033.888 ms picture 126 starts, 22628 bytes, speed 8, 0 frames sent twice
+11072.764 ms picture 126 done, 22628 bytes, speed 8, 0 frames sent twice
+11081.506 ms picture 127 starts, 16445 bytes, speed 8, 0 frames sent twice
+11110.450 ms picture 127 done, 16445 bytes, speed 8, 0 frames sent twice
+11119.806 ms picture 128 starts, 12887 bytes, speed 8, 0 frames sent twice
+11145.096 ms picture 128 done, 12887 bytes, speed 8, 0 frames sent twice
+11154.927 ms picture 129 starts, 16980 bytes, speed 8, 0 frames sent twice
+11186.118 ms picture 129 done, 16980 bytes, speed 8, 0 frames sent twice
+11200.935 ms picture 130 starts, 24021 bytes, speed 8, 0 frames sent twice
+11240.412 ms picture 130 done, 24021 bytes, speed 8, 0 frames sent twice
+11261.204 ms picture 131 starts, 27204 bytes, speed 8, 0 frames sent twice
+11304.752 ms picture 131 done, 27204 bytes, speed 8, 0 frames sent twice
+11333.090 ms picture 132 starts, 19666 bytes, speed 8, 0 frames sent twice
+11366.524 ms picture 132 done, 19666 bytes, speed 8, 0 frames sent twice
+11376.328 ms picture 133 starts, 23518 bytes, speed 8, 0 frames sent twice
+11414.777 ms picture 133 done, 23518 bytes, speed 8, 0 frames sent twice
+11443.768 ms picture 134 starts, 21379 bytes, speed 8, 0 frames sent twice
+11479.448 ms picture 134 done, 21379 bytes, speed 8, 0 frames sent twice
+11494.261 ms picture 135 starts, 15517 bytes, speed 8, 0 frames sent twice
+11519.851 ms picture 135 done, 15517 bytes, speed 8, 0 frames sent twice
+11532.736 ms picture 136 starts, 18483 bytes, speed 8, 0 frames sent twice
+11565.320 ms picture 136 done, 18483 bytes, speed 8, 0 frames sent twice
+11573.303 ms picture 137 starts, 8162 bytes, speed 8, 0 frames sent twice
+11593.550 ms picture 137 done, 8162 bytes, speed 8, 0 frames sent twice
+11604.543 ms picture 138 starts, 25613 bytes, speed 8, 0 frames sent twice
+11643.942 ms picture 138 done, 25613 bytes, speed 8, 0 frames sent twice
+11655.056 ms picture 139 starts, 30179 bytes, speed 8, 0 frames sent twice
+11700.031 ms picture 139 done, 30179 bytes, speed 8, 0 frames sent twice
+11710.964 ms picture 140 starts, 30568 bytes, speed 8, 0 frames sent twice
+11758.028 ms picture 140 done, 30568 bytes, speed 8, 0 frames sent twice
+11770.145 ms picture 141 starts, 27552 bytes, speed 8, 0 frames sent twice
+11813.299 ms picture 141 done, 27552 bytes, speed 8, 0 frames sent twice
+11829.079 ms picture 142 starts, 29606 bytes, speed 8, 0 frames sent twice
+11873.496 ms picture 142 done, 29606 bytes, speed 8, 0 frames sent twice
+11884.933 ms picture 143 starts, 30581 bytes, speed 8, 0 frames sent twice
+11931.138 ms picture 143 done, 30581 bytes, speed 8, 0 frames sent twice
+11943.796 ms picture 144 starts, 25154 bytes, speed 8, 0 frames sent twice
+11982.365 ms picture 144 done, 25154 bytes, speed 8, 0 frames sent twice
+11993.298 ms picture 145 starts, 23550 bytes, speed 8, 0 frames sent twice
+12030.042 ms picture 145 done, 23550 bytes, speed 8, 0 frames sent twice
+12040.028 ms picture 146 starts, 19669 bytes, speed 8, 0 frames sent twice
+12073.942 ms picture 146 done, 19669 bytes, speed 8, 0 frames sent twice
+12085.113 ms picture 147 starts, 25761 bytes, speed 8, 0 frames sent twice
+12127.555 ms picture 147 done, 25761 bytes, speed 8, 0 frames sent twice
+12138.677 ms picture 148 starts, 28715 bytes, speed 8, 0 frames sent twice
+12185.637 ms picture 148 done, 28715 bytes, speed 8, 0 frames sent twice
+12196.521 ms picture 149 starts, 28122 bytes, speed 8, 0 frames sent twice
+12241.759 ms picture 149 done, 28122 bytes, speed 8, 0 frames sent twice
+12252.977 ms picture 150 starts, 30517 bytes, speed 8, 0 frames sent twice
+12301.420 ms picture 150 done, 30517 bytes, speed 8, 0 frames sent twice
+12312.668 ms picture 151 starts, 30441 bytes, speed 8, 0 frames sent twice
+12361.021 ms picture 151 done, 30441 bytes, speed 8, 0 frames sent twice
+12373.565 ms picture 152 starts, 29951 bytes, speed 8, 0 frames sent twice
+12422.323 ms picture 152 done, 29951 bytes, speed 8, 0 frames sent twice
+12440.027 ms picture 153 starts, 28881 bytes, speed 8, 0 frames sent twice
+12486.788 ms picture 153 done, 28881 bytes, speed 8, 0 frames sent twice
+12497.221 ms picture 154 starts, 22774 bytes, speed 8, 0 frames sent twice
+12534.683 ms picture 154 done, 22774 bytes, speed 8, 0 frames sent twice
+12544.589 ms picture 155 starts, 11965 bytes, speed 8, 0 frames sent twice
+12568.510 ms picture 155 done, 11965 bytes, speed 8, 0 frames sent twice
+12578.143 ms picture 156 starts, 17674 bytes, speed 8, 0 frames sent twice
+12606.695 ms picture 156 done, 17674 bytes, speed 8, 0 frames sent twice
+12618.241 ms picture 157 starts, 30011 bytes, speed 8, 0 frames sent twice
+12666.720 ms picture 157 done, 30011 bytes, speed 8, 0 frames sent twice
+12678.405 ms picture 158 starts, 30037 bytes, speed 8, 0 frames sent twice
+12725.125 ms picture 158 done, 30037 bytes, speed 8, 0 frames sent twice
+12736.776 ms picture 159 starts, 27246 bytes, speed 8, 0 frames sent twice
+12779.646 ms picture 159 done, 27246 bytes, speed 8, 0 frames sent twice
+12790.927 ms picture 160 starts, 27685 bytes, speed 8, 0 frames sent twice
+12832.951 ms picture 160 done, 27685 bytes, speed 8, 0 frames sent twice
+12844.544 ms picture 161 starts, 27312 bytes, speed 8, 0 frames sent twice
+12886.108 ms picture 161 done, 27312 bytes, speed 8, 0 frames sent twice
+12896.989 ms picture 162 starts, 30273 bytes, speed 8, 0 frames sent twice
+12942.472 ms picture 162 done, 30273 bytes, speed 8, 0 frames sent twice
+12953.621 ms picture 163 starts, 26520 bytes, speed 8, 0 frames sent twice
+12993.688 ms picture 163 done, 26520 bytes, speed 8, 0 frames sent twice
+13005.628 ms picture 164 starts, 27065 bytes, speed 8, 0 frames sent twice
+13050.430 ms picture 164 done, 27065 bytes, speed 8, 0 frames sent twice
+13066.498 ms picture 165 starts, 27599 bytes, speed 8, 0 frames sent twice
+13115.404 ms picture 165 done, 27599 bytes, speed 8, 0 frames sent twice
+13126.118 ms picture 166 starts, 27285 bytes, speed 8, 0 frames sent twice
+13169.814 ms picture 166 done, 27285 bytes, speed 8, 0 frames sent twice
+13183.034 ms picture 167 starts, 29805 bytes, speed 8, 0 frames sent twice
+13230.150 ms picture 167 done, 29805 bytes, speed 8, 0 frames sent twice
+13241.260 ms picture 168 starts, 31088 bytes, speed 8, 0 frames sent twice
+13290.554 ms picture 168 done, 31088 bytes, speed 8, 0 frames sent twice
+13301.018 ms picture 169 starts, 23420 bytes, speed 8, 0 frames sent twice
+13339.421 ms picture 169 done, 23420 bytes, speed 8, 0 frames sent twice
+13349.973 ms picture 170 starts, 26066 bytes, speed 8, 0 frames sent twice
+13393.204 ms picture 170 done, 26066 bytes, speed 8, 0 frames sent twice
+13408.240 ms picture 171 starts, 26052 bytes, speed 8, 0 frames sent twice
+13448.274 ms picture 171 done, 26052 bytes, speed 8, 0 frames sent twice
+13459.654 ms picture 172 starts, 33095 bytes, speed 8, 0 frames sent twice
+13509.139 ms picture 172 done, 33095 bytes, speed 8, 0 frames sent twice
+13526.390 ms picture 173 starts, 28009 bytes, speed 8, 0 frames sent twice
+13568.971 ms picture 173 done, 28009 bytes, speed 8, 0 frames sent twice
+13580.237 ms picture 174 starts, 27635 bytes, speed 8, 0 frames sent twice
+13622.733 ms picture 174 done, 27635 bytes, speed 8, 0 frames sent twice
+13633.522 ms picture 175 starts, 29436 bytes, speed 8, 0 frames sent twice
+13678.387 ms picture 175 done, 29436 bytes, speed 8, 0 frames sent twice
+13691.076 ms picture 176 starts, 28383 bytes, speed 8, 0 frames sent twice
+13735.786 ms picture 176 done, 28383 bytes, speed 8, 0 frames sent twice
+13747.824 ms picture 177 starts, 24310 bytes, speed 8, 0 frames sent twice
+13786.780 ms picture 177 done, 24310 bytes, speed 8, 0 frames sent twice
+13797.966 ms picture 178 starts, 31920 bytes, speed 8, 0 frames sent twice
+13845.966 ms picture 178 done, 31920 bytes, speed 8, 0 frames sent twice
+13857.469 ms picture 179 starts, 33699 bytes, speed 8, 0 frames sent twice
+13908.324 ms picture 179 done, 33699 bytes, speed 8, 0 frames sent twice
+13920.018 ms picture 180 starts, 29579 bytes, speed 8, 0 frames sent twice
+13965.237 ms picture 180 done, 29579 bytes, speed 8, 0 frames sent twice
+13976.891 ms picture 181 starts, 27408 bytes, speed 8, 0 frames sent twice
+14018.309 ms picture 181 done, 27408 bytes, speed 8, 0 frames sent twice
+14039.939 ms picture 182 starts, 20519 bytes, speed 8, 0 frames sent twice
+14073.049 ms picture 182 done, 20519 bytes, speed 8, 0 frames sent twice
+14083.354 ms picture 183 starts, 22020 bytes, speed 8, 0 frames sent twice
+14120.529 ms picture 183 done, 22020 bytes, speed 8, 0 frames sent twice
+14132.167 ms picture 184 starts, 26632 bytes, speed 8, 0 frames sent twice
+14175.830 ms picture 184 done, 26632 bytes, speed 8, 0 frames sent twice
+14186.970 ms picture 185 starts, 25784 bytes, speed 8, 0 frames sent twice
+14229.189 ms picture 185 done, 25784 bytes, speed 8, 0 frames sent twice
+14239.815 ms picture 186 starts, 24958 bytes, speed 8, 0 frames sent twice
+14280.681 ms picture 186 done, 24958 bytes, speed 8, 0 frames sent twice
+14297.199 ms picture 187 starts, 23771 bytes, speed 8, 0 frames sent twice
+14336.307 ms picture 187 done, 23771 bytes, speed 8, 0 frames sent twice
+14346.662 ms picture 188 starts, 22332 bytes, speed 8, 0 frames sent twice
+14384.332 ms picture 188 done, 22332 bytes, speed 8, 0 frames sent twice
+14394.991 ms picture 189 starts, 22559 bytes, speed 8, 0 frames sent twice
+14433.286 ms picture 189 done, 22559 bytes, speed 8, 0 frames sent twice
+14445.396 ms picture 190 starts, 23635 bytes, speed 8, 0 frames sent twice
+14486.148 ms picture 190 done, 23635 bytes, speed 8, 0 frames sent twice
+14498.369 ms picture 191 starts, 23470 bytes, speed 8, 0 frames sent twice
+14538.508 ms picture 191 done, 23470 bytes, speed 8, 0 frames sent twice
+14549.440 ms picture 192 starts, 22672 bytes, speed 8, 0 frames sent twice
+14587.075 ms picture 192 done, 22672 bytes, speed 8, 0 frames sent twice
+14597.801 ms picture 193 starts, 22270 bytes, speed 8, 0 frames sent twice
+14634.848 ms picture 193 done, 22270 bytes, speed 8, 0 frames sent twice
+14645.548 ms picture 194 starts, 22395 bytes, speed 8, 0 frames sent twice
+14683.192 ms picture 194 done, 22395 bytes, speed 8, 0 frames sent twice
+14693.445 ms picture 195 starts, 21522 bytes, speed 8, 0 frames sent twice
+14726.876 ms picture 195 done, 21522 bytes, speed 8, 0 frames sent twice
+14737.234 ms picture 196 starts, 20399 bytes, speed 8, 0 frames sent twice
+14775.708 ms picture 196 done, 20399 bytes, speed 8, 0 frames sent twice
+14785.923 ms picture 197 starts, 18373 bytes, speed 8, 0 frames sent twice
+14815.578 ms picture 197 done, 18373 bytes, speed 8, 0 frames sent twice
+14825.861 ms picture 198 starts, 19140 bytes, speed 8, 0 frames sent twice
+14856.775 ms picture 198 done, 19140 bytes, speed 8, 0 frames sent twice
+14867.424 ms picture 199 starts, 18795 bytes, speed 8, 0 frames sent twice
+14897.322 ms picture 199 done, 18795 bytes, speed 8, 0 frames sent twice
+14907.459 ms picture 200 starts, 18266 bytes, speed 8, 0 frames sent twice
+14936.761 ms picture 200 done, 18266 bytes, speed 8, 0 frames sent twice
+14968.635 ms picture 201 starts, 6994 bytes, speed 8, 0 frames sent twice
+14985.451 ms picture 201 done, 6994 bytes, speed 8, 0 frames sent twice
+14997.759 ms picture 202 starts, 15874 bytes, speed 8, 0 frames sent twice
+15027.073 ms picture 202 done, 15874 bytes, speed 8, 0 frames sent twice
+15036.834 ms picture 203 starts, 16655 bytes, speed 8, 0 frames sent twice
+15067.828 ms picture 203 done, 16655 bytes, speed 8, 0 frames sent twice
+15079.645 ms picture 204 starts, 18921 bytes, speed 8, 0 frames sent twice
+15114.981 ms picture 204 done, 18921 bytes, speed 8, 0 frames sent twice
+15125.096 ms picture 205 starts, 18805 bytes, speed 8, 0 frames sent twice
+15157.729 ms picture 205 done, 18805 bytes, speed 8, 0 frames sent twice
+15167.538 ms picture 206 starts, 17816 bytes, speed 8, 0 frames sent twice
+15199.028 ms picture 206 done, 17816 bytes, speed 8, 0 frames sent twice
+15205.668 ms picture 207 starts, 2230 bytes, speed 8, 0 frames sent twice
+15212.834 ms picture 207 done, 2230 bytes, speed 8, 0 frames sent twice
+15219.740 ms picture 208 starts, 4898 bytes, speed 8, 0 frames sent twice
+15232.941 ms picture 208 done, 4898 bytes, speed 8, 0 frames sent twice
+15239.094 ms picture 209 starts, 1713 bytes, speed 8, 0 frames sent twice
+15248.547 ms picture 209 done, 1713 bytes, speed 8, 0 frames sent twice
+15274.048 ms picture 210 starts, 9463 bytes, speed 8, 0 frames sent twice
+15294.313 ms picture 210 done, 9463 bytes, speed 8, 0 frames sent twice
+15304.056 ms picture 211 starts, 13720 bytes, speed 8, 0 frames sent twice
+15329.344 ms picture 211 done, 13720 bytes, speed 8, 0 frames sent twice
+15339.248 ms picture 212 starts, 18616 bytes, speed 8, 0 frames sent twice
+15371.285 ms picture 212 done, 18616 bytes, speed 8, 0 frames sent twice
+15381.513 ms picture 213 starts, 18737 bytes, speed 8, 0 frames sent twice
+15413.995 ms picture 213 done, 18737 bytes, speed 8, 0 frames sent twice
+15430.067 ms picture 214 starts, 12863 bytes, speed 8, 0 frames sent twice
+15455.284 ms picture 214 done, 12863 bytes, speed 8, 0 frames sent twice
+15463.363 ms picture 215 starts, 10542 bytes, speed 8, 0 frames sent twice
+15484.666 ms picture 215 done, 10542 bytes, speed 8, 0 frames sent twice
+15493.446 ms picture 216 starts, 11422 bytes, speed 8, 0 frames sent twice
+15515.822 ms picture 216 done, 11422 bytes, speed 8, 0 frames sent twice
+15522.664 ms picture 217 starts, 1902 bytes, speed 8, 0 frames sent twice
+15532.031 ms picture 217 done, 1902 bytes, speed 8, 0 frames sent twice
+15537.718 ms picture 218 starts, 83 bytes, speed 8, 0 frames sent twice
+15541.326 ms picture 218 done, 83 bytes, speed 8, 0 frames sent twice
+15547.639 ms picture 219 starts, 881 bytes, speed 8, 0 frames sent twice
+15553.339 ms picture 219 done, 881 bytes, speed 8, 0 frames sent twice
+15563.485 ms picture 220 starts, 2682 bytes, speed 8, 0 frames sent twice
+15577.008 ms picture 220 done, 2682 bytes, speed 8, 0 frames sent twice
+15590.399 ms picture 221 starts, 5739 bytes, speed 8, 0 frames sent twice
+15602.502 ms picture 221 done, 5739 bytes, speed 8, 0 frames sent twice
+15613.103 ms picture 222 starts, 18194 bytes, speed 8, 0 frames sent twice
+15642.517 ms picture 222 done, 18194 bytes, speed 8, 0 frames sent twice
+15652.661 ms picture 223 starts, 18455 bytes, speed 8, 0 frames sent twice
+15681.884 ms picture 223 done, 18455 bytes, speed 8, 0 frames sent twice
+15692.110 ms picture 224 starts, 18810 bytes, speed 8, 0 frames sent twice
+15721.988 ms picture 224 done, 18810 bytes, speed 8, 0 frames sent twice
+15732.885 ms picture 225 starts, 24259 bytes, speed 8, 0 frames sent twice
+15770.978 ms picture 225 done, 24259 bytes, speed 8, 0 frames sent twice
+15781.922 ms picture 226 starts, 28375 bytes, speed 8, 0 frames sent twice
+15825.741 ms picture 226 done, 28375 bytes, speed 8, 0 frames sent twice
+15838.222 ms picture 227 starts, 28763 bytes, speed 8, 0 frames sent twice
+15881.894 ms picture 227 done, 28763 bytes, speed 8, 0 frames sent twice
+15893.599 ms picture 228 starts, 29574 bytes, speed 8, 0 frames sent twice
+15938.583 ms picture 228 done, 29574 bytes, speed 8, 0 frames sent twice
+15950.308 ms picture 229 starts, 30385 bytes, speed 8, 0 frames sent twice
+15996.772 ms picture 229 done, 30385 bytes, speed 8, 0 frames sent twice
+16008.138 ms picture 230 starts, 29617 bytes, speed 8, 0 frames sent twice
+16053.218 ms picture 230 done, 29617 bytes, speed 8, 0 frames sent twice
+16065.249 ms picture 231 starts, 30836 bytes, speed 8, 0 frames sent twice
+16111.805 ms picture 231 done, 30836 bytes, speed 8, 0 frames sent twice
+16123.175 ms picture 232 starts, 29693 bytes, speed 8, 0 frames sent twice
+16168.511 ms picture 232 done, 29693 bytes, speed 8, 0 frames sent twice
+16179.693 ms picture 233 starts, 30401 bytes, speed 8, 0 frames sent twice
+16225.915 ms picture 233 done, 30401 bytes, speed 8, 0 frames sent twice
+16236.588 ms picture 234 starts, 22878 bytes, speed 8, 0 frames sent twice
+16272.104 ms picture 234 done, 22878 bytes, speed 8, 0 frames sent twice
+16282.372 ms picture 235 starts, 20934 bytes, speed 8, 0 frames sent twice
+16315.904 ms picture 235 done, 20934 bytes, speed 8, 0 frames sent twice
+16326.881 ms picture 236 starts, 25475 bytes, speed 8, 0 frames sent twice
+16366.298 ms picture 236 done, 25475 bytes, speed 8, 0 frames sent twice
+16377.164 ms picture 237 starts, 27162 bytes, speed 8, 0 frames sent twice
+16418.516 ms picture 237 done, 27162 bytes, speed 8, 0 frames sent twice
+16430.272 ms picture 238 starts, 18847 bytes, speed 8, 0 frames sent twice
+16460.844 ms picture 238 done, 18847 bytes, speed 8, 0 frames sent twice
+16472.479 ms picture 239 starts, 17615 bytes, speed 8, 0 frames sent twice
+16501.542 ms picture 239 done, 17615 bytes, speed 8, 0 frames sent twice
+16511.751 ms picture 240 starts, 12821 bytes, speed 8, 0 frames sent twice
+16533.652 ms picture 240 done, 12821 bytes, speed 8, 0 frames sent twice
+16543.791 ms picture 241 starts, 16509 bytes, speed 8, 0 frames sent twice
+16573.454 ms picture 241 done, 16509 bytes, speed 8, 0 frames sent twice
+16583.839 ms picture 242 starts, 21056 bytes, speed 8, 0 frames sent twice
+16619.309 ms picture 242 done, 21056 bytes, speed 8, 0 frames sent twice
+16629.757 ms picture 243 starts, 20190 bytes, speed 8, 0 frames sent twice
+16663.727 ms picture 243 done, 20190 bytes, speed 8, 0 frames sent twice
+16673.815 ms picture 244 starts, 19670 bytes, speed 8, 0 frames sent twice
+16707.896 ms picture 244 done, 19670 bytes, speed 8, 0 frames sent twice
+16718.494 ms picture 245 starts, 18769 bytes, speed 8, 0 frames sent twice
+16751.639 ms picture 245 done, 18769 bytes, speed 8, 0 frames sent twice
+16761.941 ms picture 246 starts, 18480 bytes, speed 8, 0 frames sent twice
+16794.317 ms picture 246 done, 18480 bytes, speed 8, 0 frames sent twice
+16822.651 ms picture 247 starts, 10708 bytes, speed 8, 0 frames sent twice
+16844.855 ms picture 247 done, 10708 bytes, speed 8, 0 frames sent twice
+16854.786 ms picture 248 starts, 16823 bytes, speed 8, 0 frames sent twice
+16882.023 ms picture 248 done, 16823 bytes, speed 8, 0 frames sent twice
+16902.230 ms picture 249 starts, 15852 bytes, speed 8, 0 frames sent twice
+16931.626 ms picture 249 done, 15852 bytes, speed 8, 0 frames sent twice
+16940.773 ms picture 250 starts, 12320 bytes, speed 8, 0 frames sent twice
+16962.812 ms picture 250 done, 12320 bytes, speed 8, 0 frames sent twice
+16977.477 ms picture 251 starts, 16675 bytes, speed 8, 0 frames sent twice
+17007.950 ms picture 251 done, 16675 bytes, speed 8, 0 frames sent twice
+17018.427 ms picture 252 starts, 20645 bytes, speed 8, 0 frames sent twice
+17059.259 ms picture 252 done, 20645 bytes, speed 8, 0 frames sent twice
+17066.091 ms picture 253 starts, 1298 bytes, speed 8, 0 frames sent twice
+17072.735 ms picture 253 done, 1298 bytes, speed 8, 0 frames sent twice
+17091.252 ms picture 254 starts, 17395 bytes, speed 8, 0 frames sent twice
+17122.678 ms picture 254 done, 17395 bytes, speed 8, 0 frames sent twice
+17132.648 ms picture 255 starts, 17380 bytes, speed 8, 0 frames sent twice
+17160.549 ms picture 255 done, 17380 bytes, speed 8, 0 frames sent twice
+17170.842 ms picture 256 starts, 20236 bytes, speed 8, 0 frames sent twice
+17205.032 ms picture 256 done, 20236 bytes, speed 8, 0 frames sent twice
+17215.474 ms picture 257 starts, 19263 bytes, speed 8, 0 frames sent twice
+17245.880 ms picture 257 done, 19263 bytes, speed 8, 0 frames sent twice
+17255.548 ms picture 258 starts, 15289 bytes, speed 8, 0 frames sent twice
+17280.656 ms picture 258 done, 15289 bytes, speed 8, 0 frames sent twice
+17287.974 ms picture 259 starts, 7024 bytes, speed 8, 0 frames sent twice
+17307.394 ms picture 259 done, 7024 bytes, speed 8, 0 frames sent twice
+17314.621 ms picture 260 starts, 7766 bytes, speed 8, 0 frames sent twice
+17329.574 ms picture 260 done, 7766 bytes, speed 8, 0 frames sent twice
+17354.062 ms picture 261 starts, 7974 bytes, speed 8, 0 frames sent twice
+17371.479 ms picture 261 done, 7974 bytes, speed 8, 0 frames sent twice
+17383.313 ms picture 262 starts, 843 bytes, speed 8, 0 frames sent twice
+17388.694 ms picture 262 done, 843 bytes, speed 8, 0 frames sent twice
+17402.531 ms picture 263 starts, 7376 bytes, speed 8, 0 frames sent twice
+17417.725 ms picture 263 done, 7376 bytes, speed 8, 0 frames sent twice
+17428.490 ms picture 264 starts, 15967 bytes, speed 8, 0 frames sent twice
+17455.802 ms picture 264 done, 15967 bytes, speed 8, 0 frames sent twice
+17469.856 ms picture 265 starts, 17132 bytes, speed 8, 0 frames sent twice
+17497.217 ms picture 265 done, 17132 bytes, speed 8, 0 frames sent twice
+17511.628 ms picture 266 starts, 21170 bytes, speed 8, 0 frames sent twice
+17545.334 ms picture 266 done, 21170 bytes, speed 8, 0 frames sent twice
+17556.185 ms picture 267 starts, 19271 bytes, speed 8, 0 frames sent twice
+17586.974 ms picture 267 done, 19271 bytes, speed 8, 0 frames sent twice
+17599.363 ms picture 268 starts, 17108 bytes, speed 8, 0 frames sent twice
+17627.003 ms picture 268 done, 17108 bytes, speed 8, 0 frames sent twice
+17636.315 ms picture 269 starts, 13500 bytes, speed 8, 0 frames sent twice
+17659.232 ms picture 269 done, 13500 bytes, speed 8, 0 frames sent twice
+17669.376 ms picture 270 starts, 13971 bytes, speed 8, 0 frames sent twice
+17693.168 ms picture 270 done, 13971 bytes, speed 8, 0 frames sent twice
+17708.498 ms picture 271 starts, 14187 bytes, speed 8, 0 frames sent twice
+17731.911 ms picture 271 done, 14187 bytes, speed 8, 0 frames sent twice
+17757.009 ms picture 272 starts, 16184 bytes, speed 8, 0 frames sent twice
+17786.723 ms picture 272 done, 16184 bytes, speed 8, 0 frames sent twice
+17801.138 ms picture 273 starts, 16667 bytes, speed 8, 0 frames sent twice
+17831.064 ms picture 273 done, 16667 bytes, speed 8, 0 frames sent twice
+17839.773 ms picture 274 starts, 14455 bytes, speed 8, 0 frames sent twice
+17866.158 ms picture 274 done, 14455 bytes, speed 8, 0 frames sent twice
+17875.845 ms picture 275 starts, 12858 bytes, speed 8, 0 frames sent twice
+17901.966 ms picture 275 done, 12858 bytes, speed 8, 0 frames sent twice
+17912.040 ms picture 276 starts, 13133 bytes, speed 8, 0 frames sent twice
+17937.964 ms picture 276 done, 13133 bytes, speed 8, 0 frames sent twice
+17946.040 ms picture 277 starts, 13220 bytes, speed 8, 0 frames sent twice
+17970.780 ms picture 277 done, 13220 bytes, speed 8, 0 frames sent twice
+17980.606 ms picture 278 starts, 15931 bytes, speed 8, 0 frames sent twice
+18009.636 ms picture 278 done, 15931 bytes, speed 8, 0 frames sent twice
+18019.696 ms picture 279 starts, 18588 bytes, speed 8, 0 frames sent twice
+18052.893 ms picture 279 done, 18588 bytes, speed 8, 0 frames sent twice
+18063.660 ms picture 280 starts, 19646 bytes, speed 8, 0 frames sent twice
+18097.577 ms picture 280 done, 19646 bytes, speed 8, 0 frames sent twice
+18108.891 ms picture 281 starts, 21044 bytes, speed 8, 0 frames sent twice
+18144.684 ms picture 281 done, 21044 bytes, speed 8, 0 frames sent twice
+18154.734 ms picture 282 starts, 8845 bytes, speed 8, 0 frames sent twice
+18173.509 ms picture 282 done, 8845 bytes, speed 8, 0 frames sent twice
+18182.418 ms picture 283 starts, 9599 bytes, speed 8, 0 frames sent twice
+18200.075 ms picture 283 done, 9599 bytes, speed 8, 0 frames sent twice
+18227.811 ms picture 284 starts, 13696 bytes, speed 8, 0 frames sent twice
+18253.362 ms picture 284 done, 13696 bytes, speed 8, 0 frames sent twice
+18261.666 ms picture 285 starts, 11072 bytes, speed 8, 0 frames sent twice
+18286.229 ms picture 285 done, 11072 bytes, speed 8, 0 frames sent twice
+18299.733 ms picture 286 starts, 21985 bytes, speed 8, 0 frames sent twice
+18336.441 ms picture 286 done, 21985 bytes, speed 8, 0 frames sent twice
+18342.635 ms picture 287 starts, 902 bytes, speed 8, 0 frames sent twice
+18351.467 ms picture 287 done, 902 bytes, speed 8, 0 frames sent twice
+18372.096 ms picture 288 starts, 19351 bytes, speed 8, 0 frames sent twice
+18405.372 ms picture 288 done, 19351 bytes, speed 8, 0 frames sent twice
+18421.847 ms picture 289 starts, 20541 bytes, speed 8, 0 frames sent twice
+18458.333 ms picture 289 done, 20541 bytes, speed 8, 0 frames sent twice
+18470.441 ms picture 290 starts, 19945 bytes, speed 8, 0 frames sent twice
+18504.613 ms picture 290 done, 19945 bytes, speed 8, 0 frames sent twice
+18515.000 ms picture 291 starts, 20374 bytes, speed 8, 0 frames sent twice
+18550.171 ms picture 291 done, 20374 bytes, speed 8, 0 frames sent twice
+18566.478 ms picture 292 starts, 21115 bytes, speed 8, 0 frames sent twice
+18602.417 ms picture 292 done, 21115 bytes, speed 8, 0 frames sent twice
+18613.220 ms picture 293 starts, 23898 bytes, speed 8, 0 frames sent twice
+18652.387 ms picture 293 done, 23898 bytes, speed 8, 0 frames sent twice
+18663.238 ms picture 294 starts, 22539 bytes, speed 8, 0 frames sent twice
+18700.874 ms picture 294 done, 22539 bytes, speed 8, 0 frames sent twice
+18720.768 ms picture 295 starts, 18784 bytes, speed 8, 0 frames sent twice
+18753.464 ms picture 295 done, 18784 bytes, speed 8, 0 frames sent twice
+18775.139 ms picture 296 starts, 24757 bytes, speed 8, 0 frames sent twice
+18815.184 ms picture 296 done, 24757 bytes, speed 8, 0 frames sent twice
+18826.034 ms picture 297 starts, 23994 bytes, speed 8, 0 frames sent twice
+18866.177 ms picture 297 done, 23994 bytes, speed 8, 0 frames sent twice
+18877.863 ms picture 298 starts, 23539 bytes, speed 8, 0 frames sent twice
+18917.715 ms picture 298 done, 23539 bytes, speed 8, 0 frames sent twice
+18933.586 ms picture 299 starts, 22201 bytes, speed 8, 0 frames sent twice
+18967.553 ms picture 299 done, 22201 bytes, speed 8, 0 frames sent twice
+18977.415 ms picture 300 starts, 21166 bytes, speed 8, 0 frames sent twice
+19011.634 ms picture 300 done, 21166 bytes, speed 8, 0 frames sent twice
+19022.093 ms picture 301 starts, 16562 bytes, speed 8, 0 frames sent twice
+19049.980 ms picture 301 done, 16562 bytes, speed 8, 0 frames sent twice
+19064.074 ms picture 302 starts, 12523 bytes, speed 8, 0 frames sent twice
+19085.154 ms picture 302 done, 12523 bytes, speed 8, 0 frames sent twice
+19098.002 ms picture 303 starts, 24720 bytes, speed 8, 0 frames sent twice
+19136.356 ms picture 303 done, 24720 bytes, speed 8, 0 frames sent twice
+19146.002 ms picture 304 starts, 18292 bytes, speed 8, 0 frames sent twice
+19178.011 ms picture 304 done, 18292 bytes, speed 8, 0 frames sent twice
+19193.109 ms picture 305 starts, 17625 bytes, speed 8, 0 frames sent twice
+19223.621 ms picture 305 done, 17625 bytes, speed 8, 0 frames sent twice
+19233.935 ms picture 306 starts, 23230 bytes, speed 8, 0 frames sent twice
+19272.827 ms picture 306 done, 23230 bytes, speed 8, 0 frames sent twice
+19282.970 ms picture 307 starts, 22077 bytes, speed 8, 0 frames sent twice
+19320.600 ms picture 307 done, 22077 bytes, speed 8, 0 frames sent twice
+19331.597 ms picture 308 starts, 23037 bytes, speed 8, 0 frames sent twice
+19370.084 ms picture 308 done, 23037 bytes, speed 8, 0 frames sent twice
+19381.235 ms picture 309 starts, 25307 bytes, speed 8, 0 frames sent twice
+19426.027 ms picture 309 done, 25307 bytes, speed 8, 0 frames sent twice
+19438.692 ms picture 310 starts, 21828 bytes, speed 8, 0 frames sent twice
+19475.664 ms picture 310 done, 21828 bytes, speed 8, 0 frames sent twice
+19486.090 ms picture 311 starts, 22346 bytes, speed 8, 0 frames sent twice
+19523.543 ms picture 311 done, 22346 bytes, speed 8, 0 frames sent twice
+19534.932 ms picture 312 starts, 22770 bytes, speed 8, 0 frames sent twice
+19572.524 ms picture 312 done, 22770 bytes, speed 8, 0 frames sent twice
+19583.255 ms picture 313 starts, 26547 bytes, speed 8, 0 frames sent twice
+19627.739 ms picture 313 done, 26547 bytes, speed 8, 0 frames sent twice
+19636.880 ms picture 314 starts, 7760 bytes, speed 8, 0 frames sent twice
+19652.530 ms picture 314 done, 7760 bytes, speed 8, 0 frames sent twice
+19664.592 ms picture 315 starts, 27702 bytes, speed 8, 0 frames sent twice
+19708.888 ms picture 315 done, 27702 bytes, speed 8, 0 frames sent twice
+19719.412 ms picture 316 starts, 25509 bytes, speed 8, 0 frames sent twice
+19761.155 ms picture 316 done, 25509 bytes, speed 8, 0 frames sent twice
+19772.070 ms picture 317 starts, 25620 bytes, speed 8, 0 frames sent twice
+19813.833 ms picture 317 done, 25620 bytes, speed 8, 0 frames sent twice
+19828.493 ms picture 318 starts, 26021 bytes, speed 8, 0 frames sent twice
+19871.481 ms picture 318 done, 26021 bytes, speed 8, 0 frames sent twice
+19882.448 ms picture 319 starts, 26575 bytes, speed 8, 0 frames sent twice
+19925.584 ms picture 319 done, 26575 bytes, speed 8, 0 frames sent twice
+19936.734 ms picture 320 starts, 26471 bytes, speed 8, 0 frames sent twice
+19976.806 ms picture 320 done, 26471 bytes, speed 8, 0 frames sent twice
+19991.762 ms picture 321 starts, 25577 bytes, speed 8, 0 frames sent twice
+20030.845 ms picture 321 done, 25577 bytes, speed 8, 0 frames sent twice
+20042.463 ms picture 322 starts, 27014 bytes, speed 8, 0 frames sent twice
+20084.269 ms picture 322 done, 27014 bytes, speed 8, 0 frames sent twice
+20095.473 ms picture 323 starts, 26267 bytes, speed 8, 0 frames sent twice
+20135.499 ms picture 323 done, 26267 bytes, speed 8, 0 frames sent twice
+20146.637 ms picture 324 starts, 25281 bytes, speed 8, 0 frames sent twice
+20184.925 ms picture 324 done, 25281 bytes, speed 8, 0 frames sent twice
+20196.992 ms picture 325 starts, 24670 bytes, speed 8, 0 frames sent twice
+20236.078 ms picture 325 done, 24670 bytes, speed 8, 0 frames sent twice
+20253.136 ms picture 326 starts, 24700 bytes, speed 8, 0 frames sent twice
+20292.158 ms picture 326 done, 24700 bytes, speed 8, 0 frames sent twice
+20308.254 ms picture 327 starts, 31831 bytes, speed 8, 0 frames sent twice
+20355.617 ms picture 327 done, 31831 bytes, speed 8, 0 frames sent twice
+20370.519 ms picture 328 starts, 22475 bytes, speed 8, 0 frames sent twice
+20408.146 ms picture 328 done, 22475 bytes, speed 8, 0 frames sent twice
+20418.062 ms picture 329 starts, 20590 bytes, speed 8, 0 frames sent twice
+20453.592 ms picture 329 done, 20590 bytes, speed 8, 0 frames sent twice
+20464.323 ms picture 330 starts, 26363 bytes, speed 8, 0 frames sent twice
+20504.165 ms picture 330 done, 26363 bytes, speed 8, 0 frames sent twice
+20514.944 ms picture 331 starts, 31795 bytes, speed 8, 0 frames sent twice
+20565.216 ms picture 331 done, 31795 bytes, speed 8, 0 frames sent twice
+20576.091 ms picture 332 starts, 31536 bytes, speed 8, 0 frames sent twice
+20625.667 ms picture 332 done, 31536 bytes, speed 8, 0 frames sent twice
+20636.847 ms picture 333 starts, 21060 bytes, speed 8, 0 frames sent twice
+20672.590 ms picture 333 done, 21060 bytes, speed 8, 0 frames sent twice
+20682.928 ms picture 334 starts, 24162 bytes, speed 8, 0 frames sent twice
+20720.452 ms picture 334 done, 24162 bytes, speed 8, 0 frames sent twice
+20731.161 ms picture 335 starts, 24097 bytes, speed 8, 0 frames sent twice
+20770.751 ms picture 335 done, 24097 bytes, speed 8, 0 frames sent twice
+20786.100 ms picture 336 starts, 23672 bytes, speed 8, 0 frames sent twice
+20825.179 ms picture 336 done, 23672 bytes, speed 8, 0 frames sent twice
+20835.216 ms picture 337 starts, 22568 bytes, speed 8, 0 frames sent twice
+20873.202 ms picture 337 done, 22568 bytes, speed 8, 0 frames sent twice
+20884.013 ms picture 338 starts, 22432 bytes, speed 8, 0 frames sent twice
+20919.310 ms picture 338 done, 22432 bytes, speed 8, 0 frames sent twice
+20929.990 ms picture 339 starts, 22885 bytes, speed 8, 0 frames sent twice
+20966.437 ms picture 339 done, 22885 bytes, speed 8, 0 frames sent twice
+20978.511 ms picture 340 starts, 23759 bytes, speed 8, 0 frames sent twice
+21016.316 ms picture 340 done, 23759 bytes, speed 8, 0 frames sent twice
+21028.565 ms picture 341 starts, 24297 bytes, speed 8, 0 frames sent twice
+21066.060 ms picture 341 done, 24297 bytes, speed 8, 0 frames sent twice
+21077.246 ms picture 342 starts, 24499 bytes, speed 8, 0 frames sent twice
+21115.307 ms picture 342 done, 24499 bytes, speed 8, 0 frames sent twice
+21126.426 ms picture 343 starts, 24516 bytes, speed 8, 0 frames sent twice
+21164.457 ms picture 343 done, 24516 bytes, speed 8, 0 frames sent twice
+21175.594 ms picture 344 starts, 27154 bytes, speed 8, 0 frames sent twice
+21216.669 ms picture 344 done, 27154 bytes, speed 8, 0 frames sent twice
+21227.525 ms picture 345 starts, 24372 bytes, speed 8, 0 frames sent twice
+21265.009 ms picture 345 done, 24372 bytes, speed 8, 0 frames sent twice
+21276.032 ms picture 346 starts, 24195 bytes, speed 8, 0 frames sent twice
+21313.440 ms picture 346 done, 24195 bytes, speed 8, 0 frames sent twice
+21324.610 ms picture 347 starts, 23565 bytes, speed 8, 0 frames sent twice
+21361.006 ms picture 347 done, 23565 bytes, speed 8, 0 frames sent twice
+21371.783 ms picture 348 starts, 24354 bytes, speed 8, 0 frames sent twice
+21409.681 ms picture 348 done, 24354 bytes, speed 8, 0 frames sent twice
+21420.810 ms picture 349 starts, 24790 bytes, speed 8, 0 frames sent twice
+21458.852 ms picture 349 done, 24790 bytes, speed 8, 0 frames sent twice
+21470.395 ms picture 350 starts, 27122 bytes, speed 8, 0 frames sent twice
+21511.830 ms picture 350 done, 27122 bytes, speed 8, 0 frames sent twice
+21521.776 ms picture 351 starts, 24859 bytes, speed 8, 0 frames sent twice
+21563.767 ms picture 351 done, 24859 bytes, speed 8, 0 frames sent twice
+21575.301 ms picture 352 starts, 24208 bytes, speed 8, 0 frames sent twice
+21616.387 ms picture 352 done, 24208 bytes, speed 8, 0 frames sent twice
+21628.096 ms picture 353 starts, 28399 bytes, speed 8, 0 frames sent twice
+21673.802 ms picture 353 done, 28399 bytes, speed 8, 0 frames sent twice
+21684.424 ms picture 354 starts, 27207 bytes, speed 8, 0 frames sent twice
+21727.638 ms picture 354 done, 27207 bytes, speed 8, 0 frames sent twice
+21738.167 ms picture 355 starts, 27736 bytes, speed 8, 0 frames sent twice
+21783.681 ms picture 355 done, 27736 bytes, speed 8, 0 frames sent twice
+21794.202 ms picture 356 starts, 23137 bytes, speed 8, 0 frames sent twice
+21829.927 ms picture 356 done, 23137 bytes, speed 8, 0 frames sent twice
+21839.858 ms picture 357 starts, 20276 bytes, speed 8, 0 frames sent twice
+21874.541 ms picture 357 done, 20276 bytes, speed 8, 0 frames sent twice
+21884.745 ms picture 358 starts, 20642 bytes, speed 8, 0 frames sent twice
+21916.872 ms picture 358 done, 20642 bytes, speed 8, 0 frames sent twice
+21926.894 ms picture 359 starts, 22839 bytes, speed 8, 0 frames sent twice
+21961.982 ms picture 359 done, 22839 bytes, speed 8, 0 frames sent twice
+21972.297 ms picture 360 starts, 26341 bytes, speed 8, 0 frames sent twice
+22013.074 ms picture 360 done, 26341 bytes, speed 8, 0 frames sent twice
+22023.999 ms picture 361 starts, 25637 bytes, speed 8, 0 frames sent twice
+22063.312 ms picture 361 done, 25637 bytes, speed 8, 0 frames sent twice
+22073.865 ms picture 362 starts, 25764 bytes, speed 8, 0 frames sent twice
+22113.473 ms picture 362 done, 25764 bytes, speed 8, 0 frames sent twice
+22124.599 ms picture 363 starts, 26921 bytes, speed 8, 0 frames sent twice
+22165.907 ms picture 363 done, 26921 bytes, speed 8, 0 frames sent twice
+22182.812 ms picture 364 starts, 26313 bytes, speed 8, 0 frames sent twice
+22223.347 ms picture 364 done, 26313 bytes, speed 8, 0 frames sent twice
+22234.577 ms picture 365 starts, 24355 bytes, speed 8, 0 frames sent twice
+22273.667 ms picture 365 done, 24355 bytes, speed 8, 0 frames sent twice
+22289.957 ms picture 366 starts, 18505 bytes, speed 8, 0 frames sent twice
+22320.934 ms picture 366 done, 18505 bytes, speed 8, 0 frames sent twice
+22330.635 ms picture 367 starts, 14192 bytes, speed 8, 0 frames sent twice
+22354.144 ms picture 367 done, 14192 bytes, speed 8, 0 frames sent twice
+22362.584 ms picture 368 starts, 10923 bytes, speed 8, 0 frames sent twice
+22384.739 ms picture 368 done, 10923 bytes, speed 8, 0 frames sent twice
+22393.231 ms picture 369 starts, 13052 bytes, speed 8, 0 frames sent twice
+22417.852 ms picture 369 done, 13052 bytes, speed 8, 0 frames sent twice
+22435.229 ms picture 370 starts, 13035 bytes, speed 8, 0 frames sent twice
+22460.409 ms picture 370 done, 13035 bytes, speed 8, 0 frames sent twice
+22469.254 ms picture 371 starts, 14647 bytes, speed 8, 0 frames sent twice
+22496.728 ms picture 371 done, 14647 bytes, speed 8, 0 frames sent twice
+22505.957 ms picture 372 starts, 18284 bytes, speed 8, 0 frames sent twice
+22537.882 ms picture 372 done, 18284 bytes, speed 8, 0 frames sent twice
+22548.349 ms picture 373 starts, 21631 bytes, speed 8, 0 frames sent twice
+22584.572 ms picture 373 done, 21631 bytes, speed 8, 0 frames sent twice
+22600.339 ms picture 374 starts, 23507 bytes, speed 8, 0 frames sent twice
+22639.412 ms picture 374 done, 23507 bytes, speed 8, 0 frames sent twice
+22650.154 ms picture 375 starts, 26866 bytes, speed 8, 0 frames sent twice
+22693.578 ms picture 375 done, 26866 bytes, speed 8, 0 frames sent twice
+22703.977 ms picture 376 starts, 27107 bytes, speed 8, 0 frames sent twice
+22747.942 ms picture 376 done, 27107 bytes, speed 8, 0 frames sent twice
+22758.652 ms picture 377 starts, 26048 bytes, speed 8, 0 frames sent twice
+22802.611 ms picture 377 done, 26048 bytes, speed 8, 0 frames sent twice
+22814.395 ms picture 378 starts, 25117 bytes, speed 8, 0 frames sent twice
+22856.869 ms picture 378 done, 25117 bytes, speed 8, 0 frames sent twice
+22868.869 ms picture 379 starts, 24389 bytes, speed 8, 0 frames sent twice
+22909.567 ms picture 379 done, 24389 bytes, speed 8, 0 frames sent twice
+22926.487 ms picture 380 starts, 24741 bytes, speed 8, 0 frames sent twice
+22966.882 ms picture 380 done, 24741 bytes, speed 8, 0 frames sent twice
+22978.424 ms picture 381 starts, 28077 bytes, speed 8, 0 frames sent twice
+23023.632 ms picture 381 done, 28077 bytes, speed 8, 0 frames sent twice
+23037.892 ms picture 382 starts, 27697 bytes, speed 8, 0 frames sent twice
+23080.343 ms picture 382 done, 27697 bytes, speed 8, 0 frames sent twice
+23091.812 ms picture 383 starts, 27490 bytes, speed 8, 0 frames sent twice
+23134.241 ms picture 383 done, 27490 bytes, speed 8, 0 frames sent twice
+23145.446 ms picture 384 starts, 23997 bytes, speed 8, 0 frames sent twice
+23182.808 ms picture 384 done, 23997 bytes, speed 8, 0 frames sent twice
+23194.217 ms picture 385 starts, 24138 bytes, speed 8, 0 frames sent twice
+23230.786 ms picture 385 done, 24138 bytes, speed 8, 0 frames sent twice
+23248.779 ms picture 386 starts, 10954 bytes, speed 8, 0 frames sent twice
+23270.745 ms picture 386 done, 10954 bytes, speed 8, 0 frames sent twice
+23286.672 ms picture 387 starts, 19964 bytes, speed 8, 0 frames sent twice
+23321.458 ms picture 387 done, 19964 bytes, speed 8, 0 frames sent twice
+23331.604 ms picture 388 starts, 25360 bytes, speed 8, 0 frames sent twice
+23373.444 ms picture 388 done, 25360 bytes, speed 8, 0 frames sent twice
+23384.061 ms picture 389 starts, 22560 bytes, speed 8, 0 frames sent twice
+23422.158 ms picture 389 done, 22560 bytes, speed 8, 0 frames sent twice
+23431.566 ms picture 390 starts, 19411 bytes, speed 8, 0 frames sent twice
+23464.700 ms picture 390 done, 19411 bytes, speed 8, 0 frames sent twice
+23475.313 ms picture 391 starts, 18242 bytes, speed 8, 0 frames sent twice
+23507.791 ms picture 391 done, 18242 bytes, speed 8, 0 frames sent twice
+23518.465 ms picture 392 starts, 18392 bytes, speed 8, 0 frames sent twice
+23550.167 ms picture 392 done, 18392 bytes, speed 8, 0 frames sent twice
+23569.717 ms picture 393 starts, 8922 bytes, speed 8, 0 frames sent twice
+23588.848 ms picture 393 done, 8922 bytes, speed 8, 0 frames sent twice
+23599.249 ms picture 394 starts, 21072 bytes, speed 8, 0 frames sent twice
+23635.009 ms picture 394 done, 21072 bytes, speed 8, 0 frames sent twice
+23646.376 ms picture 395 starts, 25513 bytes, speed 8, 0 frames sent twice
+23687.873 ms picture 395 done, 25513 bytes, speed 8, 0 frames sent twice
+23699.712 ms picture 396 starts, 884 bytes, speed 8, 0 frames sent twice
+23708.631 ms picture 396 done, 884 bytes, speed 8, 0 frames sent twice
+23746.956 ms picture 397 starts, 12465 bytes, speed 8, 0 frames sent twice
+23771.042 ms picture 397 done, 12465 bytes, speed 8, 0 frames sent twice
+23781.819 ms picture 398 starts, 24928 bytes, speed 8, 0 frames sent twice
+23819.529 ms picture 398 done, 24928 bytes, speed 8, 0 frames sent twice
+23836.218 ms picture 399 starts, 20980 bytes, speed 8, 0 frames sent twice
+23871.673 ms picture 399 done, 20980 bytes, speed 8, 0 frames sent twice
+23882.983 ms picture 400 starts, 25460 bytes, speed 8, 0 frames sent twice
+23921.859 ms picture 400 done, 25460 bytes, speed 8, 0 frames sent twice
+23933.013 ms picture 401 starts, 26662 bytes, speed 8, 0 frames sent twice
+23976.168 ms picture 401 done, 26662 bytes, speed 8, 0 frames sent twice
+23986.927 ms picture 402 starts, 26238 bytes, speed 8, 0 frames sent twice
+24030.709 ms picture 402 done, 26238 bytes, speed 8, 0 frames sent twice
+24042.780 ms picture 403 starts, 26930 bytes, speed 8, 0 frames sent twice
+24087.101 ms picture 403 done, 26930 bytes, speed 8, 0 frames sent twice
+24103.517 ms picture 404 starts, 25942 bytes, speed 8, 0 frames sent twice
+24145.737 ms picture 404 done, 25942 bytes, speed 8, 0 frames sent twice
+24160.689 ms picture 405 starts, 26352 bytes, speed 8, 0 frames sent twice
+24203.364 ms picture 405 done, 26352 bytes, speed 8, 0 frames sent twice
+24217.701 ms picture 406 starts, 23997 bytes, speed 8, 0 frames sent twice
+24257.792 ms picture 406 done, 23997 bytes, speed 8, 0 frames sent twice
+24274.234 ms picture 407 starts, 21695 bytes, speed 8, 0 frames sent twice
+24310.759 ms picture 407 done, 21695 bytes, speed 8, 0 frames sent twice
+24323.369 ms picture 408 starts, 18433 bytes, speed 8, 0 frames sent twice
+24356.009 ms picture 408 done, 18433 bytes, speed 8, 0 frames sent twice
+24366.603 ms picture 409 starts, 19711 bytes, speed 8, 0 frames sent twice
+24398.003 ms picture 409 done, 19711 bytes, speed 8, 0 frames sent twice
+24410.126 ms picture 410 starts, 20471 bytes, speed 8, 0 frames sent twice
+24442.882 ms picture 410 done, 20471 bytes, speed 8, 0 frames sent twice
+24452.433 ms picture 411 starts, 21037 bytes, speed 8, 0 frames sent twice
+24485.273 ms picture 411 done, 21037 bytes, speed 8, 0 frames sent twice
+24496.099 ms picture 412 starts, 26059 bytes, speed 8, 0 frames sent twice
+24535.941 ms picture 412 done, 26059 bytes, speed 8, 0 frames sent twice
+24546.887 ms picture 413 starts, 27022 bytes, speed 8, 0 frames sent twice
+24588.654 ms picture 413 done, 27022 bytes, speed 8, 0 frames sent twice
+24599.665 ms picture 414 starts, 31247 bytes, speed 8, 0 frames sent twice
+24647.862 ms picture 414 done, 31247 bytes, speed 8, 0 frames sent twice
+24659.482 ms picture 415 starts, 31331 bytes, speed 8, 0 frames sent twice
+24706.687 ms picture 415 done, 31331 bytes, speed 8, 0 frames sent twice
+24718.346 ms picture 416 starts, 32339 bytes, speed 8, 0 frames sent twice
+24766.830 ms picture 416 done, 32339 bytes, speed 8, 0 frames sent twice
+24777.929 ms picture 417 starts, 27393 bytes, speed 8, 0 frames sent twice
+24819.683 ms picture 417 done, 27393 bytes, speed 8, 0 frames sent twice
+24830.443 ms picture 418 starts, 24876 bytes, speed 8, 0 frames sent twice
+24868.828 ms picture 418 done, 24876 bytes, speed 8, 0 frames sent twice
+24883.105 ms picture 419 starts, 21243 bytes, speed 8, 0 frames sent twice
+24916.062 ms picture 419 done, 21243 bytes, speed 8, 0 frames sent twice
+24925.394 ms picture 420 starts, 17784 bytes, speed 8, 0 frames sent twice
+24954.187 ms picture 420 done, 17784 bytes, speed 8, 0 frames sent twice
+24970.054 ms picture 421 starts, 23414 bytes, speed 8, 0 frames sent twice
+25009.206 ms picture 421 done, 23414 bytes, speed 8, 0 frames sent twice
+25019.517 ms picture 422 starts, 19602 bytes, speed 8, 0 frames sent twice
+25054.275 ms picture 422 done, 19602 bytes, speed 8, 0 frames sent twice
+25064.280 ms picture 423 starts, 17246 bytes, speed 8, 0 frames sent twice
+25094.890 ms picture 423 done, 17246 bytes, speed 8, 0 frames sent twice
+25104.797 ms picture 424 starts, 20217 bytes, speed 8, 0 frames sent twice
+25139.827 ms picture 424 done, 20217 bytes, speed 8, 0 frames sent twice
+25157.718 ms picture 425 starts, 26308 bytes, speed 8, 0 frames sent twice
+25201.897 ms picture 425 done, 26308 bytes, speed 8, 0 frames sent twice
+25212.610 ms picture 426 starts, 15316 bytes, speed 8, 0 frames sent twice
+25240.229 ms picture 426 done, 15316 bytes, speed 8, 0 frames sent twice
+25250.377 ms picture 427 starts, 21668 bytes, speed 8, 0 frames sent twice
+25289.338 ms picture 427 done, 21668 bytes, speed 8, 0 frames sent twice
+25306.139 ms picture 428 starts, 27124 bytes, speed 8, 0 frames sent twice
+25350.783 ms picture 428 done, 27124 bytes, speed 8, 0 frames sent twice
+25362.206 ms picture 429 starts, 27120 bytes, speed 8, 0 frames sent twice
+25403.249 ms picture 429 done, 27120 bytes, speed 8, 0 frames sent twice
+25414.355 ms picture 430 starts, 26431 bytes, speed 8, 0 frames sent twice
+25455.064 ms picture 430 done, 26431 bytes, speed 8, 0 frames sent twice
+25464.913 ms picture 431 starts, 16481 bytes, speed 8, 0 frames sent twice
+25491.821 ms picture 431 done, 16481 bytes, speed 8, 0 frames sent twice
+25503.003 ms picture 432 starts, 26170 bytes, speed 8, 0 frames sent twice
+25542.999 ms picture 432 done, 26170 bytes, speed 8, 0 frames sent twice
+25553.084 ms picture 433 starts, 19276 bytes, speed 8, 0 frames sent twice
+25583.758 ms picture 433 done, 19276 bytes, speed 8, 0 frames sent twice
+25593.698 ms picture 434 starts, 17685 bytes, speed 8, 0 frames sent twice
+25627.499 ms picture 434 done, 17685 bytes, speed 8, 0 frames sent twice
+25637.558 ms picture 435 starts, 16913 bytes, speed 8, 0 frames sent twice
+25664.623 ms picture 435 done, 16913 bytes, speed 8, 0 frames sent twice
+25674.880 ms picture 436 starts, 17362 bytes, speed 8, 0 frames sent twice
+25704.105 ms picture 436 done, 17362 bytes, speed 8, 0 frames sent twice
+25719.816 ms picture 437 starts, 19133 bytes, speed 8, 0 frames sent twice
+25752.966 ms picture 437 done, 19133 bytes, speed 8, 0 frames sent twice
+25763.808 ms picture 438 starts, 24630 bytes, speed 8, 0 frames sent twice
+25801.689 ms picture 438 done, 24630 bytes, speed 8, 0 frames sent twice
+25812.775 ms picture 439 starts, 20508 bytes, speed 8, 0 frames sent twice
+25845.080 ms picture 439 done, 20508 bytes, speed 8, 0 frames sent twice
+25859.372 ms picture 440 starts, 20890 bytes, speed 8, 0 frames sent twice
+25892.047 ms picture 440 done, 20890 bytes, speed 8, 0 frames sent twice
+25901.905 ms picture 441 starts, 21369 bytes, speed 8, 0 frames sent twice
+25934.921 ms picture 441 done, 21369 bytes, speed 8, 0 frames sent twice
+25945.559 ms picture 442 starts, 22057 bytes, speed 8, 0 frames sent twice
+25980.162 ms picture 442 done, 22057 bytes, speed 8, 0 frames sent twice
+25991.665 ms picture 443 starts, 22780 bytes, speed 8, 0 frames sent twice
+26026.795 ms picture 443 done, 22780 bytes, speed 8, 0 frames sent twice
+26041.483 ms picture 444 starts, 24604 bytes, speed 8, 0 frames sent twice
+26079.461 ms picture 444 done, 24604 bytes, speed 8, 0 frames sent twice
+26090.217 ms picture 445 starts, 23036 bytes, speed 8, 0 frames sent twice
+26125.802 ms picture 445 done, 23036 bytes, speed 8, 0 frames sent twice
+26136.251 ms picture 446 starts, 22549 bytes, speed 8, 0 frames sent twice
+26171.504 ms picture 446 done, 22549 bytes, speed 8, 0 frames sent twice
+26182.881 ms picture 447 starts, 27854 bytes, speed 8, 0 frames sent twice
+26225.380 ms picture 447 done, 27854 bytes, speed 8, 0 frames sent twice
+26236.531 ms picture 448 starts, 27856 bytes, speed 8, 0 frames sent twice
+26278.705 ms picture 448 done, 27856 bytes, speed 8, 0 frames sent twice
+26296.517 ms picture 449 starts, 25975 bytes, speed 8, 0 frames sent twice
+26336.186 ms picture 449 done, 25975 bytes, speed 8, 0 frames sent twice
+26344.967 ms picture 450 starts, 12766 bytes, speed 8, 0 frames sent twice
+26366.636 ms picture 450 done, 12766 bytes, speed 8, 0 frames sent twice
+26373.932 ms picture 451 starts, 6394 bytes, speed 8, 0 frames sent twice
+26387.006 ms picture 451 done, 6394 bytes, speed 8, 0 frames sent twice
+26397.476 ms picture 452 starts, 22523 bytes, speed 8, 0 frames sent twice
+26433.515 ms picture 452 done, 22523 bytes, speed 8, 0 frames sent twice
+26444.851 ms picture 453 starts, 21414 bytes, speed 8, 0 frames sent twice
+26479.454 ms picture 453 done, 21414 bytes, speed 8, 0 frames sent twice
+26490.652 ms picture 454 starts, 22284 bytes, speed 8, 0 frames sent twice
+26524.908 ms picture 454 done, 22284 bytes, speed 8, 0 frames sent twice
+26535.317 ms picture 455 starts, 23600 bytes, speed 8, 0 frames sent twice
+26571.961 ms picture 455 done, 23600 bytes, speed 8, 0 frames sent twice
+26588.379 ms picture 456 starts, 19820 bytes, speed 8, 0 frames sent twice
+26620.018 ms picture 456 done, 19820 bytes, speed 8, 0 frames sent twice
+26630.449 ms picture 457 starts, 20688 bytes, speed 8, 0 frames sent twice
+26663.116 ms picture 457 done, 20688 bytes, speed 8, 0 frames sent twice
+26673.746 ms picture 458 starts, 21460 bytes, speed 8, 0 frames sent twice
+26707.880 ms picture 458 done, 21460 bytes, speed 8, 0 frames sent twice
+26718.764 ms picture 459 starts, 23263 bytes, speed 8, 0 frames sent twice
+26754.804 ms picture 459 done, 23263 bytes, speed 8, 0 frames sent twice
+26765.936 ms picture 460 starts, 26373 bytes, speed 8, 0 frames sent twice
+26806.195 ms picture 460 done, 26373 bytes, speed 8, 0 frames sent twice
+26817.607 ms picture 461 starts, 19125 bytes, speed 8, 0 frames sent twice
+26848.289 ms picture 461 done, 19125 bytes, speed 8, 0 frames sent twice
+26859.254 ms picture 462 starts, 21419 bytes, speed 8, 0 frames sent twice
+26892.400 ms picture 462 done, 21419 bytes, speed 8, 0 frames sent twice
+26903.331 ms picture 463 starts, 22526 bytes, speed 8, 0 frames sent twice
+26938.529 ms picture 463 done, 22526 bytes, speed 8, 0 frames sent twice
+26950.758 ms picture 464 starts, 24308 bytes, speed 8, 0 frames sent twice
+26990.079 ms picture 464 done, 24308 bytes, speed 8, 0 frames sent twice
+26999.723 ms picture 465 starts, 14407 bytes, speed 8, 0 frames sent twice
+27028.314 ms picture 465 done, 14407 bytes, speed 8, 0 frames sent twice
+27038.988 ms picture 466 starts, 22875 bytes, speed 8, 0 frames sent twice
+27076.446 ms picture 466 done, 22875 bytes, speed 8, 0 frames sent twice
+27087.689 ms picture 467 starts, 22262 bytes, speed 8, 0 frames sent twice
+27125.270 ms picture 467 done, 22262 bytes, speed 8, 0 frames sent twice
+27135.933 ms picture 468 starts, 22015 bytes, speed 8, 0 frames sent twice
+27172.670 ms picture 468 done, 22015 bytes, speed 8, 0 frames sent twice
+27183.372 ms picture 469 starts, 21636 bytes, speed 8, 0 frames sent twice
+27220.082 ms picture 469 done, 21636 bytes, speed 8, 0 frames sent twice
+27230.869 ms picture 470 starts, 21797 bytes, speed 8, 0 frames sent twice
+27267.890 ms picture 470 done, 21797 bytes, speed 8, 0 frames sent twice
+27278.090 ms picture 471 starts, 22212 bytes, speed 8, 0 frames sent twice
+27321.230 ms picture 471 done, 22212 bytes, speed 8, 0 frames sent twice
+27331.886 ms picture 472 starts, 21655 bytes, speed 8, 0 frames sent twice
+27368.611 ms picture 472 done, 21655 bytes, speed 8, 0 frames sent twice
+27379.241 ms picture 473 starts, 21974 bytes, speed 8, 0 frames sent twice
+27416.040 ms picture 473 done, 21974 bytes, speed 8, 0 frames sent twice
+27426.850 ms picture 474 starts, 21862 bytes, speed 8, 0 frames sent twice
+27463.885 ms picture 474 done, 21862 bytes, speed 8, 0 frames sent twice
+27479.681 ms picture 475 starts, 22000 bytes, speed 8, 0 frames sent twice
+27516.593 ms picture 475 done, 22000 bytes, speed 8, 0 frames sent twice
+27530.735 ms picture 476 starts, 21804 bytes, speed 8, 0 frames sent twice
+27567.779 ms picture 476 done, 21804 bytes, speed 8, 0 frames sent twice
+27579.730 ms picture 477 starts, 21580 bytes, speed 8, 0 frames sent twice
+27616.645 ms picture 477 done, 21580 bytes, speed 8, 0 frames sent twice
+27638.875 ms picture 478 starts, 21138 bytes, speed 8, 0 frames sent twice
+27675.174 ms picture 478 done, 21138 bytes, speed 8, 0 frames sent twice
+27686.363 ms picture 479 starts, 21946 bytes, speed 8, 0 frames sent twice
+27720.347 ms picture 479 done, 21946 bytes, speed 8, 0 frames sent twice
+27731.256 ms picture 480 starts, 21299 bytes, speed 8, 0 frames sent twice
+27764.421 ms picture 480 done, 21299 bytes, speed 8, 0 frames sent twice
+27774.871 ms picture 481 starts, 15413 bytes, speed 8, 0 frames sent twice
+27801.403 ms picture 481 done, 15413 bytes, speed 8, 0 frames sent twice
+27813.110 ms picture 482 starts, 21513 bytes, speed 8, 0 frames sent twice
+27846.475 ms picture 482 done, 21513 bytes, speed 8, 0 frames sent twice
+27856.974 ms picture 483 starts, 20579 bytes, speed 8, 0 frames sent twice
+27889.145 ms picture 483 done, 20579 bytes, speed 8, 0 frames sent twice
+27899.882 ms picture 484 starts, 22212 bytes, speed 8, 0 frames sent twice
+27934.369 ms picture 484 done, 22212 bytes, speed 8, 0 frames sent twice
+27944.094 ms picture 485 starts, 14449 bytes, speed 8, 0 frames sent twice
+27968.351 ms picture 485 done, 14449 bytes, speed 8, 0 frames sent twice
+27977.630 ms picture 486 starts, 12011 bytes, speed 8, 0 frames sent twice
+27998.794 ms picture 486 done, 12011 bytes, speed 8, 0 frames sent twice
+28008.952 ms picture 487 starts, 21157 bytes, speed 8, 0 frames sent twice
+28042.256 ms picture 487 done, 21157 bytes, speed 8, 0 frames sent twice
+28053.189 ms picture 488 starts, 22164 bytes, speed 8, 0 frames sent twice
+28087.869 ms picture 488 done, 22164 bytes, speed 8, 0 frames sent twice
+28098.439 ms picture 489 starts, 20674 bytes, speed 8, 0 frames sent twice
+28131.491 ms picture 489 done, 20674 bytes, speed 8, 0 frames sent twice
+28142.036 ms picture 490 starts, 16668 bytes, speed 8, 0 frames sent twice
+28169.713 ms picture 490 done, 16668 bytes, speed 8, 0 frames sent twice
+28180.959 ms picture 491 starts, 10 bytes, speed 8, 0 frames sent twice
+28187.112 ms picture 491 done, 10 bytes, speed 8, 0 frames sent twice
+28205.113 ms picture 492 starts, 14820 bytes, speed 8, 0 frames sent twice
+28230.995 ms picture 492 done, 14820 bytes, speed 8, 0 frames sent twice
+28238.688 ms picture 493 starts, 7975 bytes, speed 8, 0 frames sent twice
+28253.608 ms picture 493 done, 7975 bytes, speed 8, 0 frames sent twice
+28444.151 ms picture 494 starts, 46 bytes, speed 8, 0 frames sent twice
+28447.866 ms picture 494 done, 46 bytes, speed 8, 0 frames sent twice
+28687.790 ms picture 495 starts, 51 bytes, speed 8, 0 frames sent twice
+28691.687 ms picture 495 done, 51 bytes, speed 8, 0 frames sent twice
+28943.955 ms picture 496 starts, 46 bytes, speed 8, 0 frames sent twice
+28947.449 ms picture 496 done, 46 bytes, speed 8, 0 frames sent twice
+29188.269 ms picture 497 starts, 51 bytes, speed 8, 0 frames sent twice
+29191.994 ms picture 497 done, 51 bytes, speed 8, 0 frames sent twice
+29443.241 ms picture 498 starts, 46 bytes, speed 8, 0 frames sent twice
+29446.860 ms picture 498 done, 46 bytes, speed 8, 0 frames sent twice
+29686.344 ms picture 499 starts, 51 bytes, speed 8, 0 frames sent twice
+29695.602 ms picture 499 done, 51 bytes, speed 8, 0 frames sent twice
+29943.191 ms picture 500 starts, 46 bytes, speed 8, 0 frames sent twice
+29946.691 ms picture 500 done, 46 bytes, speed 8, 0 frames sent twice
+30186.362 ms picture 501 starts, 51 bytes, speed 8, 0 frames sent twice
+30189.885 ms picture 501 done, 51 bytes, speed 8, 0 frames sent twice
+30442.594 ms picture 502 starts, 46 bytes, speed 8, 0 frames sent twice
+30446.289 ms picture 502 done, 46 bytes, speed 8, 0 frames sent twice
+30685.449 ms picture 503 starts, 51 bytes, speed 8, 0 frames sent twice
+30688.946 ms picture 503 done, 51 bytes, speed 8, 0 frames sent twice
+30942.414 ms picture 504 starts, 46 bytes, speed 8, 0 frames sent twice
+30945.736 ms picture 504 done, 46 bytes, speed 8, 0 frames sent twice
+31184.318 ms picture 505 starts, 51 bytes, speed 8, 0 frames sent twice
+31188.953 ms picture 505 done, 51 bytes, speed 8, 0 frames sent twice
+31442.388 ms picture 506 starts, 46 bytes, speed 8, 0 frames sent twice
+31447.069 ms picture 506 done, 46 bytes, speed 8, 0 frames sent twice
+31683.798 ms picture 507 starts, 51 bytes, speed 8, 0 frames sent twice
+31687.147 ms picture 507 done, 51 bytes, speed 8, 0 frames sent twice
+31939.993 ms picture 508 starts, 46 bytes, speed 8, 0 frames sent twice
+31943.649 ms picture 508 done, 46 bytes, speed 8, 0 frames sent twice
+32182.875 ms picture 509 starts, 51 bytes, speed 8, 0 frames sent twice
+32186.501 ms picture 509 done, 51 bytes, speed 8, 0 frames sent twice
+32439.398 ms picture 510 starts, 46 bytes, speed 8, 0 frames sent twice
+32442.876 ms picture 510 done, 46 bytes, speed 8, 0 frames sent twice
+32526.580 ms picture 511 starts, 2484 bytes, speed 8, 0 frames sent twice
+32536.923 ms picture 511 done, 2484 bytes, speed 8, 0 frames sent twice
+32545.206 ms picture 512 starts, 10508 bytes, speed 8, 0 frames sent twice
+32563.820 ms picture 512 done, 10508 bytes, speed 8, 0 frames sent twice
+32625.524 ms picture 513 starts, 140 bytes, speed 8, 0 frames sent twice
+32629.120 ms picture 513 done, 140 bytes, speed 8, 0 frames sent twice
+32725.675 ms picture 514 starts, 144 bytes, speed 8, 0 frames sent twice
+32729.574 ms picture 514 done, 144 bytes, speed 8, 0 frames sent twice
+32824.393 ms picture 515 starts, 152 bytes, speed 8, 0 frames sent twice
+32828.420 ms picture 515 done, 152 bytes, speed 8, 0 frames sent twice
+32940.722 ms picture 516 starts, 150 bytes, speed 8, 0 frames sent twice
+32944.337 ms picture 516 done, 150 bytes, speed 8, 0 frames sent twice
+32967.755 ms picture 517 starts, 91 bytes, speed 8, 0 frames sent twice
+32972.348 ms picture 517 done, 91 bytes, speed 8, 0 frames sent twice
+32982.173 ms picture 518 starts, 93 bytes, speed 8, 0 frames sent twice
+32986.785 ms picture 518 done, 93 bytes, speed 8, 0 frames sent twice
+33025.327 ms picture 519 starts, 119 bytes, speed 8, 0 frames sent twice
+33028.897 ms picture 519 done, 119 bytes, speed 8, 0 frames sent twice
+33125.591 ms picture 520 starts, 117 bytes, speed 8, 0 frames sent twice
+33129.082 ms picture 520 done, 117 bytes, speed 8, 0 frames sent twice
+33227.152 ms picture 521 starts, 2047 bytes, speed 8, 0 frames sent twice
+33234.348 ms picture 521 done, 2047 bytes, speed 8, 0 frames sent twice
+33324.794 ms picture 522 starts, 116 bytes, speed 8, 0 frames sent twice
+33328.466 ms picture 522 done, 116 bytes, speed 8, 0 frames sent twice
+33426.616 ms picture 523 starts, 123 bytes, speed 8, 0 frames sent twice
+33436.120 ms picture 523 done, 123 bytes, speed 8, 0 frames sent twice
+33523.104 ms picture 524 starts, 116 bytes, speed 8, 0 frames sent twice
+33526.797 ms picture 524 done, 116 bytes, speed 8, 0 frames sent twice
+33623.317 ms picture 525 starts, 95 bytes, speed 8, 0 frames sent twice
+33627.272 ms picture 525 done, 95 bytes, speed 8, 0 frames sent twice
+33724.948 ms picture 526 starts, 85 bytes, speed 8, 0 frames sent twice
+33728.692 ms picture 526 done, 85 bytes, speed 8, 0 frames sent twice
+33823.011 ms picture 527 starts, 103 bytes, speed 8, 0 frames sent twice
+33826.474 ms picture 527 done, 103 bytes, speed 8, 0 frames sent twice
+33922.723 ms picture 528 starts, 116 bytes, speed 8, 0 frames sent twice
+33926.489 ms picture 528 done, 116 bytes, speed 8, 0 frames sent twice
+34024.606 ms picture 529 starts, 123 bytes, speed 8, 0 frames sent twice
+34028.534 ms picture 529 done, 123 bytes, speed 8, 0 frames sent twice
+34124.167 ms picture 530 starts, 116 bytes, speed 8, 0 frames sent twice
+34127.663 ms picture 530 done, 116 bytes, speed 8, 0 frames sent twice
+34225.035 ms picture 531 starts, 95 bytes, speed 8, 0 frames sent twice
+34228.635 ms picture 531 done, 95 bytes, speed 8, 0 frames sent twice
+34322.346 ms picture 532 starts, 85 bytes, speed 8, 0 frames sent twice
+34327.003 ms picture 532 done, 85 bytes, speed 8, 0 frames sent twice
+34423.684 ms picture 533 starts, 35 bytes, speed 8, 0 frames sent twice
+34427.209 ms picture 533 done, 35 bytes, speed 8, 0 frames sent twice
+34437.217 ms picture 534 starts, 76 bytes, speed 8, 0 frames sent twice
+34440.820 ms picture 534 done, 76 bytes, speed 8, 0 frames sent twice
+34525.499 ms picture 535 starts, 116 bytes, speed 8, 0 frames sent twice
+34529.399 ms picture 535 done, 116 bytes, speed 8, 0 frames sent twice
+34625.044 ms picture 536 starts, 123 bytes, speed 8, 0 frames sent twice
+34631.394 ms picture 536 done, 123 bytes, speed 8, 0 frames sent twice
+34653.812 ms picture 537 starts, 3510 bytes, speed 8, 0 frames sent twice
+34662.806 ms picture 537 done, 3510 bytes, speed 8, 0 frames sent twice
+34728.951 ms picture 538 starts, 147 bytes, speed 8, 0 frames sent twice
+34732.801 ms picture 538 done, 147 bytes, speed 8, 0 frames sent twice
+34822.623 ms picture 539 starts, 113 bytes, speed 8, 0 frames sent twice
+34826.451 ms picture 539 done, 113 bytes, speed 8, 0 frames sent twice
+34937.207 ms picture 540 starts, 116 bytes, speed 8, 0 frames sent twice
+34940.703 ms picture 540 done, 116 bytes, speed 8, 0 frames sent twice
+34995.967 ms picture 541 starts, 5031 bytes, speed 8, 0 frames sent twice
+35007.021 ms picture 541 done, 5031 bytes, speed 8, 0 frames sent twice
+35014.310 ms picture 542 starts, 5690 bytes, speed 8, 0 frames sent twice
+35026.336 ms picture 542 done, 5690 bytes, speed 8, 0 frames sent twice
+35195.456 ms picture 543 starts, 43 bytes, speed 8, 0 frames sent twice
+35198.749 ms picture 543 done, 43 bytes, speed 8, 0 frames sent twice
+35435.545 ms picture 544 starts, 45 bytes, speed 8, 0 frames sent twice
+35440.056 ms picture 544 done, 45 bytes, speed 8, 0 frames sent twice
+35693.780 ms picture 545 starts, 43 bytes, speed 8, 0 frames sent twice
+35698.339 ms picture 545 done, 43 bytes, speed 8, 0 frames sent twice
+35936.142 ms picture 546 starts, 45 bytes, speed 8, 0 frames sent twice
+35939.547 ms picture 546 done, 45 bytes, speed 8, 0 frames sent twice
+36007.987 ms picture 547 starts, 3632 bytes, speed 8, 0 frames sent twice
+36017.391 ms picture 547 done, 3632 bytes, speed 8, 0 frames sent twice
+36025.473 ms picture 548 starts, 9577 bytes, speed 8, 0 frames sent twice
+36042.866 ms picture 548 done, 9577 bytes, speed 8, 0 frames sent twice
+36121.300 ms picture 549 starts, 116 bytes, speed 8, 0 frames sent twice
+36124.999 ms picture 549 done, 116 bytes, speed 8, 0 frames sent twice
+36227.687 ms picture 550 starts, 138 bytes, speed 8, 0 frames sent twice
+36231.321 ms picture 550 done, 138 bytes, speed 8, 0 frames sent twice
+36322.324 ms picture 551 starts, 144 bytes, speed 8, 0 frames sent twice
+36326.203 ms picture 551 done, 144 bytes, speed 8, 0 frames sent twice
+36435.195 ms picture 552 starts, 156 bytes, speed 8, 0 frames sent twice
+36438.772 ms picture 552 done, 156 bytes, speed 8, 0 frames sent twice
+36521.013 ms picture 553 starts, 88 bytes, speed 8, 0 frames sent twice
+36524.865 ms picture 553 done, 88 bytes, speed 8, 0 frames sent twice
+36534.209 ms picture 554 starts, 70 bytes, speed 8, 0 frames sent twice
+36537.694 ms picture 554 done, 70 bytes, speed 8, 0 frames sent twice
+36620.106 ms picture 555 starts, 118 bytes, speed 8, 0 frames sent twice
+36624.016 ms picture 555 done, 118 bytes, speed 8, 0 frames sent twice
+36662.945 ms picture 556 starts, 1645 bytes, speed 8, 0 frames sent twice
+36669.561 ms picture 556 done, 1645 bytes, speed 8, 0 frames sent twice
+36719.944 ms picture 557 starts, 87 bytes, speed 8, 0 frames sent twice
+36723.509 ms picture 557 done, 87 bytes, speed 8, 0 frames sent twice
+36820.174 ms picture 558 starts, 106 bytes, speed 8, 0 frames sent twice
+36824.921 ms picture 558 done, 106 bytes, speed 8, 0 frames sent twice
+36934.538 ms picture 559 starts, 117 bytes, speed 8, 0 frames sent twice
+36939.268 ms picture 559 done, 117 bytes, speed 8, 0 frames sent twice
+37022.445 ms picture 560 starts, 36 bytes, speed 8, 0 frames sent twice
+37025.888 ms picture 560 done, 36 bytes, speed 8, 0 frames sent twice
+37034.158 ms picture 561 starts, 100 bytes, speed 8, 0 frames sent twice
+37040.517 ms picture 561 done, 100 bytes, speed 8, 0 frames sent twice
+37122.295 ms picture 562 starts, 118 bytes, speed 8, 0 frames sent twice
+37126.767 ms picture 562 done, 118 bytes, speed 8, 0 frames sent twice
+37221.964 ms picture 563 starts, 95 bytes, speed 8, 0 frames sent twice
+37225.536 ms picture 563 done, 95 bytes, speed 8, 0 frames sent twice
+37319.627 ms picture 564 starts, 87 bytes, speed 8, 0 frames sent twice
+37323.479 ms picture 564 done, 87 bytes, speed 8, 0 frames sent twice
+37500.660 ms picture 565 starts, 4758 bytes, speed 8, 0 frames sent twice
+37515.554 ms picture 565 done, 4758 bytes, speed 8, 0 frames sent twice

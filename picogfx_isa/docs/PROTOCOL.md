@@ -1,4 +1,4 @@
-# Mailbox and command stream (protocol version 4, firmware v0.7)
+# Mailbox and command stream (protocol version 5, firmware v0.8)
 
 ISA I/O port default base 0x2A0, adjustable by GFX_PORT at host compile. 10-bit ISA decode means addresses with equal low 10 bits can alias. This is NOT the VGA I/O register model, and no memory aperture at A0000/B8000 exists.
 
@@ -9,7 +9,7 @@ ISA I/O port default base 0x2A0, adjustable by GFX_PORT at host compile. 10-bit 
 | 2 | W/R | write next TX byte / read next RX byte |
 | 3 | W | 1 reset local mailbox if idle/reply; 2 submit; 3 acknowledge reply |
 | 4 | R | staged TX count or unread RX count |
-| 5 | R | protocol version 04 |
+| 5 | R | protocol version 05 |
 | 6 | R/W | link speed, 0-9 (see below); used from the next packet on |
 | 7 | R | FF (reserved) |
 | 8-15 | W | pixels of a BLOCK, all eight the same, so 16-bit writes to an even one work |
@@ -73,14 +73,14 @@ LINE/TRI require every vertex to be within the frame. This avoids unbounded
 raster work from malformed commands. RGB565 is red bits 15–11, green 10–5,
 blue 4–0. Legacy opcodes 02–04 still accept RGB332 with red bits 7–5,
 green 4–2 and blue 1–0 and expand them to RGB565. INFO now reports version
-4 and 16 bpp; the frame format and CRC have not changed. Internal SRAM
+5 and 16 bpp; the frame format and CRC have not changed. Internal SRAM
 surface: 320x240x16 = 153600 bytes. Writes are live and may visibly tear; no double buffering or frame synchronization yet.
 
 ## Blocks of pixels
 
 | Opcode | Payload | Effect |
 |---|---|---|
-| 0D BLOCK | x,y,w,h LE16; format u8 (0 RGB565, 1 RGB332) | the pixels follow at ports 8-15, row by row |
+| 0D BLOCK | x,y,w,h LE16; format u8 (0 RGB565, 1 RGB332, 2 packed) | the pixels follow at ports 8-15, row by row |
 
 After the submit, wait for status bit 3 (room), write the next 640 bytes or the
 rest if that is less, and repeat until all w*h*2 (or w*h) bytes are written.
@@ -89,6 +89,57 @@ the number of frames that had to be sent twice LE16. The block must lie fully
 on the screen. After an error the card takes the remaining bytes and drops
 them. A RESET (3 = 1) ends a block early; wait until busy is clear. The card also gives
 up after 5 seconds without data. `pg_block` in `tools/pgfx_dos.h` is the client.
+
+## The 256-color screen and packed blocks (version 5)
+
+BLOCK with format 2 carries operations instead of pixels; its payload is the
+length in bytes LE32, four zeros and the format. They work on a second kind of
+screen: 320 pixels wide, 1 to 240 rows, one byte per pixel and a palette. It
+shares its memory with the RGB565 surface. The first packed block starts it, and
+any other drawing command turns what it shows into RGB565 and ends it.
+
+A block is cut into frames of 640 bytes, and each must hold whole operations and
+start with SEEK, because a damaged frame is sent again. Fill up with END.
+`common/pgfx_pack.h` makes them from a picture and what the card shows already.
+
+| Byte | Operation |
+|---|---|
+| 00 | END, the rest of the frame is not looked at |
+| 01 + LE24 | SEEK to this pixel (row * 320 + column) |
+| 02 + rows, flags | SCREEN: start with this many rows, all black; flag 1 stretches them to 240, as a monitor does with 200 |
+| 03 + first, count-1, RGB565 LE16 each | PALETTE |
+| 04 | SHOW: everything again, after a PALETTE |
+| 010nnnnn | SKIP n+1 pixels that stay as they are |
+| 011nnnnn + low byte | SKIP n*256+low+1 |
+| 100nnnnn + pixels | COPY n+1 |
+| 101nnnnn + color | RUN of n+3 |
+| 110nnnnn | ABOVE: n+2 pixels from the row above |
+| 111nnnnn + distance LE16 | MATCH: n+4 pixels from this far back |
+
+In the last three n = 31 means that one more byte follows, which is added (in RUN and
+MATCH before the color or distance).
+
+### Coded operations (version 6)
+
+| Byte | Operation |
+|---|---|
+| 05 + code lengths | TABLE: three Huffman codes, for this frame and all later ones |
+| 06 + bits | CODED: the rest of the frame is a stream of bits, the first bit on top |
+
+TABLE has 449 lengths of a half byte each, the upper half first: 385 symbols (at most 12
+bits), 32 classes for the rows back and 32 for the pixels back (at most 9 bits). A 0 is
+followed by how many more zeros come. Codes of one length count up, the short ones first.
+
+Symbols 0-255 are a pixel of that color. 256 + 32*what + class is SKIP (what 0, at least 1
+pixel), RUN of the pixel before (1, at least 2), ABOVE (2, at least 1) or MATCH (3, at least
+3); the class holds how many more. 384 ends the frame. A class c is the number c for c < 4,
+otherwise (2 + c%2) << (c/2 - 1) plus as many more bits as that shift. A MATCH goes on with
+the class of the rows back and its bits, then the class of the pixels back (0, 1, -1, 2,
+-2...) and its bits. `common/pgfx_code.h` writes this and `common/pgfx_screen.c` reads it.
+
+The daughter answers a part of a packed picture as soon as its checksum is right, except the
+last one, and draws it while the next one comes in. If a part was wrong in another way, a
+later answer of the same picture says so.
 
 On the wires each 640 bytes are one longer frame: a normal packet with opcode
 0E (the BLOCK payload, 0, offset LE32, count LE16), the bytes padded to a word,

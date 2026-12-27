@@ -52,3 +52,82 @@ at 10 MHz. Full 320x240 pictures as blocks, checksums right, no frame sent
 twice: 1.12 s in RGB565, 0.71 s in RGB332, with the test program's own drawing.
 Hardware, build 6, DOSBox-X with wide ports (32-bit writes): 0.52 s in RGB565,
 0.12 s of it to make the picture; 0.36 s and 0.18 s in RGB332. Checksums right.
+Hardware, build 7, DOSBox-X that sends wide writes as one list: 0.36 s in RGB565,
+0.09 s of it to make the picture; 0.28 s and 0.16 s in RGB332. Checksums right,
+2088 driver calls for 288000 writes, about 5.6 us per 32-bit write (worked out).
+Hardware, build 8 and v0.8: 5000 echoes without error at 12.5 MHz (speed 8).
+Computed 3D walk, 60 packed pictures of 14443 bytes on average (22 percent of
+64000): 2252 ms at 10 MHz (26 a second), 1977 ms at 12.5 MHz (30 a second), no
+frame sent twice. Full pictures at 12.5 MHz: 0.37 s in RGB565, 0.29 s in RGB332.
+Build 9 and v0.8.1 (unpacking from RAM, checksums as the bytes come in): host
+tests PASS with ASan/UBSan, both ARM builds link.
+Hardware, build 9 and v0.8.1, 12.5 MHz: 5000 echoes without error, the walk in
+1703 ms (35 a second), full pictures 0.37 s in RGB565 and 0.28 s in RGB332, no
+frame sent twice. Update over ISA from build 8 to 9 PASS.
+Hardware, build 9 and v0.8.1 with DOSBox-X `screen = picogfx`: Doom showed on the
+card's monitor, and after a few seconds the whole PC froze (no blue screen, no
+hardware error in Windows' log, the picture stayed). Cause not known. Build 10
+writes on the monitor what the ISA bus did when it stopped, and lets go of
+IOCHRDY if this card holds it for over 1 ms. Hardware NOT RUN.
+Hardware, build 10: update over ISA from build 9 PASS; no picture arrived from
+DOSBox-X (five blocks timed out, the bus did not freeze). Likely cause, from
+counting instructions: the port loop took about 200 clocks per picture byte, as
+long as the bytes are apart, so bytes were lost. Build 9 was close to that.
+Build 11: checksums back on core 1, about 80 clocks per byte. Mailbox tests PASS
+with ASan/UBSan. Hardware NOT RUN.
+Hardware, build 11: speed 8 PASS, the walk at 35 a second. Doom through DOSBox-X
+froze the PC again, at the same point of its demo by eye, with no text on the
+monitor. Cause not known. For the search: `pgfx.ps1 record` and `replay`,
+which PASS in simulation.
+Hardware, build 11: 1224 pictures that DOSBox-X would send for Doom's demo, 17 MB,
+played by PGSPEED without the game: PASS, 31 a second, no frame sent twice, no
+freeze. The game without the card did not freeze either. So the freeze needs both.
+Build 12 writes the whole state of the port code on the monitor when the PC
+stops. PASS in simulation, hardware NOT RUN.
+Hardware, build 12, Doom through DOSBox-X: froze again at the shotgun. The text on
+the monitor works: PC STOPPED, last access a finished write to the control port,
+nothing pending, the bus free, the card's processor running. DOSBox-X's log says
+that the link went from speed 8 to 7 before that; the replay had no such error.
+Fault found in the DOSBox-X glue: a picture whose last frame has 635, 638 or 639
+bytes wrote past the end of a list on the stack. AddressSanitizer shows it; with the
+fix all lengths from 1 to 3000 PASS. Windows' event log has DOSBox-X stopped for this
+kind of fault (c0000409, 2) at the time of the last freeze.
+Hardware, with the fix: PASS. Doom's whole attract mode and a level played by hand,
+185 s, 4,356 pictures, 27 a second, no freeze. 22 of its pictures had such a length,
+the first one at the shotgun (picture 222, 15 s in): the place of all three freezes.
+The PC itself most likely never froze: DOSBox-X crashed, the card kept its last picture,
+and behind a KVM switch that looked like a frozen PC. Windows wrote its crash report
+a second later.
+One picture failed (67, the first after Doom had loaded) and the next one replaced it.
+The link went to speed 7 for it, though no frame had to go twice. From here on the log
+gives the card's reason, and the speed goes down only for faults on that link:
+PASS in simulation, hardware NOT RUN.
+Hardware, the next run: speed 8 kept, up to 51 pictures a second in a short run of small
+pictures. Picture 64 failed with reply 4 (bad coordinate): while Doom loads, DOSBox-X
+hands over the same picture again and again, so nothing went to the card for 3 s. The
+card took the PC for stopped, wrote its text and left the 256-color screen. The same
+failure comes in simulation with a still screen; with a status read twice a second it is
+gone: PASS. Small letters for 80-column text and `pgfx.ps1 dos`: PASS in simulation.
+Hardware: PASS. C: prompt, dir, Doom from the prompt and back: 1,027 pictures, 0 failed,
+also while Doom loads, 0 frames twice, speed 8.
+Hardware, Quake: PASS. 2,109 pictures of 19 KB, 28.3 ms each, so up to 35 a second,
+0 failed, 0 frames twice, speed 8. 2,071 more were replaced by a newer one.
+Hardware, Quake `timedemo demo1`: 969 frames in 45.1 s, 21.1 fps. DOSBox-X is the limit, not the card.
+It spent about 2 ms of its own time on every picture (simulated card, 700 pictures). Now the sending
+thread does that, only for the pictures it sends, and 0.1 ms is left. Same picture on the simulated card.
+Hardware: PASS, 22.7 fps with cycles max 95%, 24.6 with max 105%. 0 failed.
+Hardware, Quake `pgfx.ps1 bench`, with cycles max 105%: card 24.8 fps, no card 30.6, card with frameskip 1 41.3,
+card without sound 24.0, card with core dynamic_rec 14.8. So game.conf now has frameskip 1 and max 105%.
+Hardware, `pgfx.ps1 bench` again, i7-4790 with Windows' Basic Display Adapter, frameskip 1, max 105%:
+output surface 84.5 and 81.1 fps, direct3d 83.2, opengl 40.4 (Windows draws it with the processor),
+no card 169.7. The sender on its own core: not tested yet, needs the new DOSBox-X. So game.conf now has output surface.
+Hardware, Quake played with frameskip 0 and output surface: PASS, 4,064 pictures, 26.5 ms each, 0 failed.
+timedemo 61.6 fps, 57.4 with the full screen size. It felt better than frameskip 1, so 0 is the default again.
+v0.9, coded pictures: 400 recorded pictures of Doom take 10,155 bytes on average, 15,949 before.
+Unpacking them with the firmware's own ARM code in an emulator: about 8.4 ms per picture at 150 MHz,
+590 us per 640 bytes, which the ISA bus needs about 950 us for. Pictures exact, damaged frames and bits,
+both cores of the daughter on two threads: PASS with ASan/UBSan. DOSBox-X with the simulated card:
+the same picture coded and packed.
+Hardware, v0.9: Quake played, 2,562 pictures, 0 errors, 17,903 bytes and 29.0 ms each (26.2 on the bus).
+Quake `timedemo demo1`: 58.5 fps while every picture was written to a file, 0 errors. Its 406 pictures of the
+demo take 21,201 bytes on average, 32,878 packed as in v0.8 (calculated from the recording).

@@ -3,6 +3,7 @@
  * licensed RGB565 core (shared/src/gfx.c, gfx_triangle.c, gfx_font5x7.c).
  */
 #include "pgfx_protocol.h"
+#include "pgfx_screen.h"
 #include "gfx.h"
 _Static_assert(sizeof(gfx_color_t)==sizeof(uint16_t), "PicoGFX requires RGB565 MicroRender");
 static uint16_t rgb332_to_565(uint8_t v){
@@ -120,24 +121,47 @@ void gfx_dirty_rows(const gfx_packet *req,unsigned *y0,unsigned *y1) {
     }
     *y0=a;*y1=lower(b,PGFX_H);
 }
-void gfx_execute_chunk(gfx_surface *s,const uint32_t *w,unsigned words,gfx_packet *rsp,unsigned *y0,unsigned *y1) {
+/* As gfx_crc_word, for whole frames: its table is in RAM, one step per byte. */
+static uint16_t crc_table[256];
+void gfx_crc_start(void){for(unsigned i=0;i<256;i++)crc_table[i]=gfx_crc_add(0,(uint8_t)i);}
+static uint32_t PGFX_FAST(crc_frame)(const uint32_t *w,unsigned n){
+    uint32_t c=0xffff;
+    if(!crc_table[1])gfx_crc_start();
+    for(unsigned i=0;i<n;i++)c=(c<<8&0xffff)^crc_table[c>>8^gfx_word_byte(w,i)];
+    return c<<16|(~c&0xffff);
+}
+int PGFX_FAST(gfx_chunk_early)(const uint32_t *w,unsigned words,gfx_packet *rsp){
+    gfx_packet h;
+    const uint8_t *p=h.b+4;
+    for(unsigned i=0;i<GFX_BYTES/4;i++)gfx_put_word(&h,i,w[i]);
+    uint32_t at=gfx_u32(p+10),n=gfx_u16(p+14);
+    if(!gfx_packet_valid(&h,GFX_REQ)||h.b[1]!=GFX_CHUNK||h.b[3]!=16||p[8]!=GFX_PACKED||
+       !n||n>GFX_CHUNK_BYTES||words!=GFX_BYTES/4+(n+3)/4+1||at+n>=gfx_u32(p)||crc_frame(w+GFX_BYTES/4,n)!=w[words-1])return 0;
+    gfx_packet_make(rsp,GFX_RSP,GFX_OK,h.b[2],NULL,0);
+    return 1;
+}
+void PGFX_FAST(gfx_execute_chunk)(gfx_surface *s,gfx_screen *v,uint32_t *out,const uint32_t *w,unsigned words,gfx_packet *rsp,unsigned *y0,unsigned *y1) {
     gfx_packet h;
     const uint8_t *p=h.b+4;
     const uint32_t *data=w+GFX_BYTES/4;
     uint8_t status=GFX_OK;
     *y0=*y1=0;
     for(unsigned i=0;i<GFX_BYTES/4;i++)gfx_put_word(&h,i,w[i]);
-    unsigned x=gfx_u16(p),y=gfx_u16(p+2),bw=gfx_u16(p+4),bh=gfx_u16(p+6),bpp=p[8]==GFX_RGB565?2:1;
+    unsigned x=gfx_u16(p),y=gfx_u16(p+2),bw=gfx_u16(p+4),bh=gfx_u16(p+6),bpp=p[8]==GFX_RGB565?2:1,packed=p[8]==GFX_PACKED;
     uint32_t at=gfx_u32(p+10),n=gfx_u16(p+14);
     if(!gfx_packet_valid(&h,GFX_REQ))status=GFX_BAD_PACKET;
     else if(h.b[1]!=GFX_CHUNK)status=GFX_BAD_OPCODE;
-    else if(h.b[3]!=16||!n||n>GFX_CHUNK_BYTES||words!=GFX_BYTES/4+(n+3)/4+1||p[8]>GFX_RGB332||(at|n)%bpp)status=GFX_BAD_LENGTH;
-    else if(gfx_crc_word(data,n)!=w[words-1])status=GFX_BAD_PACKET;
-    else if(!bw||!bh||bw>PGFX_W||bh>PGFX_H||x>PGFX_W-bw||y>PGFX_H-bh)status=GFX_BAD_COORD;
+    else if(h.b[3]!=16||!n||n>GFX_CHUNK_BYTES||words!=GFX_BYTES/4+(n+3)/4+1||p[8]>GFX_PACKED||(at|n)%bpp)status=GFX_BAD_LENGTH;
+    else if(crc_frame(data,n)!=w[words-1])status=GFX_BAD_PACKET;
+    else if(packed){
+        uint32_t total=gfx_block_bytes(p);
+        status=at>=total||n>total-at?GFX_BAD_LENGTH:gfx_screen_run(v,s,out,data,n);
+    }else if(!bw||!bh||bw>PGFX_W||bh>PGFX_H||x>PGFX_W-bw||y>PGFX_H-bh)status=GFX_BAD_COORD;
     else {
         uint32_t total=gfx_block_bytes(p);
         if(at>=total||n>total-at)status=GFX_BAD_LENGTH;
         else {
+            gfx_screen_leave(v,s);
             unsigned col=at/bpp%bw,row=at/bpp/bw;
             *y0=y+row;
             for(unsigned i=0;i<n;i+=bpp){

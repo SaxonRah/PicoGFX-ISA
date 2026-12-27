@@ -5,26 +5,24 @@
 #include "hardware/pio.h"
 #include "link.pio.h"
 #include <stdio.h>
-#include "pgfx_protocol.h"
+#include "turns.h"
 #include "video.h"
 
 static gfx_surface surface;
+static gfx_screen screen;
 enum { SPI_RX=20,SPI_CS=21,SPI_SCK=18,SPI_TX=19,READY=22 };
 enum { WAIT_IDLE, WAIT_CS, RX_FRAME, WAIT_RENDER };
 enum { LINK_GOOD, SHORT_FRAME, CS_RELEASE_TIMEOUT };
-enum { MB_FREE, MB_PENDING };
 enum { PACKET_WORDS=GFX_BYTES/4, FRAME_TIMEOUT_US=200000, READY_LOW_US=1 };
 
 /* Core 1 owns the wires. Two PIO state machines (common/link.pio) take a whole
  * packet and send the reply without the CPU; core 1 arms them between frames
  * and takes the words of longer frames (GFX_CHUNK) out as they come.
- * Core 0 owns rendering and USB; only the mailbox crosses cores.
+ * Core 0 owns rendering and USB; only turns.c crosses cores.
  * READY stays high through CS-low, until the frame is consumed or aborted.
  * These aligned 32-bit diagnostic snapshots are observational only. */
-static uint32_t frame[GFX_FRAME_WORDS]; /* belongs to core 0 while MB_PENDING */
+static uint32_t *frame; /* turns_frame */
 static unsigned frame_words;
-static gfx_packet mb_tx;
-static volatile uint32_t mb_state=MB_FREE;
 static volatile uint32_t link_state=WAIT_IDLE, link_frames, link_errors;
 static volatile uint32_t link_last_bits, link_reason;
 static volatile uint32_t last_header, last_crc, last_status, good_requests, bad_requests;
@@ -76,6 +74,7 @@ static void link_worker(void) {
     gfx_packet_make(&tx,GFX_RSP,GFX_OK,0,NULL,0);
     for(;;){
         link_state=WAIT_IDLE;
+        frame=turns_frame();
         while(!gpio_get(SPI_CS)||gpio_get(SPI_SCK))tight_loop_contents();
         link_arm(&tx);
         link_state=WAIT_CS;
@@ -100,9 +99,7 @@ static void link_worker(void) {
         if(r==LINK_GOOD){
             ++link_frames;
             link_state=WAIT_RENDER;
-            __dmb();mb_state=MB_PENDING;
-            while(mb_state!=MB_FREE)tight_loop_contents();
-            __dmb();tx=mb_tx;
+            turns_take(frame_words,&tx);
         } else {
             ++link_errors;
             gfx_packet_make(&tx,GFX_RSP,GFX_BAD_PACKET,frame_words?(uint8_t)(frame[0]>>8):0,NULL,0);
@@ -136,35 +133,30 @@ int main(void){
         while(true){printf("PicoGFX video DMA initial FIFO timeout\n");sleep_ms(1000);}
     }
     gpio_put(25,1);
-    printf("PicoGFX v0.7 VGA DMA started; PIO link\n");
+    printf("PicoGFX v0.9 VGA DMA started; PIO link\n");
+    turns_start();
     multicore_launch_core1(link_worker);
     uint32_t last_log=time_us_32();
     for(;;){
-        if(mb_state==MB_PENDING){
-            __dmb();
-            unsigned y0=0,y1=0;
-            gfx_packet mb_rx;
-            for(unsigned i=0;i<PACKET_WORDS;i++)gfx_put_word(&mb_rx,i,frame[i]);
+        unsigned y0,y1;
+        gfx_packet mb_rx,mb_tx;
+        if(turns_work(&surface,&screen,gfx_video_words,&mb_rx,&mb_tx,&y0,&y1)){
             uint32_t h=(uint32_t)mb_rx.b[0]|((uint32_t)mb_rx.b[1]<<8)|
                        ((uint32_t)mb_rx.b[2]<<16)|((uint32_t)mb_rx.b[3]<<24);
             last_header=h;
             last_crc=(uint32_t)gfx_u16(mb_rx.b+30)|((uint32_t)gfx_crc(mb_rx.b,30)<<16);
             if(gfx_packet_valid(&mb_rx,GFX_REQ))++good_requests;
             else ++bad_requests;
-            if(frame_words==PACKET_WORDS){
-                gfx_execute(&surface,&mb_rx,&mb_tx);
-                if(mb_tx.b[1]==GFX_OK)gfx_dirty_rows(&mb_rx,&y0,&y1);
-            } else gfx_execute_chunk(&surface,frame,frame_words,&mb_tx,&y0,&y1);
             last_status=mb_tx.b[1];
             if(mb_rx.b[1]!=GFX_NOP)last_command=(uint32_t)mb_rx.b[1]|((uint32_t)mb_rx.b[2]<<8)|((uint32_t)mb_tx.b[1]<<16);
             gfx_video_refresh(&surface,y0,y1);
-            __dmb();mb_state=MB_FREE;
+            turns_done(&mb_tx);
         }
         uint32_t now=time_us_32();
         if((uint32_t)(now-last_log)>=1000000){
             last_log=now;
             uint32_t h=last_header,c=last_crc;
-            printf("v0.7 VGA OK state=%s ready=%u cs=%u sck=%u mosi=%u miso=%u "
+            printf("v0.9 VGA OK state=%s ready=%u cs=%u sck=%u mosi=%u miso=%u "
                    "frames=%lu ok=%lu bad=%lu framing=%lu last=%s/%lu "
                    "rx=%02x %02x %02x %02x crc=%04x calc=%04x status=%02lx cmd=%lu/%lu/%02lx\n",
                    state_name(link_state),(unsigned)gpio_get(READY),

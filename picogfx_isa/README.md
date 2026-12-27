@@ -12,6 +12,43 @@ links the repository's `microrender::gfx` CMake target, including the
 real renderer, line, triangle and 5x7 font routines. Do not use the
 old standalone v0.1 PowerShell build script inside this project.
 
+## DOS games on the PicoGFX
+
+DOSBox-X from the ISA8888 repository can send whatever a DOS program shows to
+this card (`screen = picogfx`), at link speed 8, or slower if the card reports
+errors. `demo/game.conf` is a config for it:
+
+    .\pgfx.ps1 dos                               # a C: prompt, for any DOS program
+    .\pgfx.ps1 dos C:\GAMES                      # the same, with your own folder as C:
+    .\pgfx.ps1 game                              # Doom from the ISA8888 test folder
+    .\pgfx.ps1 game C:\GAMES\KEEN KEEN4E.EXE     # your own game
+    .\pgfx.ps1 game C:\GAMES\KEEN KEEN4E.EXE -Frameskip 1   # a more even pace, for a heavy game
+    .\pgfx.ps1 bench                             # Quake's timedemo with several DOSBox-X settings
+
+The C: prompt, Doom and Quake pass on the card, at about 27 to 35 pictures a second. The
+freezes before that were DOSBox-X crashing, from a fault now fixed. When the PC
+stops during a game, PicoGUS build 12 writes the last access on the card's
+monitor; `.\pgfx.ps1 watch` shows that text without a freeze.
+
+PicoGUS build 9 and daughter v0.8.1 unpack faster: the unpacking code runs from
+RAM and writes the output picture as it goes. The PicoGUS makes its checksums
+from a table. The protocol is the same. On the card: 35 pictures
+a second of that walk, 30 before.
+
+## v0.9 coded pictures
+
+The packed pictures are Huffman coded now, which takes about a third off their bytes, and the
+daughter draws one part while it receives the next ([protocol](docs/PROTOCOL.md)). Only the
+Pico Plus 2 needs new firmware; PicoGUS build 12 stays. DOSBox-X uses it by itself if the
+daughter has v0.9.
+
+## v0.8 packed 256-color pictures
+
+A BLOCK can also hold a packed picture: only what changed, with repeats taken
+from what the card has already, for a 320x200 or 320x240 screen with a palette
+([protocol](docs/PROTOCOL.md)). It needs PicoGUS build 8 and the v0.8 daughter
+firmware. `PGSPEED` plays `PGWALK.DAT`, 60 pictures of a computed 3D walk.
+
 ## v0.7 blocks of pixels
 
 BLOCK uploads a rectangle as plain bytes with a checksum, 640 bytes at a time
@@ -19,6 +56,8 @@ instead of 22 ([protocol](docs/PROTOCOL.md)). It needs PicoGUS build 6 and the
 v0.7 daughter firmware; everything else also works with one of them older. It uses
 ports up to base+15, so DOSBox-X needs `ports = 2a0-2af:86a0`.
 With `wide ports = 2a8-2af` (ISA8888 from 2026-12-27) it sends four bytes per access.
+PicoGUS build 7 takes these bytes without holding up the ISA bus. DMA is not used: on the
+ISA8888 it measured about 120 KB/s with a GUS, these writes about 570 KB/s.
 
 ## v0.6 fast link and updates over ISA
 

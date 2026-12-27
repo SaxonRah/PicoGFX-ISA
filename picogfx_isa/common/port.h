@@ -22,6 +22,8 @@
 #define GFX_CTL_RESET    1 /* local mailbox reset, not daughter reset; ends a block */
 #define GFX_CTL_SUBMIT   2
 #define GFX_CTL_ACK      3
+#define GFX_CTL_WATCH    4 /* from here on the PC looks at us at least once a second */
+#define GFX_CTL_NO_WATCH 5
 /* Clock of the wires to the daughter: 200 MHz / 4 / divider, whole dividers. */
 #define GFX_LINK_DIV     {500,100,50,25,10,8,6,5,4,3}
 #define GFX_LINK_KHZ     {100,500,1000,2000,5000,6250,8333,10000,12500,16667}

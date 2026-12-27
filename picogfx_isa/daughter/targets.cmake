@@ -5,11 +5,14 @@ add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../../shared" "${CMAKE_CURRENT_BINAR
 target_compile_definitions(microrender_gfx PRIVATE GFX_PLATFORM_RP2350=1)
 add_executable(picogfx_vga
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
+    "${CMAKE_CURRENT_LIST_DIR}/turns.c"
     "${CMAKE_CURRENT_LIST_DIR}/video.c"
     "${CMAKE_CURRENT_LIST_DIR}/video_dma.c"
-    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_commands.c")
+    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_commands.c"
+    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_screen.c")
 target_include_directories(picogfx_vga PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../common")
 target_compile_options(picogfx_vga PRIVATE -O2)
+target_compile_definitions(picogfx_vga PRIVATE PGFX_IN_RAM=1)
 target_link_libraries(picogfx_vga microrender::gfx pico_stdlib pico_multicore hardware_sync hardware_pio hardware_dma hardware_irq hardware_clocks)
 pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/video.pio")
 pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/../common/link.pio")

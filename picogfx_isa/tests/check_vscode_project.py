@@ -29,7 +29,7 @@ for folder, board, target in [
 daughter = root / "picogfx_isa/daughter"
 assert 'include("${CMAKE_CURRENT_LIST_DIR}/targets.cmake")' in (daughter / "CMakeLists.txt").read_text()
 assert 'include("${CMAKE_CURRENT_LIST_DIR}/picogfx_isa/daughter/targets.cmake")' in (root / "CMakeLists.txt").read_text()
-for name in ["main.c", "video.c", "video.pio", "../common/pgfx_commands.c"]:
+for name in ["main.c", "turns.c", "video.c", "video.pio", "../common/pgfx_commands.c", "../common/pgfx_screen.c"]:
     assert (daughter / name).is_file()
 assert "-DPGFX_BATCH_BUILD=ON" in (root/"picogfx_isa/build_windows.bat").read_text()
 print("PASS: shared daughter target, independent project folders and CLI fallback")

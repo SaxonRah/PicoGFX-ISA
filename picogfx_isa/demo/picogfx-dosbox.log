@@ -6,7 +6,6 @@ Windows keyboard layout ID is 0x0409
 Host keyboard layout is now us (US English)
 Mapper keyboard layout is now us (US English)
 SDL2 reports desktop display mode 1024 x 768
-The default output for the video system: direct3d
 Configured windowposition: -
 SDL: Current window pixel format: SDL_PIXELFORMAT_RGB888
 SDL: You are running in 24 bpp mode, this will slow down things!
@@ -34,13 +33,14 @@ Writing code to fce60
 ISA8888: it8888vdma 0.7.3.0, IOCTL contract 7 (serves 1-7), features 003FFFFB, card 1 in slot 28.1
 ISA8888: alias block 8000-8FFF (from the driver)
 ISA8888: guest ports 2A0-2AF -> real 86A0-86AF
-ISA8888: guest ports 2A8-2AF take 16-bit and 32-bit writes in one access
+ISA8888: the PicoGFX at 86A0 shows this screen, coded
 ISA8888: generic card at 000h, IRQ -1, DMA -1
 Windows: IID_ITaskbarList3 is available
 ISA Plug & Play BIOS enabled
 VGA ROM BIOS init callback
 pixratio 1.000, dw false, dh false
 Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+surface consider=640x480 final=640x480
 WARNING: No translation support (to host) for code page 0
 DOS keyboard layout loaded with main language code US for layout us
 XMS: 50 handles allocated for use by the DOS environment
@@ -51,7 +51,15 @@ COMMAND.COM environment block:    0x079c sz=0x002d
 COMMAND.COM stack:                0x071b
 pixratio 1.350, dw false, dh false
 Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
-ISA8888: 1000281 port reads, 621223 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
-ISA8888: driver checks: rule 6 count: checked 197, no read 0, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 8316865 accesses, slowest 24 us (port write 86A8), slow 0, slow gate 0
-ISA8888: port access time: 9619130 us total, 5 us average, 534 us slowest
+surface consider=720x400 final=720x400
+pixratio 1.200, dw true, dh false
+Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+surface consider=640x400 final=640x400
+pixratio 1.350, dw false, dh false
+Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
+surface consider=720x400 final=720x400
+ISA8888: PicoGFX: 4658 pictures drawn, 1385 sent, 1213 replaced by a newer one, 0 errors, 0 frames sent twice, link speed 8; 16163 bytes and 26.6 ms each (24.1 ms of it on the bus), so up to 38 a second
+ISA8888: 0 port reads, 0 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
+ISA8888: driver checks: rule 6 count: checked 233, no read 24, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 196318999 accesses, slowest 34 us (port write 86A8), slow 0, slow gate 0
+ISA8888: port access time: 0 us total, 0 us average, 0 us slowest
 --END OF LOG--
