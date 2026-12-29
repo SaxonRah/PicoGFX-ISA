@@ -54,25 +54,28 @@ static inline uint32_t __attribute__((always_inline)) far_off(uint32_t v){
 /* A texture times a color, with Z: nearly all there is in most games. u and v are in one
  * number here, 8.8 each. */
 static inline uint32_t __attribute__((always_inline)) texel(const uint8_t *tex,const uint16_t *colors,uint32_t i){return colors?colors[tex[i]]:((const uint16_t *)(const void *)tex)[i];}
-static inline void __attribute__((always_inline)) lit_row(const span *k,const uint32_t flip,const uint32_t equal,const int solid,const int deep,const int any,const int fog,const uint16_t *const colors){
+/* deep: 1/w keeps its exponent in all of these pixels, tri_near_...() sees to that: then the depth goes on by the same amount for each. white: the
+ * texture as it is. */
+static inline void __attribute__((always_inline)) lit_row(const span *k,const uint32_t flip,const uint32_t equal,const int solid,const int deep,const int any,const int fog,const int white,const uint16_t *const colors){
     gfx_out *out=k->out,*const end=out+k->n;
     const intptr_t zs=(uint8_t *)k->z-(uint8_t *)out;
     const uint8_t *const tex=k->tex;
-    const uint32_t mask=k->across<<8|k->down>>k->bits<<24,row=24-k->bits,dz=k->dz,drb=k->drb,dg=k->dg,duv=(k->dv>>8<<16)+(k->du>>8&0xffff);
-    uint32_t z=k->zv,rb=k->rb,g=k->g,uv=(k->v>>8<<16)+(k->u>>8&0xffff),d=k->dither;
+    const uint32_t e=deep?(uint32_t)__builtin_clz(k->zv|1):0,far=e<<12|4095;
+    const uint32_t mask=k->across<<8|k->down>>k->bits<<24,row=24-k->bits,dz=deep?k->dz<<e<<1:k->dz,drb=k->drb,dg=k->dg,duv=(k->dv>>8<<16)+(k->du>>8&0xffff);
+    uint32_t z=deep?k->zv<<e<<1:k->zv,rb=k->rb,g=k->g,uv=(k->v>>8<<16)+(k->u>>8&0xffff),d=k->dither;
     const uint32_t fr=(k->fog>>16&255)*31*257>>8,fg=(k->fog>>8&255)*31*257>>8,fb=(k->fog&255)*31*257>>8,da=k->da;
     uint32_t a=k->a;
 #define PIXEL do{ \
-        const uint32_t zn=any?0:deep?far_off(z):z>>15,zb=any?1:*(uint16_t *)(void *)((uint8_t *)out+zs); \
+        const uint32_t zn=any?0:deep?far-(z>>20):z>>15,zb=any?1:*(uint16_t *)(void *)((uint8_t *)out+zs); \
         if(flip?equal?zn>=zb:zn>zb:equal?zn<=zb:zn<zb){ \
             const uint32_t at=uv&mask,t=texel(tex,colors,(at>>8&255)+(at>>row)); \
             if(!solid||t&TRI_THERE){ \
                 if(!any)*(uint16_t *)(void *)((uint8_t *)out+zs)=(uint16_t)zn; \
                 const uint32_t h=fog?(65280-a)>>8&255:0; \
-                *out=(gfx_out)(((t&31)*(rb>>16)+d+(fog?fr*h:0))>>16|((t>>6&31)*g+d+(fog?fg*h:0))>>16<<6|((t>>11)*(rb&0xffff)+d+(fog?fb*h:0))>>16<<11); \
+                *out=(gfx_out)(white?t&~(uint32_t)TRI_THERE:((t&31)*(rb>>16)+d+(fog?fr*h:0))>>16|((t>>6&31)*g+d+(fog?fg*h:0))>>16<<6|((t>>11)*(rb&0xffff)+d+(fog?fb*h:0))>>16<<11); \
             } \
         } \
-        out++;z+=dz;rb+=drb;g+=dg;uv+=duv;d^=0x8000;if(fog)a+=da; \
+        out++;uv+=duv;if(!any)z+=dz;if(!white){rb+=drb;g+=dg;d^=0x8000;}if(fog)a+=da; \
     }while(0)
     if(k->n&1)PIXEL;
     while(out<end){PIXEL;PIXEL;}
@@ -80,7 +83,11 @@ static inline void __attribute__((always_inline)) lit_row(const span *k,const ui
 }
 static inline void __attribute__((always_inline)) lit_pixels(const span *k,const uint32_t flip,const uint32_t equal,const int solid,const int deep,const int any,const int fog){
     const uint16_t *const colors=k->colors;
-    if(colors)lit_row(k,flip,equal,solid,deep,any,fog,colors);else lit_row(k,flip,equal,solid,deep,any,fog,NULL);
+    if(colors)lit_row(k,flip,equal,solid,deep,any,fog,0,colors);else lit_row(k,flip,equal,solid,deep,any,fog,0,NULL);
+}
+static inline void __attribute__((always_inline)) white_pixels(const span *k,const uint32_t equal,const int solid,const int deep,const int any){
+    const uint16_t *const colors=k->colors;
+    if(colors)lit_row(k,0,equal,solid,deep,any,0,1,colors);else lit_row(k,0,equal,solid,deep,any,0,1,NULL);
 }
 static void PGFX_TOGETHER(2) tri_less(const span *k){lit_pixels(k,0,0,0,0,0,0);}
 static void PGFX_TOGETHER(2) tri_less_equal(const span *k){lit_pixels(k,0,1,0,0,0,0);}
@@ -117,15 +124,25 @@ static void PGFX_TOGETHER(2) tri_fog(const span *k){
         out++;zp++;z+=k->dz;rb+=k->drb;g+=k->dg;a+=k->da;uv+=duv;d^=0x8000;
     }
 }
-static void PGFX_TOGETHER(1) tri_near(const span *k){lit_pixels(k,0,0,0,1,0,0);}
-static void PGFX_TOGETHER(2) tri_near_equal(const span *k){lit_pixels(k,0,1,0,1,0,0);}
+static void tri_any(const span *k);
+static inline int __attribute__((always_inline)) same_exponent(const span *k){
+    const uint32_t to=k->zv+(k->n-1)*k->dz;
+    return k->zv>>16&&to>>16&&__builtin_clz(k->zv)==__builtin_clz(to);
+}
+#define NEAR(name,part,pixels) static void PGFX_TOGETHER(part) name(const span *k){if(same_exponent(k))pixels;else tri_any(k);}
+NEAR(tri_near,1,lit_pixels(k,0,0,0,1,0,0))
+NEAR(tri_near_equal,2,lit_pixels(k,0,1,0,1,0,0))
 /* The usual ones with fog. The PC takes from the light of a corner what fog gives, so that both together are not more than all of it. */
-static void PGFX_TOGETHER(1) tri_near_fog(const span *k){lit_pixels(k,0,0,0,1,0,1);}
-static void __attribute__((noinline)) tri_near_solid_fog(const span *k){lit_pixels(k,0,0,1,1,0,1);}
-static void PGFX_TOGETHER(2) tri_near_solid(const span *k){lit_pixels(k,0,0,1,1,0,0);}
-static void __attribute__((noinline)) tri_near_equal_solid(const span *k){lit_pixels(k,0,1,1,1,0,0);}
+NEAR(tri_near_fog,1,lit_pixels(k,0,0,0,1,0,1))
+NEAR(tri_near_solid_fog,2,lit_pixels(k,0,0,1,1,0,1))
+NEAR(tri_near_solid,2,lit_pixels(k,0,0,1,1,0,0))
+NEAR(tri_near_equal_solid,2,lit_pixels(k,0,1,1,1,0,0))
+NEAR(tri_near_white,1,white_pixels(k,0,0,1,0))
+NEAR(tri_near_white_solid,2,white_pixels(k,0,1,1,0))
 static void PGFX_TOGETHER(2) tri_flat(const span *k){lit_pixels(k,0,0,0,0,1,0);}
 static void PGFX_TOGETHER(2) tri_flat_solid(const span *k){lit_pixels(k,0,0,1,0,1,0);}
+static void PGFX_TOGETHER(1) tri_flat_white(const span *k){white_pixels(k,0,0,0,1);}
+static void PGFX_TOGETHER(1) tri_flat_white_solid(const span *k){white_pixels(k,0,1,0,1);}
 /* The usual ways to see through: as much of it as alpha says; onto: and the rest of what is there, or (light) all of that. */
 static inline void __attribute__((always_inline)) mixed_pixels(const span *k,const int four,const int light){
     gfx_out *out=k->out;uint16_t *zp=k->z;
@@ -165,6 +182,16 @@ static inline uint32_t __attribute__((always_inline)) of31(uint32_t c){c>>=3;ret
 static void __attribute__((noinline)) tri_plain(const span *k){
     gfx_out *out=k->out;
     uint32_t rb=k->rb,g=k->g,d=(k->dither&0xffff)>>8;
+    if(!(k->drb|k->dg)){ /* one color: two pixels at once */
+        const uint32_t r=of31(rb>>16),e=of31(g),b=of31(rb&0xffff),f=d^0x80,one=(r+d)>>8|(e+d)>>8<<6|(b+d)>>8<<11,two=(r+f)>>8|(e+f)>>8<<6|(b+f)>>8<<11;
+        unsigned n=k->n;const int odd=((uintptr_t)out&2)!=0&&n;
+        if(odd){*out++=(gfx_out)one;n--;}
+        const uint32_t both=odd?two|one<<16:one|two<<16;uint32_t *w=(uint32_t *)(void *)out;
+        for(;n>=8;n-=8,w+=4){w[0]=both;w[1]=both;w[2]=both;w[3]=both;}
+        for(;n>=2;n-=2)*w++=both;
+        if(n)*(gfx_out *)(void *)w=(gfx_out)both;
+        return;
+    }
     for(unsigned n=k->n;n;n--){
         *out++=(gfx_out)((of31(rb>>16)+d)>>8|(of31(g)+d)>>8<<6|(of31(rb&0xffff)+d)>>8<<11);
         rb+=k->drb;g+=k->dg;d^=0x80;
@@ -251,7 +278,7 @@ static inline slope slope_of(const shape *k,float a,float b,float c){
     r.at=a;
     return r;
 }
-static inline float value(const slope *k,float x,float y){return k->at+k->x*x+k->y*y;}
+static inline float value(const slope *k,float x,float y){return k->at+k->y*y+k->x*x;} /* in this order: y is the same for a row */
 static inline float above(float a,float b){return a>b?a:b;}
 static inline float under(float a,float b){return a<b?a:b;}
 static const float each[SPAN]={0,1,1/2.0f,1/3.0f,1/4.0f,1/5.0f,1/6.0f,1/7.0f,1/8.0f,1/9.0f,1/10.0f,1/11.0f,1/12.0f,1/13.0f,1/14.0f,1/15.0f};
@@ -295,6 +322,8 @@ static inline void __attribute__((always_inline)) pixels_of(const job *j,const s
 }
 static uint32_t PGFX_TOGETHER(1) tri_rows(const job *j,gfx_out *to,uint16_t *zbuf,int y,int end){
     span m=j->m;uint32_t count=0;
+    const float wx=j->w.x,sx=j->s.x,tx=j->u.x; /* here, as the compiler has to take them from memory again after each call otherwise */
+    const int colored=j->colored,divide=j->textured&&!j->flat;
     for(;y<end;y++){
         const float yy=(float)(y*16+8);
         int x0=pixel_from(j->px+j->whole*(yy-j->py));
@@ -308,30 +337,31 @@ static uint32_t PGFX_TOGETHER(1) tri_rows(const job *j,gfx_out *to,uint16_t *zbu
         m.out=to+y*W+x0;m.z=zbuf+y*W+x0;
         m.dither=(y&1?0xe000u:0x2000u)^(x0&1?0x8000u:0);
         m.zv=j->deep?(uint32_t)value(&j->z,fx,fy):(uint32_t)(int32_t)value(&j->z,fx,fy);
-        if(j->colored){
+        if(colored){
             m.rb=(uint32_t)(int32_t)value(&j->red,fx,fy)*65536u+(uint32_t)(int32_t)value(&j->blue,fx,fy);
             m.g=(uint32_t)(int32_t)value(&j->green,fx,fy);m.a=(uint32_t)(int32_t)value(&j->alpha,fx,fy);
         }
-        if(!j->textured||j->flat){
+        if(!divide){
             if(j->flat){m.u=(uint32_t)(int32_t)value(&j->s,fx,fy);m.v=(uint32_t)(int32_t)value(&j->u,fx,fy);}
             m.n=(unsigned)(x1-x0);
             pixels_of(j,&m);
             continue;
         }
         /* The first and the last pixel of each 16 are right. */
-        float w0=1/above(value(&j->w,fx,fy),1e-6f),s0=value(&j->s,fx,fy)*w0,t0=value(&j->u,fx,fy)*w0;
+        float wa=value(&j->w,fx,fy),sa=value(&j->s,fx,fy),ta=value(&j->u,fx,fy),w0=1/above(wa,1e-6f),s0=sa*w0,t0=ta*w0;
         for(;;){
-            const int n=x1-x0<=SPAN?x1-x0:SPAN;
-            const float at=(float)(x0+n==x1?x0+n-1:x0+n)-j->ax;
-            const float w1=1/above(value(&j->w,at,fy),1e-6f),s1=value(&j->s,at,fy)*w1,t1=value(&j->u,at,fy)*w1,by=x0+n==x1?each[n-1]:1.0f/SPAN;
+            const int n=x1-x0<=SPAN?x1-x0:SPAN,last=x0+n==x1;
+            const float go=(float)(last?n-1:SPAN),by=last?each[n-1]:1.0f/SPAN;
+            wa+=wx*go;sa+=sx*go;ta+=tx*go;
+            const float w1=1/above(wa,1e-6f),s1=sa*w1,t1=ta*w1;
             m.u=(uint32_t)(int32_t)s0;m.du=(uint32_t)(int32_t)((s1-s0)*by);
             m.v=(uint32_t)(int32_t)t0;m.dv=(uint32_t)(int32_t)((t1-t0)*by);
             m.n=(unsigned)n;
             pixels_of(j,&m);
-            x0+=n;
-            if(x0>=x1)break;
-            s0=s1;t0=t1;
-            m.out+=SPAN;m.z+=SPAN;m.zv+=SPAN*m.dz;m.rb+=SPAN*m.drb;m.g+=SPAN*m.dg;m.a+=SPAN*m.da;
+            if(last)break;
+            x0+=SPAN;s0=s1;t0=t1;
+            m.out+=SPAN;m.z+=SPAN;m.zv+=SPAN*m.dz;
+            if(colored){m.rb+=SPAN*m.drb;m.g+=SPAN*m.dg;m.a+=SPAN*m.da;}
         }
     }
     return count;
@@ -451,16 +481,17 @@ static void PGFX_TOGETHER(1) triangle(const gfx_3d *g,tri *t,const tri_corner *a
         }
     }
     void (*pixels)(const span *)=tri_any;
+    const int white=(ca&cb&cc&0xffffff)==0xffffff;
     const uint32_t how=f&(TRI_TEXTURE|TRI_COLOR),test=f&TRI_ANY;
     if(how==(TRI_TEXTURE|TRI_COLOR)&&!(f>>TRI_LEAST)){
         if(f&TRI_BLEND){
             if(!(deep&&m.add)&&(f>>TRI_FROM&15)==1&&((f>>TRI_ONTO&15)==4||(f>>TRI_ONTO&15)==5))pixels=tri_mixed;
         }else if(f&TRI_4444)pixels=tri_any;
         else if(f&TRI_FOG&&(ca&cb&cc)>>24!=255&&!m.add)pixels=deep&&test==TRI_LESS&&f&TRI_Z&&f&TRI_SHARED?f&TRI_SOLID?tri_near_solid_fog:tri_near_fog:tri_fog;
-        else if(test==TRI_ANY&&!(f&TRI_Z))pixels=f&TRI_SOLID?tri_flat_solid:tri_flat;
+        else if(test==TRI_ANY&&!(f&TRI_Z))pixels=white?f&TRI_SOLID?tri_flat_white_solid:tri_flat_white:f&TRI_SOLID?tri_flat_solid:tri_flat;
         else if(deep){
             if(f&TRI_Z&&!m.add&&(test==TRI_LESS||test==(TRI_LESS|TRI_EQUAL)))
-                pixels=test==TRI_LESS?f&TRI_SOLID?tri_near_solid:tri_near:f&TRI_SOLID?tri_near_equal_solid:tri_near_equal;
+                pixels=test==TRI_LESS?white?f&TRI_SOLID?tri_near_white_solid:tri_near_white:f&TRI_SOLID?tri_near_solid:tri_near:f&TRI_SOLID?tri_near_equal_solid:tri_near_equal;
         }else if(f&TRI_Z&&test&&test!=TRI_ANY&&test!=TRI_EQUAL&&test!=(TRI_LESS|TRI_MORE)){
             pixels=f&TRI_SOLID?tri_solid:test==TRI_LESS?tri_less:test==(TRI_LESS|TRI_EQUAL)?tri_less_equal:test==TRI_MORE?tri_more:tri_more_equal;
         }
@@ -469,13 +500,15 @@ static void PGFX_TOGETHER(1) triangle(const gfx_3d *g,tri *t,const tri_corner *a
         if(!(f&(TRI_BLEND|TRI_FOG)))pixels=tri_plain;
         else if(f&TRI_BLEND&&(f>>TRI_FROM&15)==1&&(f>>TRI_ONTO&15)==5)pixels=tri_veil;
     }
+    const int plain=pixels==tri_flat_white||pixels==tri_flat_white_solid||pixels==tri_near_white||pixels==tri_near_white_solid;
+    if(plain){m.g=(uint32_t)color(255,0);m.rb=m.g*65537u;m.a=m.g;} /* the same everywhere */
     m.flags=f;m.add=(int32_t)t->state.shape>>16;m.fog=t->fog;
     j->m=m;j->pixels=pixels;
     j->px=(float)p->x;j->py=(float)p->y;j->qx=(float)q->x;j->qy=(float)q->y;
     j->whole=(float)(r->x-p->x)/(float)(r->y-p->y);
     j->upper=q->y>p->y?(float)(q->x-p->x)/(float)(q->y-p->y):0;j->lower=r->y>q->y?(float)(r->x-q->x)/(float)(r->y-q->y):0;
     j->ax=form.ax;j->ay=form.ay;
-    j->end=end;j->x0=t->state.x0;j->x1=t->state.x1;j->deep=deep;j->flat=flat;j->textured=textured!=0;j->colored=(f&TRI_COLOR)!=0;
+    j->end=end;j->x0=t->state.x0;j->x1=t->state.x1;j->deep=deep;j->flat=flat;j->textured=textured!=0;j->colored=f&TRI_COLOR&&!plain;
     t->y=y;
 }
 static int start(gfx_3d *g,gfx_screen *v){

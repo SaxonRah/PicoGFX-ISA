@@ -27,6 +27,9 @@
 #   .\pgfx.ps1 watch           test of the yellow text that the card shows when the PC freezes
 #   .\pgfx.ps1 flash-picogus   PICOGUS.BIN over the ISA bus (firmware build 3 or later on the card)
 #   .\pgfx.ps1 flash-pico      PICO.UF2 to the Pico Plus 2, if its USB cable is in this PC
+#   -Gus                       with game, dos, screamer, extreme or redguard: a PicoGUS on the same ISA8888 makes the sound
+#                              (240h, IRQ 5, DMA 1). Choose Gravis UltraSound in the game's own sound setup first. For Doom and
+#                              other games that are set up for it already: dev_gus_doom.ps1 -PicoGfx in ISA8888.
 # All but flash-pico need an administrator PowerShell and `it8888ctl setup` once per boot.
 param(
     [Parameter(Mandatory)][ValidateSet("demo", "speed", "room", "triangles", "level", "quake", "compare", "redguard", "screamer", "extreme", "dos", "game", "bench", "record", "replay", "watch", "flash-picogus", "flash-pico")][string]$What,
@@ -35,6 +38,7 @@ param(
     [string]$Try = "",       # for game and dos: isa8888 screen try=, to search for a fault
     [switch]$Keep,           # for game and dos: keep what the card gets in LASTGAME.REC, and when in LASTGAME.REC.txt
     [switch]$OneCore,        # for game and dos: DOSBox-X on one processor core
+    [switch]$Gus,            # for game, dos and the 3dfx games: sound from a PicoGUS next to the PicoGFX, not from the PC
     [switch]$NoCard,         # for game and dos: without the PicoGFX, to compare the speed
     [string]$Cycles = "",    # for game, dos, triangles, level, quake and the 3dfx games: DOSBox-X cycles in place of ours, such as "max 105%" or "fixed 60000"
     [ValidateRange(-1, 10)][int]$Frameskip = -1,   # for game and dos: screens to skip after each one, in place of game.conf's
@@ -69,6 +73,9 @@ if ($What -eq "flash-pico") {
 
 $exe = Join-Path $Isa8888 "software\emulators\dosbox-x\upstream\bin\x64\Release SDL2\dosbox-x.exe"
 if (-not (Test-Path $exe)) { Write-Host "MISSING: $exe"; exit 1 }
+if ($Gus -and ($What -notin "game", "dos", "screamer", "extreme", "redguard" -or $NoCard)) { Write-Host "-Gus is for game, dos, screamer, extreme and redguard, with the PicoGFX."; exit 1 }
+if ($Gus -and $What -eq "game" -and -not $Arg) { Write-Host "Doom with both cards: $Isa8888\software\emulators\dosbox-x\run\dev_gus_doom.ps1 -PicoGfx"; exit 1 }
+if ($Gus -and -not (Select-String -Path $exe -Pattern "gfx ports" -SimpleMatch -Quiet)) { Write-Host "This DOSBox-X does not know -Gus yet. Build it: $Isa8888\software\emulators\dosbox-x\build.ps1"; exit 1 }
 if (Get-Process dosbox-x, it8888ctl -ErrorAction SilentlyContinue) { Write-Host "Close DOSBox-X and it8888ctl first."; exit 1 }
 if ($What -eq "bench") {
     $dir = $(if ($Arg) { $Arg } else { Join-Path $Isa8888 "software\testbed\hdd\cd\QUAKE" })
@@ -176,6 +183,12 @@ if ($What -eq "redguard") {
     $said = Join-Path $game "PGOUT.TXT"
     if (Test-Path $said) { Remove-Item $said }
     Set-Driver $game
+    # Without this file, which its SETSOUND writes, the game is silent and does not say why.
+    if (-not (Test-Path (Join-Path $game "DIG.INI")) -and (Test-Path (Join-Path $game "SOUND\SB16.DIG")) -and -not (Test-Path (Join-Path $game "SOUND\DIG.INI"))) {
+        [IO.File]::WriteAllText((Join-Path $game "SOUND\DIG.INI"), "DEVICE      Creative Labs Sound Blaster 16 or AWE32`r`nDRIVER      SB16.DIG`r`nIO_ADDR     220h`r`nIRQ         -1`r`nDMA_8_BIT   -1`r`nDMA_16_BIT  -1`r`n")
+        Write-Host "Redguard had no sound set up: it uses DOSBox-X's Sound Blaster now (SOUND\DIG.INI)."
+    }
+    if (-not $Run) { $Run = (Get-ChildItem $game -Filter "*.cue" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch " " } | Select-Object -First 1).FullName }   # the Play Disc, with the music
     if ($Run) {
         if (-not (Test-Path $Run)) { Write-Host "No $Run"; exit 1 }
         $disc = (Resolve-Path $Run).Path
@@ -223,7 +236,12 @@ if ($What -in "triangles", "level", "quake", "compare", "redguard", "screamer", 
     # takes the waiting for the real card for work of its own, and makes its processor about 15 times slower.
     $a += @("-set", "`"render frameskip=$(if ($What -in "quake", "compare") { 3 } else { 10 })`"", "-set", "`"cpu core=dynamic`"", "-set", "`"cpu cycles=$(if ($Cycles) { $Cycles } elseif ($What -in "redguard", "screamer", "extreme") { 'fixed 300000' } else { 'fixed 100000' })`"")
 }
-if ($What -in "quake", "compare", "redguard", "screamer", "extreme") { $a += @("-set", "`"dosbox memsize=64`"", "-set", "`"sblaster sbtype=sb16`"", "-set", "`"sblaster sbbase=220`"", "-set", "`"sblaster irq=5`"", "-set", "`"sblaster dma=1`"", "-set", "`"sblaster hdma=5`"", "-set", "`"sdl output=surface`"") }
+if ($What -in "quake", "compare", "redguard", "screamer", "extreme") { $a += @("-set", "`"dosbox memsize=64`"", "-set", "`"sblaster sbtype=sb16`"", "-set", "`"sblaster sbbase=220`"", "-set", "`"sblaster irq=5`"", "-set", "`"sblaster dma=1`"", "-set", "`"sblaster hdma=5`"", "-set", "`"sdl output=surface`"", "-set", "`"mixer prebuffer=60`"") }   # ms of sound in reserve: with DOSBox-X's 25 only 4 are left after each block
+if ($Gus) {
+    $a += @("-set", "`"isa8888 card=gus`"", "-set", "`"isa8888 ports=`"", "-set", "`"isa8888 gfx ports=2a0-2af:86a0`"", "-set", "`"isa8888 base=240`"", "-set", "`"isa8888 irq=5`"", "-set", "`"isa8888 dma=1`"", "-set", "`"isa8888 gus upload=ddma`"", "-set", "`"sblaster sbtype=none`"", "-set", "`"sblaster oplmode=none`"")
+    $at = [array]::IndexOf($a, "`"mount c $dir`"") + 1     # before the program starts
+    $a = $a[0..($at - 1)] + @("-c", "`"SET ULTRASND=240,1,1,5,5`"") + $a[$at..($a.Count - 1)]
+}
 if ($Try) { $a += @("-set", "`"isa8888 screen try=$Try`"") }
 $p = Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $here -PassThru
 if ($OneCore) { $p.ProcessorAffinity = 2 }

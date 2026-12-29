@@ -6,6 +6,10 @@ The published chip-down schematic (not a physical inspection of the 2023 PCB) sh
 
 The ACTIVE daughter board is the Pico Plus 2 on the VGA SD/audio Demo Base. During development we wire the full-size demo base externally through a small harness, not a manufactured mezzanine PCB. The same net assignments can become a direct-plug PCB later. The SD slot is repurposed, so REMOVE any SD card and do not use SD software. Do not use the audio outputs or press the buttons during this test.
 
+## IRQ and DMA jumpers of the PicoGUS: all off
+
+This firmware uses no interrupt and no DMA, and drives the IRQ and DRQ pins low. Through the jumpers that reaches the ISA bus and works against another card on the same line, such as a second PicoGUS or a network card. With the DACK jumper off, the board's own pull-up keeps DACK inactive, so other cards' DMA does not reach it. Taken from the PicoGUS v1.2 schematic, because the one for 2.0 is not public. Next to a PicoGUS, a network card and a floppy controller, all idle, `pgfx.ps1 speed` passed on 2026-12-29.
+
 ## Stage A: direct bench wiring, no permanent header modifications needed
 
 First test using five temporary, short jumper wires from the existing PicoGUS signal access points to the daughter board. Use an appropriately strain-relieved harness with common DIGITAL ground. Inspect solder joints at magnification. Never connect a daughter output to an active PicoGUS output.

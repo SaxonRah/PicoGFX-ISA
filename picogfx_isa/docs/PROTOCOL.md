@@ -1,4 +1,4 @@
-# Mailbox and command stream (protocol version 21, firmware v0.31)
+# Mailbox and command stream (protocol version 22, firmware v0.32)
 
 ISA I/O port default base 0x2A0, adjustable by GFX_PORT at host compile. 10-bit ISA decode means addresses with equal low 10 bits can alias. This is NOT the VGA I/O register model, and no memory aperture at A0000/B8000 exists.
 

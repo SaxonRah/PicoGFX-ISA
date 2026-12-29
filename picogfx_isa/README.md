@@ -12,6 +12,12 @@ links the repository's `microrender::gfx` CMake target, including the
 real renderer, line, triangle and 5x7 font routines. Do not use the
 old standalone v0.1 PowerShell build script inside this project.
 
+## Other ISA cards next to it
+
+A network card, a floppy controller and a PicoGUS for sound can stay in the backplane. Take **all IRQ and DMA jumpers off the
+PicoGFX's own PicoGUS board** first. It uses neither, but holds those lines low, which works against the card that has the same
+line. The PicoGUS for sound keeps its jumpers. The PicoGFX answers only at ports 2A0h-2AFh. See `docs/WIRING.md`.
+
 ## DOS games on the PicoGFX
 
 DOSBox-X from the ISA8888 repository can send whatever a DOS program shows to
@@ -37,7 +43,7 @@ a second of that walk, 30 before.
 
 ## Triangles from the PC, as for a 3dfx card
 
-    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 flash-pico            # once, firmware v0.32; PicoGUS build 12 stays
     .\pgfx.ps1 triangles             # 1 minute, Esc stops it
 
 A test for what comes next, a Glide driver for DOS games. The PC works out every corner and sends it; the card draws 16-bit
@@ -46,7 +52,7 @@ then as fast as it can. `demo\PGTRI.TXT` has the triangles and pictures a second
 
 ## Redguard, a game for 3dfx cards
 
-    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 flash-pico            # once, firmware v0.32; PicoGUS build 12 stays
     .\pgfx.ps1 redguard              # from Downloads\REDGUARD, or name the folder
 
 The Elder Scrolls Adventures: Redguard has a version for 3dfx cards, RGFX.EXE. It draws through Glide, the driver of those
@@ -56,12 +62,17 @@ Play Disc, but has no films then; a third word names an image or folder of that 
 PGGLIDE.TXT in the game's folder says how many pictures a second there were. The card draws 320x240 of the game's 640x480. Not
 there yet: smooth (bilinear) textures, and pictures of the scene in the menu, which are black.
 
+Redguard is silent, without a word about it, when its sound was never set up. The script then writes SOUND\DIG.INI for the Sound Blaster of
+DOSBox-X. Its music is on the Play Disc:
+
+    .\pgfx.ps1 redguard <folder> <the .cue of disc 2>
+
 ## Screamer 2 and Extreme Assault
 
     .\pgfx.ps1 screamer              # from Downloads\SCREAMER, or name the folder
     .\pgfx.ps1 extreme               # from Downloads\EXTREME
 
-Both have a 3dfx version too, S2_3DFX.EXE and XA_3DFX.EXE, and need firmware v0.31 like Redguard. The script looks for the
+Both have a 3dfx version too, S2_3DFX.EXE and XA_3DFX.EXE, and need firmware v0.32 like Redguard. The script looks for the
 installed game in that folder (`S2` and `BLUEBYTE\EXTREME` in it) and for its disc, a .cue or .iso; a third word names the disc if it is somewhere
 else. After 20 seconds, and when the game is left by its menu, PGGLIDE.TXT in the game's folder has the times.
 
@@ -73,11 +84,15 @@ stop for them; they are coarse for a moment. All of this is for any game that us
 
 All three are faster with an ISA8888 build of DOSBox-X from 2026-12-29 or later: the game goes on while its triangles are on their way to
 the card. The last line of PGGLIDE.TXT says if yours does that. From firmware v0.29 on, the PicoGUS never waits so long that it gives
-up, which ended Screamer 2 with error 240. With v0.30 each of the card's two processors draws its own rows of every triangle; v0.31 takes them in fewer bytes.
+up, which ended Screamer 2 with error 240. With v0.30 each of the card's two processors draws its own rows of every triangle; v0.31 takes them in fewer bytes;
+v0.32 does not light what is fully lit.
+
+If music and sounds stutter: build DOSBox-X again with the present `isa8888.cpp` (ISA8888, `software\emulators\dosbox-x\build.ps1`). It rests while
+a game waits for the card, so the sound keeps up. The script also gives DOSBox-X more sound in reserve (`mixer prebuffer=60`).
 
 ## Quake on the card
 
-    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 flash-pico            # once, firmware v0.32; PicoGUS build 12 stays
     .\pgfx.ps1 quake                 # the menu and Quake's own demos
     .\pgfx.ps1 quake "+map e1m1"     # straight into a level
 

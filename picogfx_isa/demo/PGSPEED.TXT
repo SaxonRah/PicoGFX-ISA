@@ -1,2 +1,17 @@
 PGSPEED: PicoGUS firmware build 12
-In 3 seconds the card's monitor should say PC STOPPED in yellow.
+ 0    100 kHz    500 sent   0 to card   0 back   0 wrong   0 other  6040 us each  ok
+ 1    500 kHz    500 sent   0 to card   0 back   0 wrong   0 other  1978 us each  ok
+ 2   1000 kHz    500 sent   0 to card   0 back   0 wrong   0 other  1318 us each  ok
+ 3   2000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   880 us each  ok
+ 4   5000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   768 us each  ok
+ 5   6250 kHz    500 sent   0 to card   0 back   0 wrong   0 other   770 us each  ok
+ 6   8333 kHz    500 sent   0 to card   0 back   0 wrong   0 other   658 us each  ok
+ 7  10000 kHz    500 sent   0 to card   0 back   0 wrong   0 other   770 us each  ok
+ 8  12500 kHz    500 sent   0 to card   0 back   0 wrong   0 other   658 us each  ok
+ 9  16667 kHz      8 sent   0 to card   8 back   0 wrong   0 other     0 us each  ERRORS
+longer test:
+ 7  10000 kHz   5000 sent   0 to card   0 back   0 wrong   0 other   648 us each  ok
+full picture, 65536 colors: 0.38 s each, 0.13 s of it to make the picture, 0 frames sent twice
+full picture, 256 colors: 0.28 s each, 0.21 s of it to make the picture, 0 frames sent twice
+packed 320x200 pictures of a 3D walk: 60 in 1812 ms, 33 a second, 14443 bytes each, 0 frames sent twice
+RESULT: PASS, fastest clean 12500 kHz, now set to 10000 kHz (speed 7)

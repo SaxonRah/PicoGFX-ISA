@@ -231,7 +231,7 @@ int main(void){
         while(true){printf("PicoGFX video DMA initial FIFO timeout\n");sleep_ms(1000);}
     }
     gpio_put(25,1);
-    printf("PicoGFX v0.31 VGA DMA started; PIO link; %lu MHz\n",(unsigned long)(clock_get_hz(clk_sys)/1000000));
+    printf("PicoGFX v0.32 VGA DMA started; PIO link; %lu MHz\n",(unsigned long)(clock_get_hz(clk_sys)/1000000));
     space.swap=swap;
     turns_start(&surface,&screen,&space);
     multicore_launch_core1(link_worker);
@@ -259,7 +259,7 @@ int main(void){
         if((uint32_t)(now-last_log)>=1000000){
             last_log=now;
             uint32_t h=last_header,c=last_crc;
-            printf("v0.31 VGA OK state=%s ready=%u cs=%u sck=%u mosi=%u miso=%u "
+            printf("v0.32 VGA OK state=%s ready=%u cs=%u sck=%u mosi=%u miso=%u "
                    "frames=%lu ok=%lu bad=%lu framing=%lu last=%s/%lu "
                    "rx=%02x %02x %02x %02x crc=%04x calc=%04x status=%02lx cmd=%lu/%lu/%02lx\n",
                    state_name(link_state),(unsigned)gpio_get(READY),

@@ -412,4 +412,18 @@ Processor model, 348 MHz, core 0 with 10 of 16 rows, at most 1 pixel different f
 Redguard's fight in 43, Extreme Assault in 47. Before the busy code lay together, Redguard took 84 to 86.
 In DOSBox-X with the real isa8888.cpp, pictures with more than 500 triangles or about as much: Screamer 2's race 12.1 KB (29.4 with v0.30), Redguard's
 fight 22.2 (33.3), Extreme Assault 9.7; the largest 297, 122 and 239 KB. All three right to look at. PGTRI and PGQUAKE timedemo demo1 (53.7 a second)
-work as before. Not on the hardware yet.
+work as before.
+Hardware, v0.31, Screamer 2: 2130 pictures, 526 triangles in one, 472 seen, 13296 bytes; 430 textures, 2315 KB, 819 palettes; the card draws one in
+38.6 ms, 198990 pixels, waits 8.4 ms. More than 500 triangles: 1297 pictures, 18.1 a second, the slowest 605 ms; clock 97 percent. Redguard: 2193
+pictures, 887 triangles, 722 seen, 13553 bytes; 614 textures, 4830 KB, 6 palettes; one in 44.4 ms, 170639 pixels, waits 8.7 ms; 822 pictures with more
+than 500, 13.9 a second, the slowest 935 ms; clock 91 percent. Less stutter, mostly in the sound; Redguard without any sound.
+
+v0.32: fully lit textures without lighting, depth in fewer steps; the driver, isa8888.cpp and pgfx.ps1 for the sound.
+test_tri.c, mailbox_test.c, test_level.c, link_test.c, all also with ASan/UBSan, check_stack.py, check_vscode_project.py: PASS. Recorded games drawn
+by one core and by two, Screamer 2 (654 pictures), Redguard (445), Extreme Assault (1126): the same pictures, memory and counts; with parts that come
+alone, 80 pictures of each: the same, and no data race found by ThreadSanitizer.
+Processor model, 348 MHz, core 0 with 10 of 16 rows, at most 1 pixel different from the C code: two pictures of Screamer 2's race in 36 and 23 ms (45
+and 31 before), Extreme Assault in 39 and 38 (48 and 47), Redguard's fight in 44 (43).
+Time DOSBox-X drops because it is more than 20 ms late, which breaks the sound: Screamer 2's race, from 20 to 70 seconds, 1219 ms before, 0 now.
+Redguard with sound, from 25 to 65 seconds, 1060 ms before, 823 now, of which stops of more than 40 ms 560 and 123. That computer also plays the card.
+Redguard without DIG.INI: silence recorded; with it: sound. All three games right to look at. PGTRI works as before. Not on the hardware yet.

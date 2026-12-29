@@ -20,9 +20,14 @@ static int ps_waits;
 /* With pg_ahead the answers are looked at in DOSBox-X, as part of the line; the sum of what arrived only here, now and then. */
 static unsigned ps_sends;static u32 ps_mark;
 static int ps_later(void){
-    if(!pg_ahead||!(++ps_sends&63))return 0;
+    if(!pg_ahead||!(++ps_sends&255))return 0;
     pg_then(GFX_ST_REPLY,GFX_ST_ERROR);PG_OUT(GFX_PORT+GFX_REG_CONTROL,GFX_CTL_ACK);
     return 1;
+}
+/* A read of the card holds DOSBox-X, with its clock and sound, until all that waits in the line has gone. So wait for that here first. */
+static void ps_quiet(void){
+    u32 n;
+    if(pg_ahead)while((n=PG_IND(GFX_PORT+GFX_REG_THEN))!=0&&!(n>>31))pg_loop(pg_rest+1);
 }
 /* At the end of a picture: go on when the one before it has left. */
 static void ps_pace(void){
@@ -34,8 +39,9 @@ static void ps_pace(void){
 }
 #else
 #define ps_later() 0
+#define ps_quiet()
 #endif
-static void ps_end(void){if(ps_waits){ps_waits=0;ps_wrong=pg_stream_end();}}
+static void ps_end(void){if(ps_waits){ps_quiet();ps_waits=0;ps_wrong=pg_stream_end();}}
 static void ps_closed(void){if(pk.head){const unsigned n=pk_close();ps_used+=n;ps_open-=n;}}
 /* The last answer is left for later, so that the PC goes on while the card draws. Before anything but ps_send(): ps_end(). */
 static void ps_send(void){
@@ -105,7 +111,7 @@ static void ps_store(u32 at,const void *p,u32 n){
 /* Pictures, triangles, pixels, us of drawing, us of waiting for the monitor since the last time, and the card's clock. */
 static void ps_count(u32 *to){
     static const u8 again=1;int i,n;
-    ps_send();ps_end();
+    ps_send();ps_end();ps_quiet();
     for(n=0;!ps_wrong;n++){ps_wrong=pg_command(OP_TRI_COUNT,&again,1,1,3);if(ps_wrong!=7||n==20)break;ps_wrong=0;} /* 7: it still draws */
     for(i=0;i<6;i++)to[i]=ps_wrong?1:get16(pg_reply+4*i)|(u32)get16(pg_reply+4*i+2)<<16;
 }

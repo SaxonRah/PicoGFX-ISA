@@ -20,6 +20,7 @@ Max 1073741824 sz 65536
 Final 65536
 Final arrangement: Below 4GB = 65536KB, Above 4GB = 0KB
 MIDI:Opened device:win32
+mic_input: Selected microphone device: Line In (Realtek High Definition Audio) (default)
 VOODOO LFB now at d0000000
 Serial1: BASE 3f8h
 Serial2: BASE 2f8h
@@ -52,20 +53,20 @@ COMMAND.COM env size:             720 bytes
 COMMAND.COM main body (PSP):      0x0701 sz=0x009a
 COMMAND.COM environment block:    0x079c sz=0x002d
 COMMAND.COM stack:                0x071b
+CDROM: Image loaded No. of data tracks=1, audio tracks=8
+IMGMOUNT: CD-ROM image mounted to drive D (IDE Secondary Master)
 SHELL:Redirect output to PGOUT.TXT
-1132594850 ERROR BIOS:INT15:Unknown call ax=BFDE
-1132595847 ERROR BIOS:INT15:Unknown call ax=BFDE
-1132726068 ERROR BIOS:INT15:Unknown call ax=BF01
-pixratio 1.200, dw true, dh false
-Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
-surface consider=640x400 final=640x400
+ 633958391 ERROR BIOS:INT15:Unknown call ax=BFDE
+ 633959388 ERROR BIOS:INT15:Unknown call ax=BFDE
+ 634011881 ERROR BIOS:INT15:Unknown call ax=BF01
 ISA8888: wide ports: the program goes on while its writes are on their way to the card
-pixratio 1.350, dw false, dh false
-Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
-surface consider=720x400 final=720x400
-ISA8888: wide ports: 7430502 writes in 47963 driver calls
-ISA8888: 5188084 port reads, 7579323 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
-ISA8888: driver checks: rule 6 count: checked 211, no read 1, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 193499908 accesses, slowest 30 us (port write 86A8), slow 0, slow gate 0
-ISA8888: GUS port batches: 47963 calls, 7430502 port writes, 0 us in all
-ISA8888: port access time: 69278651 us total, 5 us average, 1275 us slowest
+CDROM: Playing track # 9 49.7 min.-mark
+CDROM: Playing track # 2 21.7 min.-mark
+CDROM: Playing track # 9 49.7 min.-mark
+CDROM: Playing track # 2 21.7 min.-mark
+ISA8888: wide ports: 5952099 writes in 38711 driver calls
+ISA8888: 486835 port reads, 6057345 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
+ISA8888: driver checks: rule 6 count: checked 13349, no read 13, short gap 6117, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 53935899 accesses, slowest 42 us (port write 86A8), slow 0, slow gate 0
+ISA8888: GUS port batches: 38711 calls, 5952099 port writes, 0 us in all
+ISA8888: port access time: 35630290 us total, 5 us average, 1383 us slowest
 --END OF LOG--
