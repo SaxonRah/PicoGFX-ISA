@@ -1,0 +1,18 @@
+     0.000 ms  mem-open 2026-12-28 13:39:35
+    18.947 ms  root bus 0: memory 000A0000-000BFFFF
+    29.249 ms  root bus 0: memory 000D4000-000D7FFF
+    40.438 ms  root bus 0: memory 000D8000-000DBFFF
+    51.943 ms  root bus 0: memory 000DC000-000DFFFF
+    63.461 ms  root bus 0: memory 000E0000-000E3FFF
+    75.215 ms  root bus 0: memory 000E4000-000E7FFF
+    84.696 ms  root bus 0: memory DF200000-FEAFFFFF
+    94.199 ms  IT8888 at 3:1.0; block F0000000-F00FFFFF is free (29 ranges in use checked)
+   103.722 ms  [0] 0:28.1 8086:8C12 PCIe root port: command 0405, memory window closed FFF00000-000FFFFF
+   108.498 ms  [1] 2:0.0 1B21:1080 ASMedia ASM1083/1085 PCIe-to-PCI bridge: command 0405, memory window closed FFF00000-000FFFFF
+   113.030 ms  [0] opening memory window F0000000-F00FFFFF (20h = F000F000)
+   117.728 ms  [0] writing command 0405 -> 0407 (memory on)
+   122.517 ms  [1] opening memory window F0000000-F00FFFFF (20h = F000F000)
+   127.186 ms  [1] writing command 0405 -> 0407 (memory on)
+   132.925 ms  IT8888 window 70h: writing A6F00000 (1 MB at F0000000, slow)
+   137.607 ms  mem-open done: ISA A0000-FFFFF at PCI F00A0000-F00FFFFF, 4 bridge write(s)
+   142.227 ms  log mem-open-20261228-133935.log

@@ -1,1 +1,4 @@
 /build/
+/demo/QSAVE/
+!/demo/PGQUAKE.EXE
+/demo/NODISC/

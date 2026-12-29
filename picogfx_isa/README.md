@@ -35,6 +35,121 @@ RAM and writes the output picture as it goes. The PicoGUS makes its checksums
 from a table. The protocol is the same. On the card: 35 pictures
 a second of that walk, 30 before.
 
+## Triangles from the PC, as for a 3dfx card
+
+    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 triangles             # 1 minute, Esc stops it
+
+A test for what comes next, a Glide driver for DOS games. The PC works out every corner and sends it; the card draws 16-bit
+textures, Z-buffer and see-through glows: a ring of 1024 triangles, a tunnel, and both. Each is shown in step with the monitor and
+then as fast as it can. `demo\PGTRI.TXT` has the triangles and pictures a second and what the card and the bus took.
+
+## Redguard, a game for 3dfx cards
+
+    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 redguard              # from Downloads\REDGUARD, or name the folder
+
+The Elder Scrolls Adventures: Redguard has a version for 3dfx cards, RGFX.EXE. It draws through Glide, the driver of those
+cards, which it loads from GLIDE2X.OVL. `demo\GLIDE2X.OVL` is one of our own (`glide/`): it has the same calls, and sends the triangles and
+textures to the PicoGFX. The script copies it into the game's folder; a GLIDE2X.OVL that was there becomes GLIDE2X.3DF. The game runs without the
+Play Disc, but has no films then; a third word names an image or folder of that disc. Leave the game with Esc and QUIT: then
+PGGLIDE.TXT in the game's folder says how many pictures a second there were. The card draws 320x240 of the game's 640x480. Not
+there yet: smooth (bilinear) textures, and pictures of the scene in the menu, which are black.
+
+## Screamer 2 and Extreme Assault
+
+    .\pgfx.ps1 screamer              # from Downloads\SCREAMER, or name the folder
+    .\pgfx.ps1 extreme               # from Downloads\EXTREME
+
+Both have a 3dfx version too, S2_3DFX.EXE and XA_3DFX.EXE, and need firmware v0.31 like Redguard. The script looks for the
+installed game in that folder (`S2` and `BLUEBYTE\EXTREME` in it) and for its disc, a .cue or .iso; a third word names the disc if it is somewhere
+else. After 20 seconds, and when the game is left by its menu, PGGLIDE.TXT in the game's folder has the times.
+
+These two write their menus, numbers and gauges to the screen as pixels of their own, for each picture. The driver keeps the last 64 pieces of
+those in the card and sends only what changed. Screamer 2 changes its palette about a hundred times in a picture: a texture goes
+to the card once without its colors, a palette once too, and the card puts them together while it draws. When a picture needs more new
+textures than fit in its time, the driver sends small versions of them first and the full ones with the next pictures, so a game does not
+stop for them; they are coarse for a moment. All of this is for any game that uses Glide, not for these three.
+
+All three are faster with an ISA8888 build of DOSBox-X from 2026-12-29 or later: the game goes on while its triangles are on their way to
+the card. The last line of PGGLIDE.TXT says if yours does that. From firmware v0.29 on, the PicoGUS never waits so long that it gives
+up, which ended Screamer 2 with error 240. With v0.30 each of the card's two processors draws its own rows of every triangle; v0.31 takes them in fewer bytes.
+
+## Quake on the card
+
+    .\pgfx.ps1 flash-pico            # once, firmware v0.31; PicoGUS build 12 stays
+    .\pgfx.ps1 quake                 # the menu and Quake's own demos
+    .\pgfx.ps1 quake "+map e1m1"     # straight into a level
+
+The real game, from the PAK0.PAK of your own Quake, with firmware v0.25 or later. The PC runs the game and
+its sound; everything to see is on the card's monitor: walls, doors, monsters, items, the weapon, and
+sparks, blood, smoke, explosions, flashes and flickering light, moving water, lava and sky, and over
+them the status bar, messages, menus and console, with the red and underwater tints. Click into
+the DOSBox-X window once, so that it gets the mouse and the keys. Leave the game by its menu: then
+`demo\QSAVE\PGQUAKE.TXT` has the times of the pictures, and how fast the PC's clock went: much below 100
+percent the game and its sound are too slow. Settings and saved games are in
+`demo\QSAVE` too; your Quake folder is only read.
+
+The PC sends a level once: walls, textures, light, models and the tree that divides it, and each picture
+and the letters of the status bar and menus when they are first needed. For each picture it then sends only
+where the camera is and what has changed: which monster has moved to where, or "this number there" for the
+status bar. The card does everything that has to do with drawing: it finds the walls, monsters and items
+that can be seen, lights them, and draws them and what lies over them. The PC still runs the game itself:
+rules, monsters' minds, sound, keys and mouse.
+
+To see if the card draws what Quake would, let both draw the same moments of a demo:
+
+    .\pgfx.ps1 compare               # demo1; or: compare demo3, or: compare "+map e1m2"
+
+`PGCHECK.EXE` is the same game with id's own renderer in it as well. Every two seconds of the demo it reads the finished
+picture back from the card. `demo\QSAVE\PGCHECK.TXT` says how much is the same, and `CHECK00.BMP` and so on have
+Quake's own picture, that of the card, and the difference next to each other. Sparks and smoke are left out, as they fly by
+chance.
+
+`quake\` has what is new for this; everything else is id's own source, unchanged, which
+`quake/build.sh` compiles with Open Watcom: https://github.com/id-Software/Quake, commit
+bf4ac424ce754894ac8f1dae6a3981954bc9852d. `PGQUAKE.EXE` is under the GPL, version 2, as that is.
+
+## v0.16 a Quake level with its monsters
+
+    .\pgfx.ps1 flash-pico      # once; PicoGUS build 12 stays
+    .\pgfx.ps1 level
+
+`PGLEVEL` reads a level and a recorded demo from the PAK0.PAK of your own Quake (in the ISA8888
+test folder, or name another) and sends the level, its monsters, items and weapons to the card once
+(about 2.4 MB). Then it flies through it as the demo does: as fast as it can with only the walls,
+the same with everything, and at its own speed in step with the monitor. That takes two to three
+minutes. After that you can fly around (arrow keys or W A S D, Page Up and Down, Shift, Esc ends);
+the monsters stand still then. No sound, status bar, explosions or sparks: it measures if the card
+is fast enough for a Quake port. `PGLEVEL.TXT` has the times, what the card and the PC spent them
+on, and the same for the pictures that came late. The DOS program is 32-bit and builds with
+`wcl386 -bt=dos -l=causeway -ox -fp5 -fpi87 pglevel.c`.
+
+`pgfx.ps1 level` runs DOSBox-X at a fixed speed. With `cycles = max` it makes its processor much slower while a
+program waits for the real card. If your PC cannot keep up with 100000 cycles, or can do more, name another:
+`.\pgfx.ps1 level -Cycles "fixed 60000"`.
+
+## v0.11 scenes in the 8 MB memory
+
+The Pico Plus 2 has 8 MB of PSRAM, which is slower than its own memory. A 3D scene can be there
+now, and the card keeps the textures in use in the fast memory. `.\pgfx.ps1 room` checks the 8 MB
+and then flies the same way through the same room with it in the fast memory, in the 8 MB, with
+the textures copied for every picture, and with the textures kept. That takes about two minutes;
+`PGROOM.TXT` has the times. On the card: 30.0 pictures a second in step with the monitor, and
+drawing takes 3 percent longer than from the fast memory. PicoGUS build 12 stays.
+
+## v0.10 3D on the card
+
+    .\pgfx.ps1 flash-pico      # once; PicoGUS build 12 stays
+    .\pgfx.ps1 room
+
+The card draws a textured room with a Z-buffer by itself. `PGROOM` sends the room once (49 KB)
+and then only the camera and two moving things. It flies through the room, in step with the
+monitor and as fast as it can, writes the times that the card measured to
+`PGROOM.TXT`, and then lets you walk (arrow keys or W A S D, Esc ends). On the
+card: 29.9 pictures a second, 44.8 without waiting for the monitor. Existing games do not use this; see the [roadmap](docs/ROADMAP.md) and the
+[protocol](docs/PROTOCOL.md). The DOS program builds with `wcl -bt=dos -ms -ox -fpi pgroom.c`.
+
 ## v0.9 coded pictures
 
 The packed pictures are Huffman coded now, which takes about a third off their bytes, and the
@@ -206,7 +321,7 @@ does not support its process inspection). The user verified the v0.4 monitor out
 tests of v0.5 are not yet run here. No actual monitor FPS or electrical timing claim.
 The VGA backend is newly implemented, not the pre-existing MicroRender LCD
 backend. Independent scanout and rendering permit live tearing until a
-future present/swap scheme. PSRAM is not initialized yet.
+future present/swap scheme. PSRAM is not initialized in v0.5; it is since v0.11.
 
 ## Build (optional Windows batch alternative)
 

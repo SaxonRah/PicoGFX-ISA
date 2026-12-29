@@ -13,7 +13,7 @@ enum { W=320, H=200, VIEW=168, FRAMES=60 };
 static const char *map[]={"############","#..#.......#","#..#.##.#..#","#.......#..#","###.#...##.#","#...#......#","#.#...##...#","#.#.#..#.#.#","#...#....#.#","############"};
 static uint8_t px[W*H],tex[2][64][64],buf[PGFX_PACK_MAX];
 static uint16_t pal[256];
-static gfx_packer k;static gfx_surface s;static gfx_screen v;static uint32_t out[PGFX_W*PGFX_H];
+static gfx_packer k;static gfx_surface s;static gfx_screen v;static gfx_out out[PGFX_W*PGFX_H];
 static int noise(int x,int y,int n){unsigned h=(unsigned)(x*374761393+y*668265263+n*1274126177);h=(h^(h>>13))*1274126177u;return (int)((h^(h>>16))&255);}
 /* colors: 8 ramps of 32 shades */
 static uint8_t shade(unsigned ramp,double light){int l=(int)(light*31);return (uint8_t)(ramp*32+(unsigned)(l<0?0:l>31?31:l));}

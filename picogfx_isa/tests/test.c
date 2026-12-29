@@ -1,24 +1,12 @@
 #include <assert.h>
 #include <stdio.h>
 #include "pgfx_protocol.h"
-#include "frameplan.h"
+#include <string.h>
+#include "scanline.h"
 static struct {uint32_t pre;gfx_surface s;uint32_t post;} guarded;
 #define s (guarded.s)
 static gfx_packet req,rsp;
-static uint32_t row[VGA_WORDS],prev[VGA_WORDS];
-static uint32_t expanded[PGFX_SCANOUT_PIXELS],blank_hi[VGA_WORDS],blank_lo[VGA_WORDS];
-static unsigned span_words,span_count;
-static void verify_span(const uint32_t *p,unsigned n){
-    assert(n>0);
-    ++span_count;
-    for(unsigned i=0;i<n;i++){
-        unsigned y=span_words/VGA_WORDS,x=span_words%VGA_WORDS;
-        assert(y<VGA_LINES);
-        if(x==0)gfx_scanline(row,&s,y);
-        assert(p[i]==row[x]);
-        ++span_words;
-    }
-}
+static gfx_out expanded[PGFX_W*PGFX_H];
 
 static void cmd(uint8_t op,const uint8_t *d,uint8_t n,uint8_t expect){
     gfx_packet_make(&req,GFX_REQ,op,0x71,d,n);
@@ -26,7 +14,8 @@ static void cmd(uint8_t op,const uint8_t *d,uint8_t n,uint8_t expect){
     assert(gfx_packet_valid(&rsp,GFX_RSP));assert(rsp.b[1]==expect);assert(rsp.b[2]==0x71);
     assert(guarded.pre==0xaabbccdd && guarded.post==0x11223344);
 }
-int main(void){
+int main(int argc,char **argv){
+    if(argc>1&&!strcmp(argv[1],"sync")){for(unsigned y=0;y<VGA_LINES;y++)printf("%u\n",(unsigned)gfx_vga_sync(y));return 0;} /* for video_sim.py */
     guarded.pre=0xaabbccdd;guarded.post=0x11223344;
     assert(gfx_crc((const uint8_t*)"123456789",9)==0x29b1);
     cmd(GFX_INFO,NULL,0,GFX_OK); assert(rsp.b[3]==7&&rsp.b[4]==GFX_VERSION&&gfx_u16(rsp.b+5)==320&&gfx_u16(rsp.b+7)==240&&rsp.b[9]==16);
@@ -84,30 +73,10 @@ int main(void){
     assert(gfx_vga_color565(0xf800)==31&&gfx_vga_color565(0x07e0)==(31u<<6)&&gfx_vga_color565(0x001f)==(31u<<11));
     assert(gfx_vga_color565(0xffff)==(31|(31u<<6)|(31u<<11)));
     for(unsigned i=0;i<=65535;i++)assert(!(gfx_vga_color565(i)&(1u<<5)));
-    unsigned hlow=0,vlow=0,visible=0;
-    for(unsigned y=0;y<VGA_LINES;y++){
-        gfx_scanline(row,&s,y);
-        for(unsigned i=0;i<VGA_WORDS;i++){
-            unsigned h=(row[i]&VGA_H)!=0,v=(row[i]&VGA_V)!=0;
-            assert(h==(i<328||i>=376));assert(v==(y!=490&&y!=491));hlow+=!h;vlow+=!v;
-            assert(!(row[i]&~0x3ffffu));assert(!(row[i]&(1u<<5)));
-            if(y<480&&i<320){assert((row[i]&0xffff)==gfx_vga_color565(s.pix[(y/2)*PGFX_W+i]));visible++;}
-            else assert(!(row[i]&0xffff));
-        }
-        if(y<480&&(y&1))assert(!memcmp(row,prev,sizeof row));
-        memcpy(prev,row,sizeof row);
-    }
-    assert(hlow==48*525&&vlow==2*400&&visible==320*480);
     assert(guarded.pre==0xaabbccdd&&guarded.post==0x11223344);
     gfx_vga_expand(expanded,&s,0,PGFX_H);
-    gfx_scanline(blank_hi,&s,480);gfx_scanline(blank_lo,&s,490);
-    for(unsigned frame=0;frame<2;frame++){
-        span_words=span_count=0;
-        gfx_vga_frame_plan(expanded,blank_hi,blank_lo,verify_span);
-        assert(span_words==VGA_WORDS*VGA_LINES&&span_count==PGFX_DMA_BLOCKS);
-    }
-    puts("PASS: both frames of autonomous DMA schedule exactly match all 210000 expected words");
+    for(unsigned i=0;i<PGFX_W*PGFX_H;i++)assert(expanded[i]==gfx_vga_color565(s.pix[i]));
     puts("PASS: echo, link words, and the changed rows of 4000 random commands");
-    puts("PASS: v1 RGB332 packet compatibility; v2 RGB565 commands; actual MicroRender fill, line, triangle, font and pixels; clipping, CRC, 65536-color mapping, all 525 VGA scanlines.");
+    puts("PASS: v1 RGB332 packet compatibility; v2 RGB565 commands; actual MicroRender fill, line, triangle, font and pixels; clipping, CRC, 65536-color mapping.");
     return 0;
 }

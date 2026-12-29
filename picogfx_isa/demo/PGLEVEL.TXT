@@ -1,0 +1,20 @@
+demo3.dem, maps/e1m6.bsp: 4132 walls, 2257 KB, on the card in 0.9 s, 0 parts sent twice
+As fast as it can, only walls: 1052 pictures, 50.5 a second, the slowest 34.7 ms
+  the card draws one in 17.8 ms on average, 32.3 ms at most, 2 took more than 30 ms
+  of that 2.9 ms for the walls, 0.4 ms for their order and textures, 0.0 ms for monsters' corners, 14.5 ms for the pixels, the last 0.6 ms of them waiting for the other core
+  the PC: 2.1 ms to find what is visible (4.6 at most), 3.5 ms to send it (6.4), 0.3 ms for the camera (0.4), both with waiting for the card
+  220 walls on average, 557 at most, 0 left out; 293 sent; 1.0 KB of textures copied
+As fast as it can, with monsters, items and the weapon: 1052 pictures, 41.8 a second, the slowest 41.3 ms
+  the card draws one in 21.9 ms on average, 38.7 ms at most, 51 took more than 30 ms
+  of that 3.1 ms for the walls, 0.6 ms for their order and textures, 1.3 ms for monsters' corners, 16.9 ms for the pixels, the last 0.7 ms of them waiting for the other core
+  the PC: 2.7 ms to find what is visible (6.8 at most), 4.2 ms to send it (7.2), 0.3 ms for the camera (0.4), both with waiting for the card
+  224 walls on average, 561 at most, 40 left out; 355 sent; 1.4 KB of textures copied
+In step with the monitor: 2728 pictures, 33.2 a second, the slowest 50.1 ms
+  25 of them (0.9%) came later than 1/30 second after the one before
+  the card draws one in 21.8 ms on average, 38.1 ms at most, 150 took more than 30 ms
+  of that 3.0 ms for the walls, 0.6 ms for their order and textures, 1.3 ms for monsters' corners, 16.9 ms for the pixels, the last 0.7 ms of them waiting for the other core
+  the PC: 2.7 ms to find what is visible (6.9 at most), 4.2 ms to send it (7.2), 1.6 ms for the camera (3.2), both with waiting for the card
+  the late ones: 5.3 ms to find what is visible, 6.5 ms to send it, 1.2 ms for the camera, 34.6 ms to draw
+  221 walls on average, 559 at most, 85 left out; 350 sent; 0.6 KB of textures copied
+0 parts of the lists sent twice
+RESULT: PASS

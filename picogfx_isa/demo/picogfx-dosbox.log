@@ -16,9 +16,9 @@ monopal: green,
 Active save slot: 1 [Empty]
 USING AVI+ZMBV
 Pentium CMPXCHG8B emulation is enabled
-Max 1073741824 sz 16384
-Final 16384
-Final arrangement: Below 4GB = 16384KB, Above 4GB = 0KB
+Max 1073741824 sz 65536
+Final 65536
+Final arrangement: Below 4GB = 65536KB, Above 4GB = 0KB
 MIDI:Opened device:win32
 VOODOO LFB now at d0000000
 Serial1: BASE 3f8h
@@ -33,7 +33,7 @@ Writing code to fce60
 ISA8888: it8888vdma 0.7.3.0, IOCTL contract 7 (serves 1-7), features 003FFFFB, card 1 in slot 28.1
 ISA8888: alias block 8000-8FFF (from the driver)
 ISA8888: guest ports 2A0-2AF -> real 86A0-86AF
-ISA8888: the PicoGFX at 86A0 shows this screen, coded
+ISA8888: guest ports 2A8-2AF take 16-bit and 32-bit writes in one access, many to a driver call
 ISA8888: generic card at 000h, IRQ -1, DMA -1
 Windows: IID_ITaskbarList3 is available
 ISA Plug & Play BIOS enabled
@@ -42,6 +42,9 @@ pixratio 1.000, dw false, dh false
 Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
 surface consider=640x480 final=640x480
 WARNING: No translation support (to host) for code page 0
+pixratio 1.350, dw false, dh false
+Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
+surface consider=720x400 final=720x400
 DOS keyboard layout loaded with main language code US for layout us
 XMS: 50 handles allocated for use by the DOS environment
 EMS page frame at 0xe000-0xefff
@@ -49,17 +52,20 @@ COMMAND.COM env size:             720 bytes
 COMMAND.COM main body (PSP):      0x0701 sz=0x009a
 COMMAND.COM environment block:    0x079c sz=0x002d
 COMMAND.COM stack:                0x071b
-pixratio 1.350, dw false, dh false
-Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
-surface consider=720x400 final=720x400
+SHELL:Redirect output to PGOUT.TXT
+1132594850 ERROR BIOS:INT15:Unknown call ax=BFDE
+1132595847 ERROR BIOS:INT15:Unknown call ax=BFDE
+1132726068 ERROR BIOS:INT15:Unknown call ax=BF01
 pixratio 1.200, dw true, dh false
 Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
 surface consider=640x400 final=640x400
+ISA8888: wide ports: the program goes on while its writes are on their way to the card
 pixratio 1.350, dw false, dh false
 Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
 surface consider=720x400 final=720x400
-ISA8888: PicoGFX: 4658 pictures drawn, 1385 sent, 1213 replaced by a newer one, 0 errors, 0 frames sent twice, link speed 8; 16163 bytes and 26.6 ms each (24.1 ms of it on the bus), so up to 38 a second
-ISA8888: 0 port reads, 0 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
-ISA8888: driver checks: rule 6 count: checked 233, no read 24, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 196318999 accesses, slowest 34 us (port write 86A8), slow 0, slow gate 0
-ISA8888: port access time: 0 us total, 0 us average, 0 us slowest
+ISA8888: wide ports: 7430502 writes in 47963 driver calls
+ISA8888: 5188084 port reads, 7579323 port writes, 0 DDMA transfers (0 bytes, 0 without TC, 0 fallbacks to PIO), 0 GUS DMA requests skipped, 0 IRQs raised to the guest, 0 watchdog finishes
+ISA8888: driver checks: rule 6 count: checked 211, no read 1, short gap 0, refused 0, finish with a write pending 0; timing latch (slow at 20 ms): 193499908 accesses, slowest 30 us (port write 86A8), slow 0, slow gate 0
+ISA8888: GUS port batches: 47963 calls, 7430502 port writes, 0 us in all
+ISA8888: port access time: 69278651 us total, 5 us average, 1275 us slowest
 --END OF LOG--

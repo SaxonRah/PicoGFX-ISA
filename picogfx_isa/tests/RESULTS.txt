@@ -131,3 +131,285 @@ the same picture coded and packed.
 Hardware, v0.9: Quake played, 2,562 pictures, 0 errors, 17,903 bytes and 29.0 ms each (26.2 on the bus).
 Quake `timedemo demo1`: 58.5 fps while every picture was written to a file, 0 errors. Its 406 pictures of the
 demo take 21,201 bytes on average, 32,878 packed as in v0.8 (calculated from the recording).
+v0.10, 3D: 20 pictures of the room against rays followed for each pixel: 0.25 percent of the pixels
+differ (edges and rounding). 3000 random cameras and 3000 damaged scenes: nothing written outside the
+memory. Both cores of the daughter on two threads draw the same picture as one: PASS with ASan/UBSan.
+The older tests, with packed and coded pictures: PASS. The ARM pixel loop draws the same as the C one.
+PGROOM.EXE in DOSBox 0.74-3 with this firmware's own code behind ports 2A0-2AF: PASS, flights and walk.
+Instructions per picture in an emulated Cortex-M33 (QEMU), on one core: 3.5 million on average, 4.2 million
+at most, and 0.3 million to copy it to the monitor. At 150 MHz with about 1.35 cycles each (a guess) that
+is about 31 ms, or 17 with both cores. ARM build links, 4.4 KB of SRAM left.
+Hardware, v0.10: PASS. 29.9 pictures a second in step with the monitor, 44.8 without waiting; the card
+draws one in 18.5 ms on average, 23.1 ms at most, up to 257 triangles, none left out. One picture in step
+took 100 ms; the card never drew that long, so the wait was elsewhere. Doom after it: PASS, 654 pictures, 0 errors.
+The ring in PGROOM.DAT was inside out. Fixed, and test_3d.c now checks every mesh for it; seen on the card: right.
+v0.11, scenes in the PSRAM: 400 pictures of the room and of one with 24 larger textures (304 KB, more than
+the fast memory holds) are the same with the textures read from the PSRAM, kept, or copied each time.
+The room needs 25 KB of textures for a picture. The check of the PSRAM finds a single wrong bit. Damaged
+scenes there: nothing written outside the memory. Both cores on two threads: PASS with ASan/UBSan. The
+link test found that core 1 drew an empty picture into the surface once after the start; fixed.
+PGROOM.EXE in DOSBox 0.74-3 with this firmware's own code: PASS, with and without the PSRAM.
+ARM build links, 3.1 KB of SRAM left.
+Hardware, v0.11: PASS. 8 MB without errors, written with 8.2 MB/s, read with 17.8 MB/s. The room as fast as
+it can: 18.4 ms a picture (45.4 a second) from SRAM, 19.6 (42.8) with the textures read from PSRAM, 20.3 (41.6)
+with 24.3 KB of textures copied for each, 18.9 (44.2) with them kept. In step with the monitor from PSRAM:
+30.0 a second, the slowest 33.4 ms. The pictures look right. Doom has not been tried with this version.
+v0.12, walls of a level: the room drawn as walls differs from the one of triangles in 0.03 percent of the pixels.
+2000 random lists and 500 damaged levels: nothing written outside the memory, ASan/UBSan: PASS.
+test_level.c with a user's PAK0.PAK (not in this repository): demo1, demo2 and demo3 of Quake, 157 to 236 walls
+a picture on average, 557 at most, none left out. No pixel without a wall in demo1 and demo3; in demo2 0.16
+percent, in a few pictures. PGLEVEL.EXE in DOSBox 0.74-3 with this firmware's own code: PASS, demo1 twice.
+Emulated Cortex-M33, instructions against the room above: demo1 the same on average, 1.4 times at most;
+demo3 1.15 times on average and 1.8 at most. ARM build links, 3.6 KB of SRAM left.
+Hardware, v0.12: FAIL, the fourth 32 KB of the level were refused with status 3, a frame with the wrong length.
+Probably a word was lost: core 1 took the frames out of the 8 word FIFO with code from flash, which has to wait
+while the cache writes to the PSRAM. v0.12.1: that code is in RAM, and a frame that lost a word is answered as
+damaged, so the PicoGUS sends it again. Lost words are in mailbox_test.c now: PASS.
+Hardware, v0.12.1: PASS. The level (895 KB) in 1.5 s, no part of it or of the lists sent twice. demo1 as fast as it
+can: 927 pictures, 38.8 a second, 22.4 ms to draw one on average, 52.3 ms at most, 122 over 30 ms. In step with the
+monitor: 2190 pictures, 29.6 a second, 211 of them late, 23.6 ms on average, 43.1 at most, 276 over 30 ms. The
+estimate from the emulator (19 and 27 ms) was too low: it does not count the waits for flash and PSRAM.
+v0.13, faster levels: both cores work out the walls, hidden parts of walls are skipped 16 pixels at a time.
+test_level.c, demo1, demo2 and demo3: the same pictures with one and with two cores, none left out: PASS.
+Older tests, also with ASan/UBSan: PASS. PGLEVEL.EXE and PGROOM.EXE in DOSBox 0.74-3 with this firmware's code: PASS.
+Emulated Cortex-M33, one core, demo3: 8 percent fewer instructions on average, 19 percent in the largest picture; the
+room 4 percent more on average, 3 percent fewer at most. Steps longer than 16 pixels between exact texture points
+where the depth hardly changes gained 2 percent on average and nothing in the largest picture: not used.
+ARM build links, 0.9 KB of SRAM left.
+Hardware, v0.13: FAIL, no answer after the first pictures of the level. Core 0 needs 2.5 KB of stack to draw and had
+2.1 KB: the code of the walls had been put into the rest of its 4 KB, and the stack wrote over it. v0.13.1: that code
+is below the stack of core 1, which needs 1.2 of its 2 KB, and core 0 has its 4 KB again. check_stack.py finds both
+depths in the firmware file: it fails v0.13 and passes v0.13.1. The emulator measures the same depth on core 0, and
+the same speed.
+Hardware, v0.13.1: PASS. demo1 as fast as it can, one core for the walls: 41.7 pictures a second, 20.7 ms to draw one on
+average, 41.9 at most, 36 over 30 ms. Both cores: 47.6 a second, 17.4 ms on average (walls 1.9, order and textures 0.5,
+pixels 14.9), 27.6 at most, none over 30 ms. In step with the monitor: 2646 pictures, 35.7 a second, 16 of them late, the
+slowest 66.7 ms after the one before, 17.1 ms on average, 27.9 at most, none over 30 ms. Nothing sent twice. demo3 and
+Doom have not been tried with this version.
+v0.14, faster pixels: four at a time without comparing Z where nothing has been drawn, a loop for spans of one light
+level, one exact texture point instead of two for spans of up to 16 pixels at about one distance.
+Emulated Cortex-M33, one core, demo3: 9 percent fewer instructions on average, 6 in the largest picture; the room 6.
+The divisions saved, 14 cycles each on the chip, are not in that. The loops written by hand draw the same pictures as
+the ones in C. 0.21 percent of the room's pixels differ from rays, 0.25 before.
+test_level.c, demo1 to demo3, one and two cores; older tests, also with ASan/UBSan; check_stack.py; PGLEVEL.EXE in
+DOSBox 0.74-3 with this firmware's code: PASS. ARM build links, 0.1 KB of SRAM left.
+Hardware, v0.14: PASS. demo1 as fast as it can, one core for the walls: 45.2 pictures a second, 18.9 ms to draw one on
+average, 37.8 at most, 16 over 30 ms. Both cores: 51.4 a second, 15.8 ms on average (walls 1.9, order and textures 0.5,
+pixels 13.4), 26.2 at most. In step with the monitor: 2945 pictures, 39.7 a second, 34 of them late (16 with v0.13.1),
+the slowest 67.8 ms after the one before, 15.2 ms on average, 26.7 at most, none over 30 ms. Nothing sent twice.
+v0.15, models: monsters, items, torches and the weapon of Quake's demos, 2.2 to 2.4 MB for a level with them.
+test_3d.c: a closed ball has no holes and nothing outside; 2000 random lists with 15000 models in them and 500 damaged
+levels write nothing outside the memory. ASan/UBSan: PASS. test_level.c, demo1 to demo3: the same with one and two cores.
+In 17, 57 and 41 cases, of about 2300 pictures, a far one was left out as the memory for a picture was full.
+Emulated Cortex-M33, one core, against only the walls: demo1 22 percent more instructions on average and 24 at most, demo3
+18 and 21. PGLEVEL.EXE and PGROOM.EXE in DOSBox 0.74-3 with this firmware's code, check_stack.py: PASS. ARM build links; the
+2 KB heap, which nothing used, is gone, and 0.5 KB of SRAM are left. Not on the card yet.
+Hardware, v0.15: PASS, monsters and items look as in Quake. demo1 as fast as it can, only walls: 52.4 pictures a second,
+15.7 ms to draw one on average, 26.0 at most. With everything: 42.7 a second, 20.1 ms on average (walls 2.1, order and
+textures 0.6, corners of the models 1.4, pixels 16.0), 33.4 at most. In step with the monitor: 2481 pictures, 33.5 a
+second, 49 of them late, the slowest 66.8 ms after the one before, 19.9 ms on average, 33.7 at most, 96 over 30 ms. The
+PC took 23.4 ms on average to find what is visible, 40.5 for the late ones.
+v0.16, no late pictures. DOSBox 0.74-3 with ports that take 5 us, as the real card's do, demo1 with everything: 15 ms to
+find what is visible with cycles=max, 3 ms with fixed 100000. show_test.c: 20000 pictures on a monitor of its own, none
+torn. With pictures that take 30 to 33 ms to draw, 6 of 10000 are late there, 2848 with the way of v0.15.
+PGLEVEL.EXE in step with the monitor in DOSBox with this firmware's code: none of 3389 late; PGROOM.EXE: PASS. Older
+tests, also with ASan/UBSan, check_stack.py: PASS. ARM build links, 0.3 KB of SRAM left.
+Hardware, v0.16: PASS. demo1 as fast as it can, only walls: 56.8 pictures a second, 15.7 ms to draw one on average, 25.8
+at most. With everything: 45.2 a second, 20.1 ms on average (walls 2.3, order and textures 0.4, corners of the models 1.4,
+pixels 16.0), 33.3 at most, 38 over 30 ms. In step with the monitor: 2723 pictures, 36.7 a second, 8 of them late (49 with
+v0.15), the slowest 50.1 ms after the one before, 19.6 ms on average, 34.0 at most, 100 over 30 ms; the late ones took
+32.5. The PC took 3.1 ms on average to find what is visible (23.4 with v0.15), 6.5 at most. Nothing sent twice.
+Hardware, v0.16, demo3: PASS. As fast as it can, only walls: 50.5 pictures a second, 17.8 ms to draw one on average, 32.3
+at most. With everything: 41.8 a second, 21.9 ms on average (walls 3.1, order and textures 0.6, corners of the models 1.3,
+pixels 16.9), 38.7 at most, 51 over 30 ms. In step with the monitor: 2728 pictures, 33.2 a second, 25 of them late, the
+slowest 50.1 ms after the one before, 21.8 ms on average, 38.1 at most, 150 over 30 ms; the late ones took 34.6. Up to 559
+walls. The PC took 2.7 ms on average to find what is visible, 6.9 at most. Nothing sent twice.
+Quake, first stage (PGQUAKE.EXE, firmware v0.16 as it is). DOSBox 0.74-3 with this firmware's code: start and e1m1 to e1m8
+load, 65 to 119 textures of 128, 2.9 to 3.9 MB, nothing left out; walking, shooting, menus, save and load work, sound comes
+out; demo1 to its end, 3167 pictures, none late. Not on the card yet.
+The level reader (PGLEVEL too) now has all doors of a level: it left out those after the 64th, and demo1 to demo3 have 92 to
+107. So a picture of the demos has more walls than in the results above: 189, 185 and 257 on average in place of 173, 174
+and 241. Equal textures are only once on the card. test_level.c, demo1 to demo3, also with ASan/UBSan: PASS.
+Hardware, Quake's first start: the first command came back with 240, an error between the two boards, after 7 ms. Cause not
+known: a pulse on the clock wire while nothing is sent would do it, as the Pico counts it as a bit of the next frame.
+PGQUAKE.EXE now sends such a command again, up to 4 times. DOSBox 0.74-3 with every 25th command spoiled: 592 pictures, 52
+commands sent again, nothing else changed; with every command spoiled it stops with a message.
+Hardware, Quake first stage, e1m1: 2140 pictures, 32.7 a second, none late, the slowest 33.4 ms after the one before. 19.4 ms
+to draw one on average, 31.7 at most, 8 over 30 ms, 5 walls and things left out. No command had to be sent again.
+v0.17, status bar and menus over the picture. test_3d.c: 60 pictures with something over them, right in every pixel; colors;
+another middle row. test_level.c, older tests, also with ASan/UBSan, check_stack.py: PASS. PGQUAKE.EXE in DOSBox 0.74-3 with this
+firmware's code: status bar, menu, console, smaller view and tint; 850 pictures, 14 late, when menu and console come and go.
+PGLEVEL.EXE: PASS, none of 3375 late. ARM build links, 72 bytes of SRAM left. Not on the card yet.
+Hardware, v0.17: looks good, but slow, and the sound breaks off. 2622 pictures, 21.7 a second, 318 late, the slowest 266.9 ms;
+17.8 ms to draw one on average, 37.3 at most. timedemo demo1 83.6 and demo3 88.6 by the PC's clock, more than the card can show:
+that clock was slow. DOSBox 0.74-3 with ports of 5 us a read and 1.4 a byte does the same: the clock at 64 percent, and 45 percent of
+the sound missing. The console on its way sent up to 77 KB for each picture.
+v0.18: PGQUAKE.EXE loops between two looks at the card, so DOSBox's clock goes on; the card keeps 8192 tiles of status bar and
+menus. The same play there: clock at 103 percent, 43.2 pictures a second, 6 of 793 late (menu and console the first time), sound as
+with ports that take no time. test_3d.c and the older tests, also with ASan/UBSan, test_level.c, check_stack.py: PASS. Not on the
+card yet.
+Hardware, v0.18: feels and sounds much better. 6002 pictures, 32.1 a second, 210 late (3.5 percent), the slowest 266.9 ms; 18.4 ms
+to draw one on average, 36.9 at most, 48 over 30 ms. The PC: 2.2 ms to find what is visible, 10.9 to send it (29.5 at most). Its
+clock went at 101 percent. timedemo demo1 35.2, demo3 33.4.
+v0.19, sparks, explosions, lights that change, water, lava, sky, animated textures, buttons. test_level.c with all of them in each
+picture of demo3: the same with one core and with two; 298 pictures with damaged effects and scenes; without lights that change
+demo2 is as bright as before. test_3d.c and the older tests, also with ASan/UBSan, check_stack.py: PASS. PGQUAKE.EXE in DOSBox
+0.74-3 with this firmware's code and slow ports: demo1 to demo3, 38 pictures a second, 7 of about 1200 late, the clock at 100
+percent; 1.8 to 2.7 ms to send a picture. How long the card itself takes for the effects is not known there. ARM build links,
+0.5 KB of SRAM left. Not on the card yet.
+Hardware, v0.19: everything looks good. 11081 pictures, 39.4 a second, 216 late (1.9 percent), the slowest 250.2 ms; 16.8 ms to
+draw one on average, 38.1 at most, 281 over 30 ms. The PC: 1.7 ms to find what is visible, 12.3 to send it (34.8 at most), 11.4
+for the game and waiting. Its clock went at 101 percent. 8 walls and things left out, no command sent again.
+v0.20, the card finds the visible walls (g3d_map), light for each 16 texels of a wall, sway under water, one block for each picture.
+test_level.c, demo1 to demo3: 2200 pictures with the card's walls and with the PC's, equal in every pixel, with one core and with
+two; damaged trees and lists too, with ASan/UBSan: PASS. Nothing is left out of a picture any more; before it was 52, 91 and 46
+things in the three demos, as the fast memory was full. test_3d.c and the older tests, also with ASan/UBSan, check_stack.py: PASS.
+PGQUAKE.EXE in DOSBox 0.74-3 with this firmware's code and slow ports (5 us a read, 5.4 a byte): 99 bytes for a picture in e1m1, 206
+to 333 in the demos, 0.4 to 1.2 ms to send it. How long the card takes for this is not known there. ARM build links, 0.5 KB of
+SRAM left. Not on the card yet.
+Hardware, v0.20: feels and sounds good, but slower. 5441 pictures, e1m1 and then demo1, 28.7 a second, 562 late (10.3 percent), the slowest 250.2 ms;
+24.6 ms to draw one on average, 51.2 at most, 1047 over 30 ms. Nothing left out, no command sent again. The PC took 16.2 ms to send
+142 bytes: nearly all of that is waiting until the picture before has been drawn, also in the results above. timedemo demo1 26.5
+(35.2 with v0.18). In the demos 82 percent of the pixels of walls have uneven light, with 7000 places in a picture where it was worked out.
+v0.21: light at 2000 places in a picture, in two or three rows of 16 and straight in between, and only for what is not hidden; both
+cores work on the walls while they are found. The picture differs from v0.20 by 0.36 of 255 on average, 1.13 at most. test_level.c, test_3d.c
+and the older tests, also with ASan/UBSan, check_stack.py: PASS. ARM build links, 0.1 KB of SRAM left. Not on the card yet.
+Hardware, v0.21: 3905 pictures in e1m1 and then demo1, 27.8 a second, 677 late (17.3 percent), the slowest 250.2 ms; 26.9 ms to draw one
+on average, 47.7 at most, 1306 over 30 ms: 4.0 walls, 1.1 things, 0.6 order and textures, 21.1 pixels. timedemo demo1 28. Shadows far away
+break apart. So the light was not the main cause.
+v0.22: the finished firmware's g3d_draw was run in an emulator of the processor (Unicorn) that counts cycles and cache misses: 24.8 and 27.4 ms
+for demo1 and demo3 with v0.21, 17.8 and 20.0 with v0.19, near what the card had measured. Nearly all of it is computing, spread over the
+rows of walls; PSRAM and flash are an eighth. v0.22 takes 12.0 and 13.6 ms there at 348 MHz, 26 and 30 at 150 as shadows are finer.
+Pictures of the emulated firmware and of the C code on a PC: at most 0.02 percent of the pixels differ, 48 pictures, also with lights and
+sparks (this found two swapped registers). Against light worked out for every pixel 0.27 percent of the pixels are off by 16 of 255 or more,
+1.21 with v0.21, 1.14 with v0.20. test_level.c, test_3d.c and the older tests, also with ASan/UBSan, check_stack.py: PASS. PGQUAKE.EXE in
+DOSBox: e1m1 and demo1 run, nothing left out. ARM build links, 0.1 KB of SRAM left. Clock, voltage and memory timing cannot be tried here.
+Not on the card yet.
+Hardware, v0.22: the clock, video, link and PSRAM work at 348 MHz (a level of 4 MB arrives, 10 pictures, 3.2 ms each, as most of them was
+under the console), then the card stops answering (240). Cause: ldrd in the pixel loops with an address that is no multiple of 4, which a
+Cortex-M33 refuses and the emulator does not.
+v0.22.1: two ldr instead. The emulator now checks the address of each ldrd, strd, ldm, stm, push, pop, vldr and vstr: v0.22 had many
+wrong ones, all in the pixel loops, v0.21 none, v0.22.1 none in 96 pictures, also with lights and sparks. They are the same pictures as in C.
+Hardware, v0.22.1, PGQUAKE: 4145 pictures, 49.4 a second, 34 (0.8 percent) late, the slowest 267.0 ms; 11.9 ms to draw one, 23.8 at most, none
+over 30: walls 1.9, monsters 0.6, order and textures 0.2, pixels 9.2. The PC: 0.5 ms to find what moves, 6.7 to send and wait, 13.0 game and
+monitor; 172 bytes a picture; clock 101 percent; nothing left out, no repeats. timedemo demo1 50.2.
+
+v0.23: the card draws the 2D part and chooses what is in view.
+test_3d.c: 250 pictures with random drawing commands are the same as those of a plain painter, 150 with damaged commands stay inside the
+memory. test_level.c: 843 pictures with damaged tables, lights and scenes. All also with ASan/UBSan: PASS.
+Three demos, 12727 monsters, items and weapons that the PC would have sent: the card leaves out 228 at the edge of the view, none of which has a
+triangle on the screen. The wall that it takes the light from is the one that a search through all walls finds, but for 6 at a seam. The light is
+within 5 of 255 of the PC's for 93 percent, and off by 20 or more for 42 where the PC took the box around a floor for the floor.
+The finished firmware in the emulator: 104 pictures, also with lights and sparks, with something over them: at most 0.01 percent of the pixels
+differ from the C code's, no access that the processor refuses. Choosing and light: 0.2 M of 7 M cycles a picture. check_stack.py: PASS.
+PGQUAKE.EXE in DOSBox: demo1 and e1m1, menus, help, console, viewsize 70: look right.
+Hardware, v0.23, PGQUAKE: works. 4424 pictures, 50.0 a second, 53 (1.2 percent) late, the slowest 150.2 ms; 13.4 ms to draw one, 46.6 at
+most, 64 over 30: walls 3.1 (38.1 at most, with what is drawn over the picture), monsters 1.0, order and textures 0.4, pixels 8.9. The PC: 0.8 ms
+to find what moves, 9.9 to send and wait, 9.3 game and monitor; 297 bytes a picture; clock 100 percent. timedemo demo1 and demo3 about 46.
+
+v0.23.1: a strip that is all covered and not new stays in the picture; the commands are carried out in bands of 32 rows in the fast memory.
+In the emulator, one core, 100 cycles for a cache miss: a picture with an unchanged status bar 5.9 M cycles, 7.1 before; drawing and laying a
+menu over the picture 4.2 M, 7.2 before; the whole console 6.4 M, 8.7 before. test_3d.c now also draws each picture twice more without
+commands: the same. All tests as for v0.23: PASS. "Left out" no longer counts pictures before the player is in the level.
+Hardware, v0.23.1, PGQUAKE: 9094 pictures, 51.2 a second, 8 (0.1 percent) late, the slowest 133.5 ms; 13.1 ms to draw one, 37.4 at most, 18
+over 30: walls 2.7 (33.3 at most), monsters 1.1, order and textures 0.5, pixels 8.9. The PC: 0.8 ms to find what moves, 10.1 to send and wait, 8.6
+game and monitor; 248 bytes a picture; clock 100 percent; nothing left out, no repeats. timedemo demo1 49.2, demo3 46.1.
+
+v0.24: a finished picture can be read back, and PGCHECK compares it with id's own renderer at the same moment.
+In DOSBox with the card's C code, a picture each 4 seconds, all of it with status bar; nearly: at most 16 of 255 off in red, green and blue.
+demo1, 19 pictures: 67.2 percent of the pixels the same, 97.8 nearly; demo2, 18: 66.3 and 98.7; demo3, 21: 66.0 and 95.6. The starts of e1m2, e1m4
+and e1m5: 97 to 99 nearly. Before the corrections demo1 had pictures with 62 percent nearly. Not the same: 32 light levels instead of 64, the size
+of a texture is chosen for each part of a row and not for a wall, small torches and far monsters are up to a pixel thinner.
+test_3d.c reads pictures back, wrong requests are refused; test_level.c: 860 pictures with damaged scenes. All also with ASan/UBSan, run_link.sh,
+check_stack.py: PASS. The finished firmware in the emulator: 104 pictures, at most 0.01 percent different from the C code's, no refused
+access; 1 to 2 percent more time to draw than v0.23.1. PGQUAKE.EXE in DOSBox: demo1 and e1m3, nothing left out.
+Hardware, v0.24, PGQUAKE: 2749 pictures, 53.8 a second, 1 late, the slowest 50.0 ms; 11.8 ms to draw one, 33.1 at most, 2 over 30: walls 2.5,
+monsters 1.1, order and textures 0.2, pixels 7.9. The PC: 0.8 ms to find what moves, 8.7 to send and wait, 9.1 game and monitor; 279 bytes a
+picture; clock 100 percent; nothing left out, no repeats. timedemo demo1 47.5. PGCHECK, demo1, 38 pictures: 60.8 percent the same, 97.4 nearly.
+Three of them against the emulator's at the same moments: two differ in at most 0.005 percent of the card's pixels, one in 1.5 percent, where
+Quake's own picture differs as much.
+
+v0.25: two pictures of 16 bits a pixel for the monitor, that take turns, and syncs from a program of their own.
+video_sim.py: both programs of video.pio together, 2 rounds of 800 x 525 cycles, all 17 wires as 640x480 VGA has them. show_test.c: 50000
+pictures, none torn or skipped; if one in 8 takes 30 ms to draw and the others 13, none of 23868 comes late. The older tests, also with
+ASan/UBSan, test_level.c, check_stack.py: PASS. The finished firmware in the emulator: 104 pictures, at most 0.01 percent different from the C
+code's, no refused access. PGQUAKE.EXE in DOSBox, demo1, with drawing slowed down to 10.4 ms on average, one in 8 19.7: 59 pictures a second.
+ARM build links, 1.8 KB of SRAM left. The DMA and the signal itself cannot be tried here.
+Hardware, v0.25, PGQUAKE: looks good. 2486 pictures, 57.2 a second, 2 late, the slowest 66.7 ms; 11.2 ms to draw one, 33.1 at most, 2 over 30:
+walls 2.8, monsters 1.2, order and textures 0.3, pixels 6.9. The PC: 0.8 ms to find what moves, 7.8 to send and wait, 8.9 game and monitor; 313
+bytes a picture; clock 100 percent; nothing left out, no repeats. timedemo demo1 54.1.
+
+v0.26: triangles that the PC sends for each picture, in 16-bit color with a Z-buffer, as for a 3dfx card, and PGTRI measures them.
+test_tri.c: each pixel of a net of triangles is drawn once; 44.8 million pixels of random triangles in space are 0.077 texels off on average, 1.9
+percent more than 1.5, Z as exact math; all ways to compare and mix; of 40000 damaged frames none does harm. The older tests, also with
+ASan/UBSan, run_link.sh, test_level.c, check_stack.py: PASS. The finished firmware in the emulator, 100 cycles for a miss: 1184 triangles and
+91000 pixels in 18 to 26 ms, with 146000 more see-through pixels 73 ms. PGTRI in DOSBox, 1.4 us a byte: 30 pictures a second with a ring of 1024
+triangles, 20.2 KB each; a tunnel of 160 triangles in step with the monitor, 60 a second. ARM build links.
+Hardware, v0.26, PGTRI: PASS. As fast as it can: ring of 1024 triangles 28.9 pictures a second (29553 triangles), 10.7 with three corners for
+each; tunnel 42.8; tunnel and ring 17.6; with glows 9.7. The card draws for 11.9, 12.4, 18.0, 25.5 and 71.5 ms: as the emulator said. The rest
+is the bus: 20.2, 59.6, 6.3, 26.6 and 29.8 KB a picture. No access took longer than 26 us.
+
+v0.27: our own GLIDE2X.OVL, for Redguard. Its tests are those of v0.26 and more of the same.
+Hardware, v0.27, Redguard: works. 726 pictures, 1613 triangles in one, 942 seen, 27950 bytes; 399 textures, 3509 KB; the card draws one in 52.1
+ms, 132199 pixels, waits 8.3 ms for the monitor. With more than 500 triangles: 508 pictures, 7.7 a second by the clock of DOSBox-X, the slowest
+660 ms. Ports 32.6 s in all.
+
+v0.28: triangles wait in the PSRAM for the card, and the card works out the fog.
+mailbox_test.c: 1200 blocks of triangles, with parts that are damaged, answers that are lost and wrong commands: the same pictures as from a card
+that draws each part at once, and each wrong command is reported. test_tri.c: 30000 colors with fog from the table against exact math. The older
+tests, also with ASan/UBSan, test_level.c, check_stack.py: PASS. The finished firmware in the emulator: four pictures of the fight in 55 to 63
+ms, no refused access; Quake's 104 pictures at most 0.01 percent different from the C code's. Redguard in DOSBox-X with a card as slow as the
+real one: about 98 ms a picture in the fight, 105 before, but that PC is the limit there. PGQUAKE and PGTRI in DOSBox: as before.
+Hardware, v0.28, Redguard: 542 pictures, 520 triangles in one, 372 seen, 17111 bytes; 398 textures, 4894 KB; the card draws one in 67.3 ms, 163260
+pixels, waits 7.4 ms for the monitor. With more than 500 triangles: only 91 pictures, 8.6 a second in real time, the slowest 605 ms; the clock of
+DOSBox-X went at 71 percent. v0.27's 7.7 went by that clock, so the two do not compare directly. Ports 15.8 s in all, no access over 26 us.
+
+Screamer 2 and Extreme Assault, new GLIDE2X.OVL, firmware v0.28 as it is, 2026-12-29. In DOSBox-X at 300000 cycles with the bus as slow as the
+real one, but a card that draws at once. Screamer 2, menus and a race in England: 604 pictures, 392 triangles in one, 24186 bytes (58297 before
+palettes were known by their contents and only changed pixels were sent); 255 pictures with more than 500 triangles, 15.0 a second. Extreme
+Assault, menus and the arctic: 954 pictures, 628 triangles in one, 12271 bytes; 596 with more than 500, 27.6 a second, 3 before. Pictures of both
+looked at: right. Redguard: 92 to 108 ms a picture in the fight, as before, and looks the same.
+Hardware, v0.28, Extreme Assault: 2171 pictures, 727 triangles in one, 361 seen, 13107 bytes; 27 textures, 960 KB; the card draws one in 50.4 ms,
+191592 pixels, waits 7.9 ms for the monitor. With more than 500 triangles: 1249 pictures, 14.2 a second, the slowest 935 ms; clock 99 percent.
+Hardware, v0.28, Screamer 2: "the card stopped answering (240)" in the race. In DOSBox-X with a card that needs 300 ns for a pixel, the PicoGUS
+waited 354 ms for one part: the limit of the queue came down from 64 only after slow parts had filled it.
+
+v0.29: a short queue, both cores draw a triangle, error answers that are lost come again; and DOSBox-X sends while the game goes on.
+mailbox_test.c, test_tri.c, test_level.c, link_test.c, also with ASan/UBSan, check_stack.py, check_vscode_project.py: PASS. With every fifth answer
+lost, the old code forgot an error that was in it within 400 blocks of triangles; now not in 4 x 400. Recorded pictures of Redguard and Screamer 2
+with one core and with two: no pixel off by more than 1 of 31. The finished firmware in the emulator: the same pictures as the C code but for 2 pixels at most.
+In DOSBox-X with the real isa8888.cpp in front of the card's code, the bus as slow as the real one, 230 ns a pixel, one 58 s run each:
+Redguard's fight 16.6 and 20.2 pictures a second, clock 89 and 98 percent (without the sender 8.3 to 9.9, 73 percent). Screamer 2's race 17.7
+(old driver without the sender 14.5) and 14.0 next to another run. Extreme Assault 15.8 and 14.6. With 400 ns a pixel Screamer 2 waits 145 ms at
+most. The sender alone, 444031 writes in order, waits, refusals, a card that does not answer: PASS, also with ThreadSanitizer. PGQUAKE timedemo
+demo1 in DOSBox: 55.1 a second, as before. Not on the hardware yet.
+Hardware, v0.29, 2026-12-29, both with "DOSBox-X sends to the card while the game goes on". Screamer 2, to the end, no error: 2584 pictures, 589
+triangles in one, 510 seen, 34512 bytes; 4236 textures, 40494 KB; the card draws one in 44.4 ms, 191755 pixels, waits 8.2 ms. More than 500 triangles:
+1738 pictures, 12.3 a second, the slowest 880 ms; clock 80 percent. Redguard: 1443 pictures, 1506 triangles, 1057 seen, 27246 bytes; 452 textures,
+4293 KB; one in 47.0 ms, 140928 pixels, waits 10.3 ms; 1205 pictures with more than 500, 15.6 a second, the slowest 660 ms; clock 91 percent.
+
+v0.30: both cores go through all triangles, each draws its own rows; textures stay in the card without their colors.
+mailbox_test.c, test_tri.c, test_level.c, link_test.c, also with ASan/UBSan, check_stack.py, check_vscode_project.py: PASS. Recorded games drawn by
+one core and by two, Screamer 2 (682 pictures) and Redguard (519): the same pictures, memory and counts, also when every 37th part comes alone; no
+data race found by ThreadSanitizer in 330 pictures. The code for the card's processor in qemu-arm: 3 recorded pictures, 2 pixels off at most.
+Processor model, 348 MHz: core 0 with 10 of 16 rows takes 51 ms for a picture of Screamer 2's race that took one core 64, 33 for one of 45. The model
+skips an instruction in Redguard's code with one core, so its times there do not count.
+In DOSBox-X with the real isa8888.cpp: Screamer 2's demo, 17.3 KB a picture (27.9 before); race, Redguard and Extreme Assault: right to look at.
+PGQUAKE timedemo demo1 in DOSBox: 55.1 a second, as before. Not on the hardware yet.
+Hardware, v0.30, Screamer 2: 1815 pictures, 477 triangles in one, 429 seen, 18516 bytes; 732 textures, 4801 KB, 2212 in other colors, 23958 KB; the
+card draws one in 41.6 ms, 185885 pixels, waits 8.3 ms. More than 500 triangles: 970 pictures, 15.4 a second, the slowest 770 ms; clock 93 percent.
+Redguard, longer and in other places than before: 4201 pictures, 1294 triangles, 1062 seen, 41705 bytes; 1156 textures, 8947 KB, 2775 in other colors,
+19353 KB; one in 31.8 ms, 72637 pixels, waits 8.6 ms; 3727 pictures with more than 500, 13.4 a second, the slowest 660 ms; clock 90 percent. Both
+still stutter.
+
+v0.31: textures of 8 bits with a palette, small textures first, triangles as a row of bits, busy code together in flash.
+test_tri.c: the same pictures with TRI_PACK, TRI_ONE and the plain commands for 400 textures and 16000 triangles, with 8 and 16 bits a texel, with and
+without the largest sizes; 2000 triangles at the ends of textures that do not repeat; 40000 damaged frames. mailbox_test.c, test_level.c,
+link_test.c, all also with ASan/UBSan, check_stack.py, check_vscode_project.py: PASS. Recorded games drawn by one core and by two, Screamer 2 (827
+pictures), Redguard (530), Extreme Assault (1097): the same pictures, memory and counts, also with parts that come alone; no data race found by
+ThreadSanitizer in 180 pictures.
+Processor model, 348 MHz, core 0 with 10 of 16 rows, at most 1 pixel different from the C code: a picture of Screamer 2's race in 31 and 45 ms,
+Redguard's fight in 43, Extreme Assault in 47. Before the busy code lay together, Redguard took 84 to 86.
+In DOSBox-X with the real isa8888.cpp, pictures with more than 500 triangles or about as much: Screamer 2's race 12.1 KB (29.4 with v0.30), Redguard's
+fight 22.2 (33.3), Extreme Assault 9.7; the largest 297, 122 and 239 KB. All three right to look at. PGTRI and PGQUAKE timedemo demo1 (53.7 a second)
+work as before. Not on the hardware yet.

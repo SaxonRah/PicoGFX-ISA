@@ -1,8 +1,39 @@
 ; SPDX-License-Identifier: GPL-2.0-or-later
-; PIM553 reference VGA: bits 0..4 red, 5 unused, 6..10 green,
-; 11..15 blue, 16 HSYNC, 17 VSYNC. One 32-bit word per doubled pixel.
+; PIM553 reference VGA: bits 0..4 red, 5 unused, 6..10 green, 11..15 blue, 16 HSYNC, 17 VSYNC.
+; Two state machines at the same clock, one cycle for each of the 800 of a line. tests/video_sim.py checks every one.
+
+; The colors of a visible line: 320 pixels of two cycles, two pixels in a word. Black until the next one.
 .program gfx_video
 .wrap_target
-    out pins, 18
-    out null, 14
+    mov isr, null
+    set x, 4            ; 159 = 100 11111
+    in x, 3
+    set x, 31
+    in x, 5
+    mov x, isr
+    wait 1 irq 4
+two:
+    out pins, 16 [1]
+    out pins, 16
+    jmp x-- two
+    mov pins, null
+.wrap
+
+; HSYNC and VSYNC, a word for each line (gfx_vga_sync): an instruction that lets the colors of a visible line start, or
+; none, and then the two wires for the picture and the front porch (656 cycles), the sync (96) and the back porch (48).
+.program gfx_sync
+.wrap_target
+    out exec, 16
+    set x, 19
+    out pins, 2
+wide:
+    jmp x-- wide [31]
+    nop [14]
+    out pins, 2
+    nop [31]
+    nop [31]
+    nop [30]
+    out pins, 2
+    nop [31]
+    out null, 10 [11]
 .wrap

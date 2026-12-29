@@ -4,14 +4,14 @@
 enum { W=PGFX_W };
 static uint8_t *indices(gfx_surface *s){return (uint8_t *)s->pix;}
 #define out_row(v,r) ((unsigned)(v)->row[r]) /* row r+1 begins where r ends */
-static void PGFX_FAST(show)(const gfx_screen *v,const uint8_t *px,uint32_t *out,uint32_t at,uint32_t n){
+static void PGFX_FAST(show)(const gfx_screen *v,const uint8_t *px,gfx_out *out,uint32_t at,uint32_t n){
     unsigned r=at/W,x=at%W;
     while(n){
         unsigned k=n<W-x?n:W-x,y0=out_row(v,r),y1=out_row(v,r+1);
         const uint8_t *p=px+at;
-        uint32_t *d=out+y0*W+x;
-        for(unsigned i=0;i<k;i++)d[i]=v->lut[p[i]];
-        for(unsigned y=y0+1;y<y1;y++)memcpy(out+y*W+x,d,k*4);
+        gfx_out *d=out+y0*W+x;
+        for(unsigned i=0;i<k;i++)d[i]=(gfx_out)v->lut[p[i]];
+        for(unsigned y=y0+1;y<y1;y++)memcpy(out+y*W+x,d,k*sizeof *d);
         at+=k;n-=k;x=0;r++;
     }
 }
@@ -30,7 +30,7 @@ void gfx_screen_leave(gfx_screen *v,gfx_surface *s){
 /* One of the three codes, from its lengths: codes of a length count up, the short
  * ones first. */
 enum { DO_PIXEL=4, DO_END=5 }; /* and GFX_CODE_SKIP to GFX_CODE_MATCH */
-static int PGFX_FAST(code_table)(uint32_t *t,unsigned bits,const uint8_t *len,unsigned n){
+static int __attribute__((noinline)) code_table(uint32_t *t,unsigned bits,const uint8_t *len,unsigned n){
     unsigned at=0;
     for(unsigned l=1;l<=bits;l++)for(unsigned i=0;i<n;i++)if(len[i]==l){
         unsigned k=1u<<(bits-l),what=DO_PIXEL,least=i,more=0;
@@ -47,7 +47,7 @@ static int PGFX_FAST(code_table)(uint32_t *t,unsigned bits,const uint8_t *len,un
 }
 /* The frame's bytes from *i on hold the lengths, a half byte each; after a 0 how
  * many more zeros. */
-static int PGFX_FAST(code_set)(gfx_screen *v,const uint32_t *data,unsigned n,unsigned *i){
+static int __attribute__((noinline)) code_set(gfx_screen *v,const uint32_t *data,unsigned n,unsigned *i){
     uint8_t len[GFX_CODE_LENGTHS];
     unsigned h=2**i,k=0;
     v->coded=0;
@@ -72,11 +72,11 @@ static int PGFX_FAST(code_set)(gfx_screen *v,const uint32_t *data,unsigned n,uns
     return v->coded;
 }
 /* What is new in picture row r from x0 to x1 also goes to its other output rows. */
-static inline void again(const gfx_screen *v,uint32_t *out,unsigned r,unsigned x0,unsigned x1){
+static inline void again(const gfx_screen *v,gfx_out *out,unsigned r,unsigned x0,unsigned x1){
     unsigned y0=out_row(v,r),y1=out_row(v,r+1);
     for(unsigned y=y0+1;y<y1;y++){
-        const uint32_t *f=out+y0*W+x0;
-        uint32_t *t=out+y*W+x0;
+        const gfx_out *f=out+y0*W+x0;
+        gfx_out *t=out+y*W+x0;
         for(unsigned j=x1-x0;j;j--)*t++=*f++;
     }
 }
@@ -89,11 +89,11 @@ static inline uint32_t peek(const uint32_t *data,unsigned bit){
 }
 /* The coded rest of a frame, from this bit on. A code and its number are at most 26
  * bits, both parts of a distance 31, so each needs one look at the frame. */
-static uint8_t PGFX_FAST(code_run)(const gfx_screen *v,uint8_t *px,uint32_t *out,const uint32_t *data,unsigned bit,unsigned limit,uint32_t at,uint32_t end){
+static uint8_t PGFX_FAST(code_run)(const gfx_screen *v,uint8_t *px,gfx_out *out,const uint32_t *data,unsigned bit,unsigned limit,uint32_t at,uint32_t end){
     const uint32_t *lut=v->lut;
     unsigned r=at/W,x=at%W,x0=x;          /* new in this row from x0 on */
     uint8_t *d=px+at;                     /* where the next pixel goes */
-    uint32_t *o=out+out_row(v,r)*W+x;     /* the same in its first output row */
+    gfx_out *o=out+out_row(v,r)*W+x;     /* the same in its first output row */
     uint8_t *const stop=px+end;
     uint8_t status=GFX_BAD_LENGTH;
 #define NEXT_ROW() do{again(v,out,r,x0,W);r++;x=x0=0;o=out+out_row(v,r)*W;}while(0)
@@ -103,7 +103,7 @@ static uint8_t PGFX_FAST(code_run)(const gfx_screen *v,uint8_t *px,uint32_t *out
         bit+=l+m;
         if(what==DO_PIXEL){
             if(d==stop){status=GFX_BAD_COORD;break;}
-            *d++=(uint8_t)len;*o++=lut[len];
+            *d++=(uint8_t)len;*o++=(gfx_out)lut[len];
             if(++x==W)NEXT_ROW();
             continue;
         }
@@ -139,19 +139,19 @@ static uint8_t PGFX_FAST(code_run)(const gfx_screen *v,uint8_t *px,uint32_t *out
             const uint8_t *f=d-from;
             len-=n;x+=n;
             for(;n>=4;n-=4){
-                uint8_t b=*f++;*d++=b;*o++=lut[b];
-                b=*f++;*d++=b;*o++=lut[b];
-                b=*f++;*d++=b;*o++=lut[b];
-                b=*f++;*d++=b;*o++=lut[b];
+                uint8_t b=*f++;*d++=b;*o++=(gfx_out)lut[b];
+                b=*f++;*d++=b;*o++=(gfx_out)lut[b];
+                b=*f++;*d++=b;*o++=(gfx_out)lut[b];
+                b=*f++;*d++=b;*o++=(gfx_out)lut[b];
             }
-            while(n--){uint8_t b=*f++;*d++=b;*o++=lut[b];}
+            while(n--){uint8_t b=*f++;*d++=b;*o++=(gfx_out)lut[b];}
             if(x==W)NEXT_ROW();
         }while(len);
     }
     if(x>x0)again(v,out,r,x0,x);
     return bit>limit?GFX_BAD_LENGTH:status;
 }
-uint8_t PGFX_FAST(gfx_screen_run)(gfx_screen *v,gfx_surface *s,uint32_t *out,const uint32_t *data,unsigned n){
+uint8_t PGFX_FAST(gfx_screen_run)(gfx_screen *v,gfx_surface *s,gfx_out *out,const uint32_t *data,unsigned n){
     uint8_t *px=indices(s);
     uint32_t at=0,end=v->on?(uint32_t)v->rows*W:0;
     unsigned i=0;
@@ -173,8 +173,8 @@ uint8_t PGFX_FAST(gfx_screen_run)(gfx_screen *v,gfx_surface *s,uint32_t *out,con
                 for(unsigned r=0;r<=rows;r++)v->row[r]=(uint8_t)(flags?(r*PGFX_H+rows-1)/rows:(PGFX_H-rows)/2+r);
                 memset(px,0,sizeof s->pix);
                 memset(v->pal,0,sizeof v->pal);
-                for(unsigned k=0;k<256;k++)v->lut[k]=VGA_H|VGA_V;
-                for(unsigned k=0;k<W*PGFX_H;k++)out[k]=VGA_H|VGA_V;
+                for(unsigned k=0;k<256;k++)v->lut[k]=0;
+                memset(out,0,W*PGFX_H*sizeof *out);
                 at=0;end=rows*W;
             }else if(c==GFX_OP_PALETTE){
                 NEED(2);
@@ -183,7 +183,7 @@ uint8_t PGFX_FAST(gfx_screen_run)(gfx_screen *v,gfx_surface *s,uint32_t *out,con
                 NEED(2*count);
                 for(;count--;first++){
                     uint16_t rgb=BYTE();rgb=(uint16_t)(rgb|(BYTE()<<8));
-                    v->pal[first]=rgb;v->lut[first]=gfx_vga_color565(rgb)|VGA_H|VGA_V;
+                    v->pal[first]=rgb;v->lut[first]=gfx_vga_color565(rgb);
                 }
             }else if(c==GFX_OP_SHOW){ /* after a new palette: everything */
                 if(!end)return GFX_BAD_COORD;
@@ -213,19 +213,19 @@ uint8_t PGFX_FAST(gfx_screen_run)(gfx_screen *v,gfx_surface *s,uint32_t *out,con
         while(len){ /* the indices and the first output row in one go, row by row */
             unsigned r=at/W,x=at%W,k=len<W-x?len:W-x,y0=out_row(v,r),y1=out_row(v,r+1);
             uint8_t *d=px+at;
-            uint32_t *o=out+y0*W+x,*first=o;
+            gfx_out *o=out+y0*W+x,*first=o;
             len-=k;at+=k;
             if(from){
                 const uint8_t *f=d-from;
-                for(unsigned j=k;j;j--){uint8_t b=*f++;*d++=b;*o++=v->lut[b];}
+                for(unsigned j=k;j;j--){uint8_t b=*f++;*d++=b;*o++=(gfx_out)v->lut[b];}
             }else if(c<GFX_OP_RUN){
-                for(unsigned j=k;j;j--){uint8_t b=BYTE();*d++=b;*o++=v->lut[b];}
+                for(unsigned j=k;j;j--){uint8_t b=BYTE();*d++=b;*o++=(gfx_out)v->lut[b];}
             }else{
-                uint32_t w=v->lut[fixed];
+                gfx_out w=(gfx_out)v->lut[fixed];
                 for(unsigned j=k;j;j--){*d++=fixed;*o++=w;}
             }
             for(unsigned y=y0+1;y<y1;y++){
-                uint32_t *t=out+y*W+x;const uint32_t *f=first;
+                gfx_out *t=out+y*W+x;const gfx_out *f=first;
                 for(unsigned j=k;j;j--)*t++=*f++;
             }
         }

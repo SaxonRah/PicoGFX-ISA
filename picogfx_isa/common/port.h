@@ -13,6 +13,13 @@
 #define GFX_REG_VERSION  5
 #define GFX_REG_SPEED    6 /* index into GFX_LINK_KHZ; 8.3 MHz after power-on */
 #define GFX_REG_BULK     8 /* 8-15 all take the pixels of a GFX_BLOCK, so 16-bit writes work */
+/* DOSBox-X with isa8888.cpp can write to the card while the program goes on. A 16-bit read here says so and turns it on; from the card
+ * itself it gives something else. From then on all writes wait in line there, and a read comes after them. A 32-bit write to
+ * GFX_REG_THEN is a wait in that line for one of some status bits: bits + bad bits * 256 + port * 65536. After a bad one, or 3 s,
+ * all is dropped up to the next read. A 32-bit read there does not wait: the writes in line, and bit 31 if they are being dropped. */
+#define GFX_REG_AHEAD    14
+#define GFX_AHEAD        0xa888u
+#define GFX_REG_THEN     12
 #define GFX_PORTS        16
 #define GFX_ID           0xd2
 #define GFX_ST_BUSY      1

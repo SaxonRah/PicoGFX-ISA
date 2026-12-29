@@ -9,11 +9,19 @@ add_executable(picogfx_vga
     "${CMAKE_CURRENT_LIST_DIR}/video.c"
     "${CMAKE_CURRENT_LIST_DIR}/video_dma.c"
     "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_commands.c"
-    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_screen.c")
+    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_screen.c"
+    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_3d.c"
+    "${CMAKE_CURRENT_LIST_DIR}/../common/pgfx_tri.c")
 target_include_directories(picogfx_vga PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../common")
 target_compile_options(picogfx_vga PRIVATE -O2)
-target_compile_definitions(picogfx_vga PRIVATE PGFX_IN_RAM=1)
-target_link_libraries(picogfx_vga microrender::gfx pico_stdlib pico_multicore hardware_sync hardware_pio hardware_dma hardware_irq hardware_clocks)
+# The SDK sets the PSRAM up before main, if it finds the chip.
+target_compile_definitions(picogfx_vga PRIVATE PGFX_IN_RAM=1 PICO_AUTO_DETECT_PSRAM_SIZE=1
+    PICO_HEAP_SIZE=0 PICO_STACK_SIZE=0x1000 PICO_CORE1_STACK_SIZE=0x800)
+# The data sheet of the RP2350 promises 150 MHz; daughter/main.c sets this clock, 1.25 V, and what flash and PSRAM
+# need for it. Set it to 150 to leave all of that as it is after power-on.
+set(PGFX_CARD_MHZ 348 CACHE STRING "Clock of the Pico Plus 2 in MHz: 150, or 348 (12 MHz * 116 / 4, just under 350)")
+target_compile_definitions(picogfx_vga PRIVATE PGFX_CARD_MHZ=${PGFX_CARD_MHZ})
+target_link_libraries(picogfx_vga microrender::gfx pico_stdlib pico_multicore hardware_sync hardware_pio hardware_dma hardware_irq hardware_clocks hardware_psram hardware_vreg)
 pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/video.pio")
 pico_generate_pio_header(picogfx_vga "${CMAKE_CURRENT_LIST_DIR}/../common/link.pio")
 pico_enable_stdio_uart(picogfx_vga 0)

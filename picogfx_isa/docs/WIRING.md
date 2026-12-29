@@ -47,7 +47,7 @@ Once the direct bench test passes, add the four jumpers from the existing signal
 | 18–22 | Link wires in table above |
 | 26–28 | Audio circuit; unused |
 
-The existing demo board's resistor DAC and DE-15 connector do all video analog conversion; no separate resistor network is needed. The v0.2 framebuffer stores RGB565. The base presents RGB555 by dropping the least significant green bit; legacy RGB332 packet colors are converted on receipt. The RP2350B's original PSRAM is not used in this first firmware; no external memory initialization or increase in clock voltage.
+The existing demo board's resistor DAC and DE-15 connector do all video analog conversion; no separate resistor network is needed. The v0.2 framebuffer stores RGB565. The base presents RGB555 by dropping the least significant green bit; legacy RGB332 packet colors are converted on receipt. That first firmware used no PSRAM. Since v0.22 the RP2350B runs at 348 MHz with 1.25 V (its data sheet: 150 MHz), the flash at 87 MHz and the PSRAM at 116 MHz; `PGFX_CARD_MHZ` in `daughter/targets.cmake` set to 150 brings back the clocks after power-on.
 
 ## Logic analyzer setup
 

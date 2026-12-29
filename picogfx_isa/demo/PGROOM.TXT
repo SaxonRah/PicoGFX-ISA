@@ -1,0 +1,16 @@
+8 MB memory: 0 errors; written with 8.2 MB/s, read with 17.8 MB/s
+The room is on the card: 48768 bytes, 0 parts sent twice
+Fast memory, as fast as it can: 895 pictures, 45.4 a second, the slowest 28.3 ms
+  the card draws one in 18.4 ms on average, 23.3 ms at most; 158 to 228 triangles, 0 left out
+8 MB memory, textures read from there: 844 pictures, 42.8 a second, the slowest 28.7 ms
+  the card draws one in 19.6 ms on average, 24.4 ms at most; 158 to 228 triangles, 0 left out
+8 MB memory, textures copied for every picture: 820 pictures, 41.6 a second, the slowest 30.3 ms
+  the card draws one in 20.3 ms on average, 25.3 ms at most; 159 to 229 triangles, 0 left out
+  24.3 KB of textures copied for a picture on average
+8 MB memory, textures in use kept in the fast memory: 871 pictures, 44.2 a second, the slowest 28.3 ms
+  the card draws one in 18.9 ms on average, 24.0 ms at most; 159 to 227 triangles, 0 left out
+  0.0 KB of textures copied for a picture on average
+The same in step with the monitor: 590 pictures, 30.0 a second, the slowest 33.4 ms
+  the card draws one in 19.0 ms on average, 23.9 ms at most; 159 to 229 triangles, 0 left out
+Time to draw against the fast memory: read there +6%, copied every time +10%, kept +3%
+RESULT: PASS

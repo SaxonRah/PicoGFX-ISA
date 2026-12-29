@@ -1,0 +1,7 @@
+     0.000 ms  aspm off 0:28.1 2026-12-28 13:39:36
+    10.624 ms  root port 0:28.1: found above the IT8888 (bridge-path)
+    20.102 ms  8086:8C12 PCIe cap @40, port type 4 (root port)
+    34.633 ms  link cap 02324C12: port 2, max x1 gen2, ASPM support 3, L0s exit 512ns-1us, L1 exit 8-16us
+    49.424 ms  link control @50 = 0000: ASPM=0 (off), common clock=0; link status 7011: x1 gen1
+    58.850 ms  already 0000: nothing written
+    74.126 ms  log aspm-off-20261228-133936.log

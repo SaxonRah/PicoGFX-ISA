@@ -11,7 +11,7 @@ static gfx_packer k;
 static gfx_coder kc;
 static int coded;
 static struct {uint32_t pre;gfx_surface s;uint32_t post;} g;
-static struct {uint32_t pre,w[PGFX_W*PGFX_H],post;} o;
+static struct {uint32_t pre;gfx_out w[PGFX_W*PGFX_H];uint32_t post;} o;
 static gfx_screen v;
 static uint8_t buf[PGFX_PACK_MAX],px[PGFX_W*PGFX_H];
 static uint16_t pal[256];
@@ -33,7 +33,7 @@ static uint32_t send(unsigned rows,unsigned stretch){
     for(unsigned y=0;y<PGFX_H;y++)for(unsigned x=0;x<PGFX_W;x++){
         unsigned r=stretch?y*rows/PGFX_H:y-top;
         uint32_t c=stretch||(y>=top&&y<top+rows)?gfx_vga_color565(pal[px[r*PGFX_W+x]]):0;
-        assert(o.w[y*PGFX_W+x]==(c|VGA_H|VGA_V));
+        assert(o.w[y*PGFX_W+x]==c);
     }
     assert(g.pre==1&&g.post==2&&o.pre==3&&o.post==4);
     return len;
@@ -55,9 +55,9 @@ static void pictures(void){
         }
         send(rows,(unsigned)(t/50)&1);
         if(rand()%20==0){ /* something else drew in between */
-            static uint32_t before[PGFX_W*PGFX_H];memcpy(before,o.w,sizeof before);
+            static gfx_out before[PGFX_W*PGFX_H];memcpy(before,o.w,sizeof before);
             gfx_screen_leave(&v,&g.s);assert(!v.on);
-            for(unsigned i=0;i<PGFX_W*PGFX_H;i++)assert((gfx_vga_color565(g.s.pix[i])|VGA_H|VGA_V)==before[i]);
+            for(unsigned i=0;i<PGFX_W*PGFX_H;i++)assert(gfx_vga_color565(g.s.pix[i])==before[i]);
             k.rows=kc.k.rows=0;
         }
     }

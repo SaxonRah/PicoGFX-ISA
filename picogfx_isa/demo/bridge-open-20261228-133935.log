@@ -1,0 +1,14 @@
+     0.003 ms  bridge-open 2026-12-28 13:39:35
+    17.982 ms  IT8888 at 3:1.0, 2 bridge(s) above it; window 8000-8FFF
+    27.520 ms  root bus 0: I/O 0000-0CF7
+    36.840 ms  root bus 0: I/O 0D00-FFFF
+    51.428 ms  root bus 0's I/O ranges hold 8000-8FFF: the CPU routes them to this slot
+    61.803 ms  bus-0 scan: no other bridge's I/O window overlaps 8000-8FFF
+    71.852 ms  [0] 0:28.1 8086:8C12 PCIe root port: command 0404, I/O window closed F000-0FFF, bridge control 0000
+    81.564 ms  [0] opening I/O window 8000-8FFF (and I/O enable)
+    91.510 ms  [1] 2:0.0 1B21:1080 ASMedia ASM1083/1085 PCIe-to-PCI bridge: command 0404, I/O window closed F000-0FFF, bridge control 0000
+    96.319 ms  [1] opening I/O window 8000-8FFF (and I/O enable)
+   100.797 ms  [0] now: command 0405, 1C=80 1D=80 30=0000 32=0000, bridge control 0000
+   105.306 ms  [1] now: command 0405, 1C=81 1D=81 30=0000 32=0000, bridge control 0000
+   109.839 ms  bridge-open done: 2 config write(s)
+   114.271 ms  log bridge-open-20261228-133935.log

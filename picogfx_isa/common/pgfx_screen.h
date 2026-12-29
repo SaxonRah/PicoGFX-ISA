@@ -10,15 +10,15 @@ typedef struct gfx_screen {
     uint16_t rows;            /* of the picture; it is centered or stretched to 240 */
     uint8_t row[PGFX_H+1];    /* first output row of each picture row */
     uint16_t pal[256];        /* RGB565 */
-    uint32_t lut[256];        /* the same as output words */
+    uint32_t lut[256];        /* the same as gfx_out */
     uint8_t coded;            /* the tables below are there */
     /* What the next bits of a frame mean: from the top the length of the code (0:
      * none), what to do, how many more bits belong to it, and the least number. */
     uint32_t symbol[1u<<GFX_CODE_BITS],back[2][1u<<GFX_CODE_BACK_BITS];
 } gfx_screen;
 /* Run the operations in one frame's n bytes (see docs/PROTOCOL.md). out: the
- * output words, 320x240. Repeating a frame gives the same picture. */
-uint8_t gfx_screen_run(gfx_screen *v,gfx_surface *s,uint32_t *out,const uint32_t *data,unsigned n);
+ * output pixels, 320x240. Repeating a frame gives the same picture. */
+uint8_t gfx_screen_run(gfx_screen *v,gfx_surface *s,gfx_out *out,const uint32_t *data,unsigned n);
 /* Back to RGB565, with the picture as it is. Nothing if it is not on. */
 void gfx_screen_leave(gfx_screen *v,gfx_surface *s);
 #endif

@@ -2,7 +2,6 @@
 #ifndef GFX_SCANLINE_H
 #define GFX_SCANLINE_H
 #include "pgfx_protocol.h"
-#define VGA_WORDS 400u
 #define VGA_LINES 525u
 #define VGA_PIXEL_HZ 25175000u
 #define VGA_H (1u<<16)
@@ -12,19 +11,13 @@
 static inline uint32_t gfx_vga_color565(uint16_t c){
     return ((uint32_t)c>>11)|((uint32_t)c&0x07c0u)|(((uint32_t)c&31u)<<11);
 }
-/* 320x240 framebuffer, pixel-doubled and line-doubled to 640x480.
- * RGB565 is converted to physical RGB555 and driven for two nominal pixels. */
-static inline void gfx_scanline(uint32_t dst[VGA_WORDS],const gfx_surface *s,unsigned y){
-    unsigned v=(y==490||y==491)?0:VGA_V;
-    uint32_t blank=v|VGA_H,hs=v;
-    if(y<480){
-        /* The two RP2350 cores share SRAM. Read only complete aligned pixels.
-         * Frame updates are live and may tear pending a future PRESENT API. */
-        const volatile uint16_t *p=s->pix+(y>>1)*PGFX_W;
-        for(unsigned i=0;i<320;i++)dst[i]=gfx_vga_color565(p[i])|VGA_H|VGA_V;
-    } else for(unsigned i=0;i<320;i++)dst[i]=blank;
-    for(unsigned i=320;i<328;i++)dst[i]=blank;
-    for(unsigned i=328;i<376;i++)dst[i]=hs;
-    for(unsigned i=376;i<400;i++)dst[i]=blank;
+static inline void gfx_vga_expand(gfx_out *dst,const gfx_surface *s,unsigned y0,unsigned y1){
+    for(unsigned i=y0*PGFX_W;i<y1*PGFX_W;i++)dst[i]=(gfx_out)gfx_vga_color565(s->pix[i]);
+}
+/* What the program gfx_sync (daughter/video.pio) gets for a line: 480 visible ones, 10, 2 with VSYNC, 33. Both syncs are low. */
+enum { VGA_VISIBLE=480, VGA_IRQ_SET_4=0xc004, VGA_NOP=0xa042 };
+static inline uint32_t gfx_vga_sync(unsigned line){
+    const uint32_t v=line==490||line==491?0:2;
+    return (line<VGA_VISIBLE?VGA_IRQ_SET_4:VGA_NOP)|(v|1)<<16|v<<18|(v|1)<<20;
 }
 #endif

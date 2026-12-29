@@ -1,0 +1,17 @@
+PicoGFX: triangles that the PC sends, 320x240, 16-bit color, Z-buffer. Esc stops.
+ring, corners shared: 1024 triangles sent, 425 drawn, 29338 pixels, 20228 bytes a picture
+  in step with the monitor: 21.7 pictures a second, 22173 triangles a second; a picture 46.2 ms, the card draws for 12.1 ms, waits for the monitor for 12.5
+  as fast as it can: 28.9 pictures a second, 29553 triangles a second; a picture 34.6 ms, the card draws for 11.9 ms, waits for the monitor for 1.1
+ring, 3 corners for each: 1024 triangles sent, 425 drawn, 29338 pixels, 59644 bytes a picture
+  in step with the monitor: 10.0 pictures a second, 10230 triangles a second; a picture 100.1 ms, the card draws for 12.6 ms, waits for the monitor for 7.3
+  as fast as it can: 10.7 pictures a second, 10961 triangles a second; a picture 93.4 ms, the card draws for 12.4 ms, waits for the monitor for 0.7
+tunnel: 160 triangles sent, 133 drawn, 75796 pixels, 6348 bytes a picture
+  in step with the monitor: 30.0 pictures a second, 4796 triangles a second; a picture 33.4 ms, the card draws for 18.0 ms, waits for the monitor for 10.5
+  as fast as it can: 42.8 pictures a second, 6853 triangles a second; a picture 23.3 ms, the card draws for 18.0 ms, waits for the monitor for 0.5
+tunnel and ring: 1184 triangles sent, 578 drawn, 91125 pixels, 26628 bytes a picture
+  in step with the monitor: 15.0 pictures a second, 17743 triangles a second; a picture 66.7 ms, the card draws for 25.6 ms, waits for the monitor for 11.3
+  as fast as it can: 17.6 pictures a second, 20876 triangles a second; a picture 56.7 ms, the card draws for 25.5 ms, waits for the monitor for 1.2
+tunnel, ring and glows: 1264 triangles sent, 658 drawn, 236855 pixels, 29812 bytes a picture
+  in step with the monitor: 8.6 pictures a second, 10927 triangles a second; a picture 115.7 ms, the card draws for 70.9 ms, waits for the monitor for 14.0
+  as fast as it can: 9.7 pictures a second, 12243 triangles a second; a picture 103.2 ms, the card draws for 71.5 ms, waits for the monitor for 1.0
+RESULT: PASS
